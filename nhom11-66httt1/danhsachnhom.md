@@ -13,10 +13,10 @@
 
 | STT | Họ và Tên           | Mã Sinh Viên | Lớp Sinh Hoạt | Vai Trò Trong Dự Án          | Nhiệm Vụ Phân Công                                          | Tỷ Lệ Đóng Góp (%) | Email                 |
 | :-: | :------------------ | :----------: | :-----------: | :--------------------------- | :---------------------------------------------------------- | :----------------: | :-------------------- |
-|  1  | Vũ Thị Nga          |  2451160814  |    66HTTT1    | Nhóm trưởng (PM)             | Lập Project Charter, WBS, quản lý tiến độ và điều phối nhóm |        100%        | vunga130606@gmail.com |
-|  2  | Phạm Tiến Anh       |  2451160747  |    66HTTT1    | Thành viên ([BA / Dev / QA]) | [Điền nhiệm vụ phân công]                                   |        100%        | [Điền email]          |
-|  3  | Nguyễn Thạc Gia Huy |  2451160791  |    66HTTT1    | Thành viên ([BA / Dev / QA]) | [Điền nhiệm vụ phân công]                                   |        100%        | rainly0502@gmail.com  |
-|  4  | Dương Thế Sơn       |  2451160821  |    66HTTT1    | Thành viên ([BA / Dev / QA]) | [Điền nhiệm vụ phân công]                                   |        100%        | [Điền email]          |
+|  1  | Vũ Thị Nga          |  2451160814  |    66HTTT1    | Nhóm trưởng (PM)             | Lập Project Charter, WBS, quản lý tiến độ và điều phối nhóm |        25%        | vunga130606@gmail.com |
+|  2  | Phạm Tiến Anh       |  2451160747  |    66HTTT1    | Thành viên ([BA / Dev / QA]) | [Điền nhiệm vụ phân công]                                   |        25%        | [Điền email]          |
+|  3  | Nguyễn Thạc Gia Huy |  2451160791  |    66HTTT1    | Thành viên ([BA / Dev / QA]) | [Điền nhiệm vụ phân công]                                   |        25%        | rainly0502@gmail.com  |
+|  4  | Dương Thế Sơn       |  2451160821  |    66HTTT1    | Thành viên ([BA / Dev / QA]) | [Điền nhiệm vụ phân công]                                   |        25%        | potatoguy1511@gmail.com |
 
 ---
 
