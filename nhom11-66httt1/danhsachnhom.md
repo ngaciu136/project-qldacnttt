@@ -3,20 +3,20 @@
 ## 1. Thông Tin Chung
 
 - **Tên nhóm:** `nhom11-66httt1`
-- **Tên lớp học phần:** Quản Lý Dự Án Công Nghệ Thông Tin - Lớp `66HTTT1` *(cập nhật mã lớp học phần nếu có)*
-- **Tên đề tài / dự án:** [Điền tên đề tài đồ án / dự án CNTT]
-- **Giảng viên hướng dẫn:** [Điền tên giảng viên]
+- **Tên lớp học phần:** Quản Lý Dự Án Công Nghệ Thông Tin - Lớp `66HTTT1` _(cập nhật mã lớp học phần nếu có)_
+- **Tên đề tài / dự án:** Tìm hiểu và áp dụng Agent-first IDE cho nhiệm vụ phân tích và xây dựng ứng dụng quản lý xếp ghép phòng ký túc xá của Trường Đại học Thuỷ Lợi
+- **Giảng viên hướng dẫn:** Đỗ Oanh Cường
 
 ---
 
 ## 2. Danh Sách Thành Viên
 
-| STT | Họ và Tên | Mã Sinh Viên | Lớp Sinh Hoạt | Vai Trò Trong Dự Án | Nhiệm Vụ Phân Công | Tỷ Lệ Đóng Góp (%) | Email |
-| :-: | :--- | :-: | :-: | :--- | :--- | :-: | :--- |
-| 1 | Vũ Thị Nga | 2451160814 | 66HTTT1 | Nhóm trưởng (PM) | Lập Project Charter, WBS, quản lý tiến độ và điều phối nhóm | 100% | vunga130606@gmail.com |
-| 2 | Phạm Tiến Anh | 2451160747 | 66HTTT1 | Thành viên ([BA / Dev / QA]) | [Điền nhiệm vụ phân công] | 100% | [Điền email] |
-| 3 | Nguyễn Thạc Gia Huy | 2451160791 | 66HTTT1 | Thành viên ([BA / Dev / QA]) | [Điền nhiệm vụ phân công] | 100% | [Điền email] |
-| 4 | Dương Thế Sơn | 2451160821 | 66HTTT1 | Thành viên ([BA / Dev / QA]) | [Điền nhiệm vụ phân công] | 100% | [Điền email] |
+| STT | Họ và Tên           | Mã Sinh Viên | Lớp Sinh Hoạt | Vai Trò Trong Dự Án          | Nhiệm Vụ Phân Công                                          | Tỷ Lệ Đóng Góp (%) | Email                 |
+| :-: | :------------------ | :----------: | :-----------: | :--------------------------- | :---------------------------------------------------------- | :----------------: | :-------------------- |
+|  1  | Vũ Thị Nga          |  2451160814  |    66HTTT1    | Nhóm trưởng (PM)             | Lập Project Charter, WBS, quản lý tiến độ và điều phối nhóm |        100%        | vunga130606@gmail.com |
+|  2  | Phạm Tiến Anh       |  2451160747  |    66HTTT1    | Thành viên ([BA / Dev / QA]) | [Điền nhiệm vụ phân công]                                   |        100%        | [Điền email]          |
+|  3  | Nguyễn Thạc Gia Huy |  2451160791  |    66HTTT1    | Thành viên ([BA / Dev / QA]) | [Điền nhiệm vụ phân công]                                   |        100%        | rainly0502@gmail.com  |
+|  4  | Dương Thế Sơn       |  2451160821  |    66HTTT1    | Thành viên ([BA / Dev / QA]) | [Điền nhiệm vụ phân công]                                   |        100%        | [Điền email]          |
 
 ---
 
@@ -44,12 +44,14 @@ nhom11-66httt1/
 ## 4. Hướng Dẫn Mở Tài Liệu Và Thực Thi Mã Nguồn (Nếu Có)
 
 ### 4.1. Công cụ và môi trường yêu cầu
+
 - Công cụ quản lý dự án: [Ví dụ: Microsoft Project, Excel, Jira, Trello, Draw.io]
 - Hệ điều hành (nếu có mã nguồn): [Ví dụ: Windows 10/11, macOS, Ubuntu 22.04]
 - Nền tảng thực thi (nếu có mã nguồn): [Ví dụ: Node.js >= 18.x, Python >= 3.10, JDK >= 17]
 - Cơ sở dữ liệu (nếu có mã nguồn): [Ví dụ: PostgreSQL 15, MySQL 8.0, MongoDB 6.0]
 
 ### 4.2. Các bước cài đặt và khởi chạy
+
 1. Bước 1: Thiết lập cấu hình môi trường (sao chép tệp cấu hình mẫu và điền tham số).
 2. Bước 2: Cài đặt các gói phụ thuộc.
 3. Bước 3: Khởi chạy ứng dụng hoặc mở tệp kế hoạch dự án tương ứng.
