@@ -4,6 +4,12 @@
 - **Nhóm thực hiện:** `nhom11-66httt1` (Lớp `66HTTT1`)
 - **Người phụ trách:** Nguyễn Thạc Gia Huy — MSSV: `2451160791` — Vai trò: `Thành viên (BA / Dev)`
 - **Giảng viên hướng dẫn:** Đỗ Oanh Cường
+- **Tài liệu tham chiếu:**
+  - [Danh sách nhóm và phân công nhiệm vụ (danhsachnhom.md)](../../../danhsachnhom.md)
+  - [Tổng quan và mục tiêu dự án (01_tong_quan_va_muc_tieu.md)](../01-pham-vi-du-an/01_tong_quan_va_muc_tieu.md)
+  - [Tuyên bố phạm vi dự án (02_tuyen_bo_pham_vi.md)](../01-pham-vi-du-an/02_tuyen_bo_pham_vi.md)
+  - [Cấu trúc phân rã công việc WBS (03_wbs_phan_ra_cong_viec.md)](../01-pham-vi-du-an/03_wbs_phan_ra_cong_viec.md)
+  - [Ma trận trách nhiệm RACI và kiểm soát phạm vi (04_raci_va_kiem_soat_pham_vi.md)](../01-pham-vi-du-an/04_raci_va_kiem_soat_pham_vi.md)
 - **Phiên bản:** `1.0`
 
 ---
