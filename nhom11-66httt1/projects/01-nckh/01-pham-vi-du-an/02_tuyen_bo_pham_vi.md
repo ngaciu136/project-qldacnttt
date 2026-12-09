@@ -1,6 +1,6 @@
 # 02. Tuyên Bố Phạm Vi Dự Án (Project Scope Statement)
 
-- **Đề tài NCKH:** Tìm hiểu và áp dụng Agent-first IDE cho nhiệm vụ phân tích và xây dựng ứng dụng quản lý xếp ghép phòng ký túc xá của Trường Đại học Thuỷ Lợi
+- **Đề tài NCKH:** Tìm hiểu và áp dụng Agent-first IDE cho nhiệm vụ phân tích và xây dựng ứng dụng quản lý xếp ghép phòng ký túc xá của Trường Đại học Thủy Lợi
 - **Nhóm thực hiện:** `nhom11-66httt1` (Lớp `66HTTT1`)
 - **Người phụ trách:** Dương Thế Sơn — MSSV: `2451160821` — Vai trò: `BA (Business Analyst)`
 - **Giảng viên hướng dẫn:** Đỗ Oanh Cường
