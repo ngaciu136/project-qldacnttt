@@ -10,6 +10,7 @@
   - [Ma trận trách nhiệm RACI và kiểm soát phạm vi (04_raci_va_kiem_soat_pham_vi.md)](../01-pham-vi-du-an/04_raci_va_kiem_soat_pham_vi.md)
   - [Cơ cấu và năng lực nguồn lực (01_co_cau_va_nang_luc_nguon_luc.md)](./01_co_cau_va_nang_luc_nguon_luc.md)
   - [Bảng ước lượng PERT theo WBS (02_bang_uoc_luong_pert_wbs.md)](./02_bang_uoc_luong_pert_wbs.md)
+  - [Bảng ánh xạ WBS sang GitHub Issues (02_bang_anh_xa_wbs_issues.md)](../02-anh-xa-github-project/02_bang_anh_xa_wbs_issues.md)
 - **Phiên bản:** `1.0`
 
 ---
@@ -21,7 +22,7 @@
 Từ kết quả ước lượng Bottom-Up + PERT 3 điểm cho toàn bộ **31 gói công việc WBS Cấp 3** trong [02_bang_uoc_luong_pert_wbs.md](./02_bang_uoc_luong_pert_wbs.md):
 
 - **Tổng công sức thực thi trực tiếp (`R`) — Full Scope (31 gói):** `343.17` giờ công (nếu loại trừ gói tùy chọn `1.4.12` *Could Have* là `330.17` giờ công).
-- **Công sức quản trị, họp đồng bộ nhóm, review PR và kiểm duyệt đầu ra Agent-first IDE (`A`/`C` Overhead, ~10% `E`):** `34.32` giờ công.
+- **Công sức quản trị, họp định kỳ hằng tuần & họp xử lý rủi ro (`16.00h`), điều phối PM, review PR và kiểm duyệt đầu ra Agent-first IDE (`18.32h`) (`A`/`C` Overhead, ~10% `E`):** `34.32` giờ công.
 - **Tổng công sức dự kiến (`R + A/C Overhead`):** `343.17 + 34.32 = 377.49` giờ công.
 - **Quỹ dự phòng rủi ro tham chiếu:**
   - Theo độ lệch chuẩn PERT (`95.45%` / `+2σ` ở File `02`): `+18.46` giờ công → `395.95` giờ công.
@@ -201,7 +202,7 @@ Utilization (%) = (Tổng giờ ước lượng được giao / Available Hours)
    - `Milestone M1 (1.1)` *(Tuần 1.0 → 2.0)*: Khởi động, lập kế hoạch & quy trình Agent-first IDE (`E = 40.33h`).
    - `Milestone M2 (1.2)` *(Tuần 2.0 → 3.5)*: Khảo sát & phân tích yêu cầu (`E = 32.33h`).
    - `Milestone M3 (1.3)` *(Tuần 3.5 → 5.0)*: Thiết kế hệ thống & ERD 3NF (`E = 36.33h`).
-   - `Milestone M4 (1.4 + #1.5.1)` *(Tuần 5.0 → 10.0)*: Phát triển ứng dụng + **kéo sớm Issue `#1.5.1`** (`E = 127.33 + 11.33 = 138.66h`).
+   - `Milestone M4 (1.4 + #21 / 1.5.1)` *(Tuần 5.0 → 10.0)*: Phát triển ứng dụng + **kéo sớm Issue `#21` (`1.5.1`)** (`E = 127.33 + 11.33 = 138.66h`).
    - `Milestone M5 (1.5 còn lại)` *(Tuần 10.0 → 12.5)*: Kiểm thử tích hợp, hiệu năng, sửa lỗi & đánh giá Agent-first IDE (`E = 56.34h`).
    - `Milestone M6 (1.6)` *(Tuần 12.5 → 14.0)*: Triển khai demo, báo cáo tổng kết NCKH & slide bảo vệ (`E = 39.17h`).
 2. **Cập nhật trường `Estimate` và `Assignees` cho 31 GitHub Issues:**
