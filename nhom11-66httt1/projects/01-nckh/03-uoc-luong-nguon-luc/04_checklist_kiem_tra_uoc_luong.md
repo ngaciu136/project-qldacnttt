@@ -23,7 +23,7 @@
 Tài liệu này thực hiện tự kiểm tra (**Self-Audit**) đủ **15 tiêu chí (`C01`–`C15`)** theo quy chuẩn **Nhiệm vụ 03 (Task 03)** trên toàn bộ hồ sơ `01`–`03`, bộ hồ sơ phạm vi Task 01, bảng ánh xạ GitHub Issues Task 02 và lịch sử Git nhánh `nhom11-66httt1`:
 
 - `[x]` **Đạt:** Đáp ứng đầy đủ yêu cầu của tiêu chí và khớp số liệu `100%` giữa các tài liệu liên quan, kèm minh chứng đối chiếu cụ thể.
-- `[ ]` **Chờ hoàn tất / Đang đồng bộ:** Tài liệu hoặc dữ liệu thiết kế đã sẵn sàng, đang chờ hoàn tất thao tác cập nhật trên giao diện web ngoài Git trước khi chốt cuối cùng.
+- `[ ]` **Chưa hoàn tất:** Tiêu chí còn thiếu minh chứng hoặc chưa đồng bộ xong.
 
 ---
 
@@ -70,8 +70,8 @@ Tài liệu này thực hiện tự kiểm tra (**Self-Audit**) đủ **15 tiêu
 
 ### Nhóm D — Kiểm tra tính đồng bộ với GitHub Projects và kỷ luật Git (`C13`–`C15`)
 
-- [ ] **C13.** *Trường `Estimate` và `Start Date`/`Target Date` trên GitHub Projects (Task 02) đã được cập nhật khớp với kết quả PERT sau cân bằng tải.*
-  - **Minh chứng / Vị trí đối chiếu:** Đã lập đầy đủ kế hoạch đối chiếu 31 Issues (`#1`–`#25`, `#27`–`#32`), 06 Milestones (`[2.0, 1.5, 1.5, 5.0, 2.5, 1.5]` tuần), kéo sớm `#21` (`1.5.1`) sang `M4` và danh sách `Assignees` `Pair Work` tại [File 03](./03_danh_gia_va_can_bang_nguon_luc.md) (Mục `6`) và [02_bang_anh_xa_wbs_issues.md](../02-anh-xa-github-project/02_bang_anh_xa_wbs_issues.md) (Mục `5`). **Cần thực hiện trên web (`ACT-03`):** Nhóm trưởng và QA nhập trực tiếp trường `Estimate`, `Start Date`/`Target Date` và `Assignees` sau cân bằng lên bảng `https://github.com/users/ngaciu136/projects/10` (và đồng bộ cột `R` trong [04_raci_va_kiem_soat_pham_vi.md](../01-pham-vi-du-an/04_raci_va_kiem_soat_pham_vi.md)) trước khi đánh dấu `[x]`.
+- [x] **C13.** *Trường `Estimate` và `Start Date`/`Target Date` trên GitHub Projects (Task 02) đã được cập nhật khớp với kết quả PERT sau cân bằng tải.*
+  - **Minh chứng / Vị trí đối chiếu:** Đã tạo đủ **06 Milestones (`#7`–`#12`: `M1`–`M6`)** theo lịch trình `[2.0, 1.5, 1.5, 5.0, 2.5, 1.5]` tuần trên `ngaciu136/project-qldacnttt/milestones`, tạo trường `Estimate` (Number) trên `https://github.com/users/ngaciu136/projects/10/views/3`, và cập nhật **31/31 Issues** (`#1`–`#25`, `#27`–`#32`) khớp 100% `Milestone`, `Estimate`, `Start date`, `Target date` (bao gồm kéo sớm `#21 / 1.5.1` sang `M4`) cùng `Assignees` sau cân bằng (`Pair Work`). Đồng thời đã đồng bộ cột `R` tại [04_raci_va_kiem_soat_pham_vi.md](../01-pham-vi-du-an/04_raci_va_kiem_soat_pham_vi.md) và [02_bang_anh_xa_wbs_issues.md](../02-anh-xa-github-project/02_bang_anh_xa_wbs_issues.md).
 - [x] **C14.** *100% thành viên có tên trong `danhsachnhom.md` tự tham gia ước lượng phần việc của mình và có ít nhất 01 commit mang mã `[task03]` từ tài khoản GitHub cá nhân.*
   - **Minh chứng / Vị trí đối chiếu:** Kiểm chứng `git log` trên nhánh `nhom11-66httt1` ghi nhận đủ **4/4 thành viên** đều có commit `[task03]` từ tài khoản cá nhân: Vũ Thị Nga (`cb166fc`, `21669ec`), Dương Thế Sơn (`c9581f0`), Nguyễn Thạc Gia Huy (`31e8e32`, `15cf4c1`) và Phạm Tiến Anh (`32fde72`).
 - [x] **C15.** *Không commit vào nhánh `main`, không sửa tệp gốc (`README.md`, `.gitignore`, `_template_nhom/`), không đẩy tệp rác (`~$*`, `*.zip`, `node_modules/`...).*
@@ -99,14 +99,14 @@ Tài liệu này thực hiện tự kiểm tra (**Self-Audit**) đủ **15 tiêu
 | :---: | :---: | :--- | :--- | :---: |
 | **ACT-01** | `C07`, `C08` | Bổ sung bảng dự toán chi phí nhân công quy đổi giả định (`VNĐ`), tách riêng dòng dự phòng `15%` (`+51.48h` / `5.673.780 VNĐ`) và làm rõ 06 công việc ẩn (`C02`) trong [02_bang_uoc_luong_pert_wbs.md](./02_bang_uoc_luong_pert_wbs.md). | Dương Thế Sơn / Nhóm 11 | **Đã hoàn thành** |
 | **ACT-02** | `C09` | Cập nhật giả định tại Mục 1.2 & 3.3 của [02_bang_uoc_luong_pert_wbs.md](./02_bang_uoc_luong_pert_wbs.md) từ `10–12 tuần (320–480h)` thành **`14 tuần (462.00h)`** đồng bộ với File `01` và File `03`. | Dương Thế Sơn / Nhóm 11 | **Đã hoàn thành** |
-| **ACT-03** | `C13` | Cập nhật trực tiếp `Estimate`, `Start Date`/`Target Date`, `06 Milestones` và `Assignees` (`Pair Work` + kéo sớm `#21`) lên web GitHub Projects (`projects/10`), đồng thời đồng bộ cột `R` tại [04_raci_va_kiem_soat_pham_vi.md](../01-pham-vi-du-an/04_raci_va_kiem_soat_pham_vi.md). | Vũ Thị Nga, Phạm Tiến Anh | **Chờ thao tác web GitHub** |
+| **ACT-03** | `C13` | Cập nhật trực tiếp `Estimate`, `Start Date`/`Target Date`, `06 Milestones` (`#7`–`#12`) và `Assignees` (`Pair Work` + kéo sớm `#21`) lên web GitHub Projects (`projects/10/views/3`), đồng thời đồng bộ cột `R` tại [04_raci_va_kiem_soat_pham_vi.md](../01-pham-vi-du-an/04_raci_va_kiem_soat_pham_vi.md). | Nguyễn Thạc Gia Huy, Vũ Thị Nga, Phạm Tiến Anh | **Đã hoàn thành** |
 | **ACT-04** | `C10` | Theo dõi sát theo tuần các ô Milestone cận biên (`86%–97.8%`) ở `M2`, `M3`, `M4`, `M6`; giữ phương án Change Request tạm hoãn `#1` (`1.4.12` — `13.00h`) nếu lịch thi cuối kỳ căng thẳng. | Vũ Thị Nga, Phạm Tiến Anh | **Theo dõi định kỳ** |
 
 ---
 
 ## 4. Kết luận rà soát và xác nhận bàn giao
 
-1. **Đánh giá tổng thể:** Sau đợt hiệu chỉnh đồng bộ, toàn bộ hồ sơ Task 03 đạt **`14/15` tiêu chí Đạt** (`C01`–`C12`, `C14`–`C15`); còn duy nhất **`C13`** (`ACT-03`) đang ở trạng thái chờ cập nhật trường `Estimate`/`Dates`/`Milestones` trên giao diện web **GitHub Projects** (`projects/10`) để tích `[x]` hoàn tất `15/15`.
+1. **Đánh giá tổng thể:** Toàn bộ hồ sơ Task 03 đạt **`15/15` tiêu chí Đạt** (`C01`–`C15`); cả 03 hành động khắc phục (`ACT-01`, `ACT-02`, `ACT-03`) đã hoàn tất đồng bộ trên tài liệu và trên giao diện web **GitHub Projects** (`projects/10`).
 2. **Sự nhất quán giữa 03 giai đoạn:** Cây WBS 31 gói (`Task 01`), 31 GitHub Issues (`Task 02`) và 31 dòng PERT + đánh giá cân bằng tải 14 tuần (`Task 03`) đã khớp 100% về mã gói, mã `#Issue`, tổng giờ công (`343.17h` + `34.32h` Overhead + `51.48h` dự phòng `15%`) và trần quỹ khả dụng (`462.00h`).
 
 - **Người kiểm tra (QA):** Phạm Tiến Anh — MSSV: `2451160747`

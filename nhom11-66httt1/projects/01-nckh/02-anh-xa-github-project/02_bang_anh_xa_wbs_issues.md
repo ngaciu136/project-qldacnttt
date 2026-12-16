@@ -11,7 +11,7 @@
   - [Thiết lập GitHub Project và quy ước ánh xạ (01_thiet_lap_github_project_va_quy_uoc.md)](./01_thiet_lap_github_project_va_quy_uoc.md)
   - [Bảng ước lượng PERT theo WBS (02_bang_uoc_luong_pert_wbs.md)](../03-uoc-luong-nguon-luc/02_bang_uoc_luong_pert_wbs.md)
   - [Đánh giá và cân bằng nguồn lực dự án (03_danh_gia_va_can_bang_nguon_luc.md)](../03-uoc-luong-nguon-luc/03_danh_gia_va_can_bang_nguon_luc.md)
-- **Phiên bản:** `1.0`
+- **Phiên bản:** `1.1` *(Đã đồng bộ 06 Milestones, Estimate PERT, Start/Target Date & Assignees sau cân bằng Task 03)*
 
 ---
 
@@ -20,12 +20,12 @@
 Để bảo đảm 100% phạm vi công việc trong [03_wbs_phan_ra_cong_viec.md](../01-pham-vi-du-an/03_wbs_phan_ra_cong_viec.md) được theo dõi, phân công và nghiệm thu minh bạch trên bảng **`nhom11-66httt1 QLDA`** (`https://github.com/users/ngaciu136/projects/10`), nhóm thực hiện cơ chế **ánh xạ 1:1 (One-to-One Mapping)** theo chuỗi liên kết khép kín:
 
 ```text
-Gói WBS Cấp 3 (31 gói) ─▶ Sản phẩm bàn giao (D01–D08) ─▶ GitHub Issue (31 thẻ) ─▶ Nhãn MoSCoW ─▶ RACI (R/A) ─▶ Assignees ─▶ Cột Kanban
+Gói WBS Cấp 3 (31 gói) ─▶ Sản phẩm bàn giao (D01–D08) ─▶ GitHub Issue (31 thẻ) ─▶ Milestone M1–M6 & Estimate (E) ─▶ RACI (R/A) ─▶ Assignees ─▶ Cột Kanban
 ```
 
 ### Quy ước đồng bộ kỹ thuật
 
-1. **Độ phủ 100% (31 gói WBS = 31 GitHub Issues):** Toàn bộ **06 giai đoạn (`1.1`–`1.6`)** gồm **31 gói công việc Cấp 3** được khởi tạo thành đúng **31 Issues** trên kho `https://github.com/ngaciu136/project-qldacnttt/issues`.
+1. **Độ phủ 100% (31 gói WBS = 31 GitHub Issues):** Toàn bộ **06 giai đoạn (`1.1`–`1.6`)** gồm **31 gói công việc Cấp 3** được khởi tạo thành đúng **31 Issues** trên kho `https://github.com/ngaciu136/project-qldacnttt/issues` và đồng bộ đầy đủ **06 Milestones (`M1`–`M6`)**, trường **`Estimate`**, **`Start date`** và **`Target date`** trên bảng `https://github.com/users/ngaciu136/projects/10`.
 2. **Ghi chú về dải mã Issue (`#1`–`#25`, `#27`–`#32`):** Trong quá trình tạo và sắp xếp thẻ trên GitHub, số thứ tự `#26` không được gán cho bất kỳ gói công việc nào (do thao tác dọn/tạo lại thẻ lúc khởi tạo). Tổng số thẻ thực tế đang quản lý trên kho và bảng Kanban vẫn là **chính xác `31` Issues** (`28 Open` + `3 Closed`).
 3. **Thứ tự tạo và ký hiệu ưu tiên:**
    - Issue `#1` (`1.4.12 – AI gợi ý phòng phù hợp`) được mở đầu tiên để thử nghiệm quy trình kiểm soát phạm vi (`could do`, đặt tại `Backlog`).
@@ -37,66 +37,66 @@ Gói WBS Cấp 3 (31 gói) ─▶ Sản phẩm bàn giao (D01–D08) ─▶ GitH
 
 ## 2. Bảng ánh xạ đầy đủ 31 gói công việc WBS sang 31 GitHub Issues
 
-### 2.1. Giai đoạn 1.1 — Khởi động, lập kế hoạch và nghiên cứu Agent-first IDE (4 gói)
+### 2.1. Giai đoạn 1.1 — Khởi động, lập kế hoạch và nghiên cứu Agent-first IDE (4 gói — Milestone `M1`)
 
-| Mã WBS | Mã Issue | Tiêu đề Issue trên GitHub | Bàn giao | Nhãn MoSCoW | Vai trò RACI gốc (R / A) | Assignees trên GitHub | Trạng thái Issue | Cột trên Board | Mô tả chi tiết (Body) |
-| :---: | :---: | :--- | :---: | :---: | :--- | :--- | :---: | :---: | :---: |
-| **1.1.1** | [`#30`](https://github.com/ngaciu136/project-qldacnttt/issues/30) | `1.1.1 Xác định mục tiêu và phạm vi dự án` | `D03` | `must do` | **R:** Huy, Sơn<br>**A:** Nga | `@duteso`, `@rainlyyy`, `@ngaciu136` | `Closed` | `Done` | Đầy đủ |
-| **1.1.2** | [`#31`](https://github.com/ngaciu136/project-qldacnttt/issues/31) | `1.1.2 Xác định đối tượng sử dụng và các bên liên quan` | `D03` | `must do` | **R:** Huy<br>**A:** Nga | `@rainlyyy`, `@ngaciu136` | `Closed` | `Done` | Đầy đủ |
-| **1.1.3** | [`#32`](https://github.com/ngaciu136/project-qldacnttt/issues/32) | `1.1.3 Lập kế hoạch tiến độ, WBS, RACI và kiểm soát phạm vi` | `D03` | `must do` | **R:** Nga, Tiến Anh<br>**A:** Nga | `@ngaciu136`, `@tienanhpham60-jpg` | `Closed` | `Done` | Đầy đủ |
-| **1.1.4** | [`#2`](https://github.com/ngaciu136/project-qldacnttt/issues/2) | `1.1.4 Nghiên cứu tổng quan và thiết lập quy trình áp dụng Agent-first IDE` | `D01` | `must do` | **R:** Huy, Sơn<br>**A:** Nga | `@duteso`, `@rainlyyy`, `@ngaciu136` | `Open` | `In Progress` | Đầy đủ |
+| Mã WBS | Mã Issue | Tiêu đề Issue trên GitHub | Bàn giao | Nhãn MoSCoW | Milestone | Estimate (`E`) | Thời gian (`Start → Target`) | Assignees sau cân bằng (`R` + `A`) | Trạng thái / Cột |
+| :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- | :---: |
+| **1.1.1** | [`#30`](https://github.com/ngaciu136/project-qldacnttt/issues/30) | `1.1.1 Xác định mục tiêu và phạm vi dự án` | `D03` | `must do` | `M1` | `8.17h` | `2026-12-05 → 2026-12-18` | `@duteso`, `@rainlyyy`, `@ngaciu136` | `Closed` / `Done` |
+| **1.1.2** | [`#31`](https://github.com/ngaciu136/project-qldacnttt/issues/31) | `1.1.2 Xác định đối tượng sử dụng và các bên liên quan` | `D03` | `must do` | `M1` | `5.17h` | `2026-12-05 → 2026-12-18` | `@ngaciu136`, `@tienanhpham60-jpg` | `Closed` / `Done` |
+| **1.1.3** | [`#32`](https://github.com/ngaciu136/project-qldacnttt/issues/32) | `1.1.3 Lập kế hoạch tiến độ, WBS, RACI và kiểm soát phạm vi` | `D03` | `must do` | `M1` | `12.33h` | `2026-12-05 → 2026-12-18` | `@ngaciu136`, `@tienanhpham60-jpg` | `Closed` / `Done` |
+| **1.1.4** | [`#2`](https://github.com/ngaciu136/project-qldacnttt/issues/2) | `1.1.4 Nghiên cứu tổng quan và thiết lập quy trình áp dụng Agent-first IDE` | `D01` | `must do` | `M1` | `14.67h` | `2026-12-05 → 2026-12-18` | `@duteso`, `@rainlyyy`, `@ngaciu136` | `Open` / `In Progress` |
 
-### 2.2. Giai đoạn 1.2 — Khảo sát và phân tích yêu cầu (4 gói)
+### 2.2. Giai đoạn 1.2 — Khảo sát và phân tích yêu cầu (4 gói — Milestone `M2`)
 
-| Mã WBS | Mã Issue | Tiêu đề Issue trên GitHub | Bàn giao | Nhãn MoSCoW | Vai trò RACI gốc (R / A) | Assignees trên GitHub | Trạng thái Issue | Cột trên Board | Mô tả chi tiết (Body) |
-| :---: | :---: | :--- | :---: | :---: | :--- | :--- | :---: | :---: | :---: |
-| **1.2.1** | [`#3`](https://github.com/ngaciu136/project-qldacnttt/issues/3) | `1.2.1 Khảo sát quy trình quản lý ký túc xá` | `D04` | `must do` | **R:** Huy<br>**A:** Nga | `@rainlyyy`, `@ngaciu136` | `Open` | `In Progress` | Đầy đủ |
-| **1.2.2** | [`#4`](https://github.com/ngaciu136/project-qldacnttt/issues/4) | `1.2.2 Thu thập và phân tích yêu cầu chức năng` | `D04` | `must do` | **R:** Sơn<br>**A:** Nga | `@duteso`, `@ngaciu136` | `Open` | `Todo` *(kéo sang In Progress khi demo)* | Đầy đủ |
-| **1.2.3** | [`#5`](https://github.com/ngaciu136/project-qldacnttt/issues/5) | `1.2.3 Phân tích yêu cầu phi chức năng` | `D04` | `must do` | **R:** Tiến Anh<br>**A:** Nga | `@ngaciu136`, `@tienanhpham60-jpg` | `Open` | `Todo` | Chờ điền theo mẫu |
-| **1.2.4** | [`#6`](https://github.com/ngaciu136/project-qldacnttt/issues/6) | `1.2.4 Xác định mức độ ưu tiên yêu cầu (MoSCoW)` | `D04` | `must do` | **R:** Huy<br>**A:** Nga | `@rainlyyy`, `@ngaciu136` | `Open` | `Todo` | Chờ điền theo mẫu |
+| Mã WBS | Mã Issue | Tiêu đề Issue trên GitHub | Bàn giao | Nhãn MoSCoW | Milestone | Estimate (`E`) | Thời gian (`Start → Target`) | Assignees sau cân bằng (`R` + `A`) | Trạng thái / Cột |
+| :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- | :---: |
+| **1.2.1** | [`#3`](https://github.com/ngaciu136/project-qldacnttt/issues/3) | `1.2.1 Khảo sát quy trình quản lý ký túc xá` | `D04` | `must do` | `M2` | `9.33h` | `2026-12-19 → 2026-12-29` | `@ngaciu136`, `@rainlyyy` | `Open` / `In Progress` |
+| **1.2.2** | [`#4`](https://github.com/ngaciu136/project-qldacnttt/issues/4) | `1.2.2 Thu thập và phân tích yêu cầu chức năng` | `D04` | `must do` | `M2` | `12.33h` | `2026-12-19 → 2026-12-29` | `@duteso`, `@ngaciu136` | `Open` / `Todo` |
+| **1.2.3** | [`#5`](https://github.com/ngaciu136/project-qldacnttt/issues/5) | `1.2.3 Phân tích yêu cầu phi chức năng` | `D04` | `must do` | `M2` | `6.33h` | `2026-12-19 → 2026-12-29` | `@tienanhpham60-jpg`, `@ngaciu136` | `Open` / `Todo` |
+| **1.2.4** | [`#6`](https://github.com/ngaciu136/project-qldacnttt/issues/6) | `1.2.4 Xác định mức độ ưu tiên yêu cầu (MoSCoW)` | `D04` | `must do` | `M2` | `4.33h` | `2026-12-19 → 2026-12-29` | `@ngaciu136` | `Open` / `Todo` |
 
-### 2.3. Giai đoạn 1.3 — Thiết kế hệ thống (3 gói)
+### 2.3. Giai đoạn 1.3 — Thiết kế hệ thống (3 gói — Milestone `M3`)
 
-| Mã WBS | Mã Issue | Tiêu đề Issue trên GitHub | Bàn giao | Nhãn MoSCoW | Vai trò RACI gốc (R / A) | Assignees trên GitHub | Trạng thái Issue | Cột trên Board | Mô tả chi tiết (Body) |
-| :---: | :---: | :--- | :---: | :---: | :--- | :--- | :---: | :---: | :---: |
-| **1.3.1** | [`#7`](https://github.com/ngaciu136/project-qldacnttt/issues/7) | `1.3.1 Thiết kế kiến trúc hệ thống và cơ sở dữ liệu` | `D04` | `must do` | **R:** Huy<br>**A:** Nga | `@rainlyyy`, `@ngaciu136` | `Open` | `Todo` | Chờ điền theo mẫu |
-| **1.3.2** | [`#8`](https://github.com/ngaciu136/project-qldacnttt/issues/8) | `1.3.2 Thiết kế giao diện người dùng` | `D04` | `must do` | **R:** Sơn<br>**A:** Nga | `@duteso`, `@ngaciu136` | `Open` | `Todo` | Chờ điền theo mẫu |
-| **1.3.3** | [`#9`](https://github.com/ngaciu136/project-qldacnttt/issues/9) | `1.3.3 Thiết kế quy trình nghiệp vụ và phân quyền` | `D04` | `must do` | **R:** Huy<br>**A:** Nga | `@rainlyyy`, `@ngaciu136` | `Open` | `Todo` | Chờ điền theo mẫu |
+| Mã WBS | Mã Issue | Tiêu đề Issue trên GitHub | Bàn giao | Nhãn MoSCoW | Milestone | Estimate (`E`) | Thời gian (`Start → Target`) | Assignees sau cân bằng (`R` + `A`) | Trạng thái / Cột |
+| :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- | :---: |
+| **1.3.1** | [`#7`](https://github.com/ngaciu136/project-qldacnttt/issues/7) | `1.3.1 Thiết kế kiến trúc hệ thống và cơ sở dữ liệu` | `D04` | `must do` | `M3` | `14.67h` | `2026-12-30 → 2027-01-08` | `@rainlyyy`, `@ngaciu136` | `Open` / `Todo` |
+| **1.3.2** | [`#8`](https://github.com/ngaciu136/project-qldacnttt/issues/8) | `1.3.2 Thiết kế giao diện người dùng` | `D04` | `must do` | `M3` | `12.33h` | `2026-12-30 → 2027-01-08` | `@duteso`, `@ngaciu136` | `Open` / `Todo` |
+| **1.3.3** | [`#9`](https://github.com/ngaciu136/project-qldacnttt/issues/9) | `1.3.3 Thiết kế quy trình nghiệp vụ và phân quyền` | `D04` | `must do` | `M3` | `9.33h` | `2026-12-30 → 2027-01-08` | `@tienanhpham60-jpg`, `@ngaciu136` | `Open` / `Todo` |
 
-### 2.4. Giai đoạn 1.4 — Phát triển ứng dụng (12 gói)
+### 2.4. Giai đoạn 1.4 — Phát triển ứng dụng (12 gói — Milestone `M4`)
 
-| Mã WBS | Mã Issue | Tiêu đề Issue trên GitHub | Bàn giao | Nhãn MoSCoW | Vai trò RACI gốc (R / A) | Assignees trên GitHub | Trạng thái Issue | Cột trên Board | Mô tả chi tiết (Body) |
-| :---: | :---: | :--- | :---: | :---: | :--- | :--- | :---: | :---: | :---: |
-| **1.4.1** | [`#10`](https://github.com/ngaciu136/project-qldacnttt/issues/10) | `1.4.1 Xây dựng chức năng tài khoản và quản lý người dùng` | `D05` | `must do` | **R:** Huy<br>**A:** Nga | `@rainlyyy`, `@ngaciu136` | `Open` | `Todo` | Chờ điền theo mẫu |
-| **1.4.2** | [`#11`](https://github.com/ngaciu136/project-qldacnttt/issues/11) | `1.4.2 Xây dựng chức năng quản lý thông tin sinh viên` | `D05` | `must do` | **R:** Huy<br>**A:** Nga | `@rainlyyy`, `@ngaciu136` | `Open` | `Todo` | Chờ điền theo mẫu |
-| **1.4.3** | [`#12`](https://github.com/ngaciu136/project-qldacnttt/issues/12) | `1.4.3 Xây dựng chức năng quản lý tòa nhà, tầng và phòng` | `D05` | `must do` | **R:** Sơn<br>**A:** Nga | `@duteso`, `@ngaciu136` | `Open` | `Todo` | Chờ điền theo mẫu |
-| **1.4.4** | [`#13`](https://github.com/ngaciu136/project-qldacnttt/issues/13) | `1.4.4 Xây dựng chức năng đăng ký ở KTX và khảo sát nguyện vọng` | `D05` | `must do` | **R:** Huy<br>**A:** Nga | `@rainlyyy`, `@ngaciu136` | `Open` | `Todo` | Chờ điền theo mẫu |
-| **1.4.5** | [`#14`](https://github.com/ngaciu136/project-qldacnttt/issues/14) | `1.4.5 Xây dựng chức năng tiếp nhận và xét duyệt hồ sơ` | `D05` | `must do` | **R:** Huy<br>**A:** Nga | `@rainlyyy`, `@ngaciu136` | `Open` | `Todo` | Chờ điền theo mẫu |
-| **1.4.6** | [`#15`](https://github.com/ngaciu136/project-qldacnttt/issues/15) | `1.4.6 Xây dựng thuật toán xếp ghép sinh viên vào phòng` | `D05` | `must do` | **R:** Sơn<br>**A:** Nga | `@duteso`, `@ngaciu136` | `Open` | `Todo` | Đầy đủ |
-| **1.4.7** | [`#16`](https://github.com/ngaciu136/project-qldacnttt/issues/16) | `1.4.7 Xây dựng chức năng kiểm tra sức chứa, tình trạng phòng và điều chỉnh thủ công` | `D05` | `should do` | **R:** Sơn<br>**A:** Nga | `@duteso`, `@ngaciu136` | `Open` | `Todo` | Chờ điền theo mẫu |
-| **1.4.8** | [`#17`](https://github.com/ngaciu136/project-qldacnttt/issues/17) | `1.4.8 Xây dựng chức năng tra cứu kết quả xếp phòng` | `D05` | `must do` | **R:** Huy<br>**A:** Nga | `@rainlyyy`, `@ngaciu136` | `Open` | `Todo` | Chờ điền theo mẫu |
-| **1.4.9** | [`#18`](https://github.com/ngaciu136/project-qldacnttt/issues/18) | `1.4.9 Xây dựng chức năng lưu lịch sử và chuyển phòng` | `D05` | `should do` | **R:** Sơn<br>**A:** Nga | `@duteso`, `@ngaciu136` | `Open` | `Todo` | Chờ điền theo mẫu |
-| **1.4.10** | [`#19`](https://github.com/ngaciu136/project-qldacnttt/issues/19) | `1.4.10 Xây dựng chức năng thông báo kết quả` | `D05` | `should do` | **R:** Huy<br>**A:** Nga | `@rainlyyy`, `@ngaciu136` | `Open` | `Todo` | Chờ điền theo mẫu |
-| **1.4.11** | [`#20`](https://github.com/ngaciu136/project-qldacnttt/issues/20) | `1.4.11 Xây dựng chức năng thống kê và xuất danh sách` | `D05` | `should do` | **R:** Huy<br>**A:** Nga | `@rainlyyy`, `@ngaciu136` | `Open` | `Todo` | Chờ điền theo mẫu |
-| **1.4.12** | [`#1`](https://github.com/ngaciu136/project-qldacnttt/issues/1) | `1.4.12 – Xây dựng chức năng AI gợi ý phòng phù hợp` | `D05` | `could do` | **R:** Sơn<br>**A:** Nga | `@duteso` | `Open` | `Backlog` | Đầy đủ |
+| Mã WBS | Mã Issue | Tiêu đề Issue trên GitHub | Bàn giao | Nhãn MoSCoW | Milestone | Estimate (`E`) | Thời gian (`Start → Target`) | Assignees sau cân bằng (`R` + `A`) | Trạng thái / Cột |
+| :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- | :---: |
+| **1.4.1** | [`#10`](https://github.com/ngaciu136/project-qldacnttt/issues/10) | `1.4.1 Xây dựng chức năng tài khoản và quản lý người dùng` | `D05` | `must do` | `M4` | `9.33h` | `2027-01-09 → 2027-02-12` | `@rainlyyy`, `@ngaciu136` | `Open` / `Todo` |
+| **1.4.2** | [`#11`](https://github.com/ngaciu136/project-qldacnttt/issues/11) | `1.4.2 Xây dựng chức năng quản lý thông tin sinh viên` | `D05` | `must do` | `M4` | `8.33h` | `2027-01-09 → 2027-02-12` | `@ngaciu136` | `Open` / `Todo` |
+| **1.4.3** | [`#12`](https://github.com/ngaciu136/project-qldacnttt/issues/12) | `1.4.3 Xây dựng chức năng quản lý tòa nhà, tầng và phòng` | `D05` | `must do` | `M4` | `11.33h` | `2027-01-09 → 2027-02-12` | `@duteso`, `@ngaciu136` | `Open` / `Todo` |
+| **1.4.4** | [`#13`](https://github.com/ngaciu136/project-qldacnttt/issues/13) | `1.4.4 Xây dựng chức năng đăng ký ở KTX và khảo sát nguyện vọng` | `D05` | `must do` | `M4` | `10.33h` | `2027-01-09 → 2027-02-12` | `@rainlyyy`, `@ngaciu136` | `Open` / `Todo` |
+| **1.4.5** | [`#14`](https://github.com/ngaciu136/project-qldacnttt/issues/14) | `1.4.5 Xây dựng chức năng tiếp nhận và xét duyệt hồ sơ` | `D05` | `must do` | `M4` | `9.33h` | `2027-01-09 → 2027-02-12` | `@ngaciu136`, `@tienanhpham60-jpg` | `Open` / `Todo` |
+| **1.4.6** | [`#15`](https://github.com/ngaciu136/project-qldacnttt/issues/15) | `1.4.6 Xây dựng thuật toán xếp ghép sinh viên vào phòng` | `D05` | `must do` | `M4` | `21.00h` | `2027-01-09 → 2027-02-12` | `@duteso`, `@rainlyyy`, `@ngaciu136` | `Open` / `Todo` |
+| **1.4.7** | [`#16`](https://github.com/ngaciu136/project-qldacnttt/issues/16) | `1.4.7 Xây dựng chức năng kiểm tra sức chứa, tình trạng phòng và điều chỉnh thủ công` | `D05` | `should do` | `M4` | `12.33h` | `2027-01-09 → 2027-02-12` | `@duteso`, `@ngaciu136` | `Open` / `Todo` |
+| **1.4.8** | [`#17`](https://github.com/ngaciu136/project-qldacnttt/issues/17) | `1.4.8 Xây dựng chức năng tra cứu kết quả xếp phòng` | `D05` | `must do` | `M4` | `6.33h` | `2027-01-09 → 2027-02-12` | `@tienanhpham60-jpg`, `@ngaciu136` | `Open` / `Todo` |
+| **1.4.9** | [`#18`](https://github.com/ngaciu136/project-qldacnttt/issues/18) | `1.4.9 Xây dựng chức năng lưu lịch sử và chuyển phòng` | `D05` | `should do` | `M4` | `9.33h` | `2027-01-09 → 2027-02-12` | `@rainlyyy`, `@ngaciu136` | `Open` / `Todo` |
+| **1.4.10** | [`#19`](https://github.com/ngaciu136/project-qldacnttt/issues/19) | `1.4.10 Xây dựng chức năng thông báo kết quả` | `D05` | `should do` | `M4` | `6.17h` | `2027-01-09 → 2027-02-12` | `@tienanhpham60-jpg`, `@ngaciu136` | `Open` / `Todo` |
+| **1.4.11** | [`#20`](https://github.com/ngaciu136/project-qldacnttt/issues/20) | `1.4.11 Xây dựng chức năng thống kê và xuất danh sách` | `D05` | `should do` | `M4` | `10.50h` | `2027-01-09 → 2027-02-12` | `@ngaciu136` | `Open` / `Todo` |
+| **1.4.12** | [`#1`](https://github.com/ngaciu136/project-qldacnttt/issues/1) | `1.4.12 – Xây dựng chức năng AI gợi ý phòng phù hợp` | `D05` | `could do` | `M4` | `13.00h` | `2027-01-09 → 2027-02-12` | `@ngaciu136`, `@duteso` | `Open` / `Backlog` |
 
-### 2.5. Giai đoạn 1.5 — Dữ liệu mẫu, kiểm thử và đánh giá thực nghiệm (5 gói)
+### 2.5. Giai đoạn 1.5 — Dữ liệu mẫu, kiểm thử và đánh giá thực nghiệm (5 gói — `#21` ở `M4`, `#22`–`#25` ở `M5`)
 
-| Mã WBS | Mã Issue | Tiêu đề Issue trên GitHub | Bàn giao | Nhãn MoSCoW | Vai trò RACI gốc (R / A) | Assignees trên GitHub | Trạng thái Issue | Cột trên Board | Mô tả chi tiết (Body) |
-| :---: | :---: | :--- | :---: | :---: | :--- | :--- | :---: | :---: | :---: |
-| **1.5.1** | [`#21`](https://github.com/ngaciu136/project-qldacnttt/issues/21) | `1.5.1 Xây dựng bộ dữ liệu mẫu giả lập KTX và kịch bản kiểm thử` | `D06` | `must do` | **R:** Tiến Anh<br>**A:** Tiến Anh | `@tienanhpham60-jpg` | `Open` | `Todo` | Chờ điền theo mẫu |
-| **1.5.2** | [`#22`](https://github.com/ngaciu136/project-qldacnttt/issues/22) | `1.5.2 Kiểm thử từng chức năng và kiểm thử tích hợp toàn hệ thống` | `D06` | `must do` | **R:** Tiến Anh<br>**A:** Tiến Anh | `@tienanhpham60-jpg` | `Open` | `Todo` | Chờ điền theo mẫu |
-| **1.5.3** | [`#23`](https://github.com/ngaciu136/project-qldacnttt/issues/23) | `1.5.3 Kiểm thử phân quyền, ràng buộc cứng – mềm và hiệu năng` | `D06` | `must do` | **R:** Tiến Anh<br>**A:** Tiến Anh | `@tienanhpham60-jpg` | `Open` | `Todo` | Chờ điền theo mẫu |
-| **1.5.4** | [`#24`](https://github.com/ngaciu136/project-qldacnttt/issues/24) | `1.5.4 Sửa lỗi và hoàn thiện ứng dụng` | `D05, D06` | `must do` | **R:** Huy, Sơn<br>**A:** Nga | `@duteso`, `@rainlyyy`, `@ngaciu136` | `Open` | `Todo` | Chờ điền theo mẫu |
-| **1.5.5** | [`#25`](https://github.com/ngaciu136/project-qldacnttt/issues/25) | `1.5.5 Tổng hợp nhật ký và đánh giá hiệu quả Agent-first IDE` | `D02` | `must do` | **R:** Nga, Tiến Anh<br>**A:** Nga | `@ngaciu136`, `@tienanhpham60-jpg` | `Open` | `Todo` | Chờ điền theo mẫu |
+| Mã WBS | Mã Issue | Tiêu đề Issue trên GitHub | Bàn giao | Nhãn MoSCoW | Milestone | Estimate (`E`) | Thời gian (`Start → Target`) | Assignees sau cân bằng (`R` + `A`) | Trạng thái / Cột |
+| :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- | :---: |
+| **1.5.1** | [`#21`](https://github.com/ngaciu136/project-qldacnttt/issues/21) | `1.5.1 Xây dựng bộ dữ liệu mẫu giả lập KTX và kịch bản kiểm thử` *(Fast-Tracking M4)* | `D06` | `must do` | `M4` | `11.33h` | `2027-01-26 → 2027-02-12` | `@tienanhpham60-jpg` | `Open` / `Todo` |
+| **1.5.2** | [`#22`](https://github.com/ngaciu136/project-qldacnttt/issues/22) | `1.5.2 Kiểm thử từng chức năng và kiểm thử tích hợp toàn hệ thống` | `D06` | `must do` | `M5` | `14.67h` | `2027-02-13 → 2027-03-02` | `@tienanhpham60-jpg`, `@ngaciu136` | `Open` / `Todo` |
+| **1.5.3** | [`#23`](https://github.com/ngaciu136/project-qldacnttt/issues/23) | `1.5.3 Kiểm thử phân quyền, ràng buộc cứng – mềm và hiệu năng` | `D06` | `must do` | `M5` | `12.33h` | `2027-02-13 → 2027-03-02` | `@tienanhpham60-jpg`, `@duteso` | `Open` / `Todo` |
+| **1.5.4** | [`#24`](https://github.com/ngaciu136/project-qldacnttt/issues/24) | `1.5.4 Sửa lỗi và hoàn thiện ứng dụng` | `D05, D06` | `must do` | `M5` | `17.00h` | `2027-02-13 → 2027-03-02` | `@rainlyyy`, `@duteso`, `@ngaciu136` | `Open` / `Todo` |
+| **1.5.5** | [`#25`](https://github.com/ngaciu136/project-qldacnttt/issues/25) | `1.5.5 Tổng hợp nhật ký và đánh giá hiệu quả Agent-first IDE` | `D02` | `must do` | `M5` | `12.33h` | `2027-02-13 → 2027-03-02` | `@ngaciu136`, `@rainlyyy` | `Open` / `Todo` |
 
-### 2.6. Giai đoạn 1.6 — Triển khai, báo cáo tổng kết và nghiệm thu (3 gói)
+### 2.6. Giai đoạn 1.6 — Triển khai, báo cáo tổng kết và nghiệm thu (3 gói — Milestone `M6`)
 
-| Mã WBS | Mã Issue | Tiêu đề Issue trên GitHub | Bàn giao | Nhãn MoSCoW | Vai trò RACI gốc (R / A) | Assignees trên GitHub | Trạng thái Issue | Cột trên Board | Mô tả chi tiết (Body) |
-| :---: | :---: | :--- | :---: | :---: | :--- | :--- | :---: | :---: | :---: |
-| **1.6.1** | [`#27`](https://github.com/ngaciu136/project-qldacnttt/issues/27) | `1.6.1 Chuẩn bị môi trường và triển khai bản demo` | `D05` | `must do` | **R:** Huy, Sơn<br>**A:** Nga | `@duteso`, `@rainlyyy` | `Open` | `Todo` | Chờ điền theo mẫu |
-| **1.6.2** | [`#28`](https://github.com/ngaciu136/project-qldacnttt/issues/28) | `1.6.2 Biên soạn tài liệu hướng dẫn sử dụng và báo cáo tổng kết` | `D07` | `must do` | **R:** Nga, Sơn<br>**A:** Nga | `@duteso`, `@ngaciu136` | `Open` | `Todo` | Chờ điền theo mẫu |
-| **1.6.3** | [`#29`](https://github.com/ngaciu136/project-qldacnttt/issues/29) | `1.6.3 Thiết kế slide, kịch bản demo và nghiệm thu bàn giao` | `D08` | `must do` | **R:** 4 thành viên<br>**A:** Nga | `@duteso`, `@rainlyyy`, `@ngaciu136`, `@tienanhpham60-jpg` | `Open` | `Todo` | Chờ điền theo mẫu |
+| Mã WBS | Mã Issue | Tiêu đề Issue trên GitHub | Bàn giao | Nhãn MoSCoW | Milestone | Estimate (`E`) | Thời gian (`Start → Target`) | Assignees sau cân bằng (`R` + `A`) | Trạng thái / Cột |
+| :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- | :---: |
+| **1.6.1** | [`#27`](https://github.com/ngaciu136/project-qldacnttt/issues/27) | `1.6.1 Chuẩn bị môi trường và triển khai bản demo` | `D05` | `must do` | `M6` | `8.50h` | `2027-03-03 → 2027-03-12` | `@rainlyyy`, `@duteso`, `@ngaciu136` | `Open` / `Todo` |
+| **1.6.2** | [`#28`](https://github.com/ngaciu136/project-qldacnttt/issues/28) | `1.6.2 Biên soạn tài liệu hướng dẫn sử dụng và báo cáo tổng kết` | `D07` | `must do` | `M6` | `18.33h` | `2027-03-03 → 2027-03-12` | `@ngaciu136`, `@tienanhpham60-jpg`, `@rainlyyy`, `@duteso` | `Open` / `Todo` |
+| **1.6.3** | [`#29`](https://github.com/ngaciu136/project-qldacnttt/issues/29) | `1.6.3 Thiết kế slide, kịch bản demo và nghiệm thu bàn giao` | `D08` | `must do` | `M6` | `12.33h` | `2027-03-03 → 2027-03-12` | `@ngaciu136`, `@tienanhpham60-jpg`, `@rainlyyy`, `@duteso` | `Open` / `Todo` |
 
 ---
 
@@ -125,7 +125,7 @@ Tại mốc hoàn thiện TH2, nhóm đã điền đầy đủ nội dung chuẩ
 1. **Issue `#30` — `1.1.1 Xác định mục tiêu và phạm vi dự án`** (`must do` | R: `@rainlyyy`, `@duteso` | A: `@ngaciu136`):
    - **Mô tả:** Xác định bối cảnh bài toán thực tiễn, mục tiêu SMART, danh mục sản phẩm bàn giao (`D01`–`D08`), phân định In-Scope và Out-of-Scope (`OS1`–`OS6`), giả định (`A1`–`A6`) và ràng buộc.
    - **Checklist nghiệm thu:** `[x]` Hoàn thiện `01_tong_quan_va_muc_tieu.md`; `[x]` Hoàn thiện `02_tuyen_bo_pham_vi.md`; `[x]` Đồng bộ lên nhánh `nhom11-66httt1`.
-2. **Issue `#31` — `1.1.2 Xác định đối tượng sử dụng và các bên liên quan`** (`must do` | R: `@rainlyyy` | A: `@ngaciu136`):
+2. **Issue `#31` — `1.1.2 Xác định đối tượng sử dụng và các bên liên quan`** (`must do` | R: `@ngaciu136`, `@tienanhpham60-jpg` | A: `@ngaciu136`):
    - **Mô tả:** Xác định 02 nhóm người dùng mục tiêu (Ban quản lý KTX, Sinh viên) và 05 bên liên quan (`ST01`–`ST05`), làm rõ vai trò, mối quan tâm và kỳ vọng.
    - **Checklist nghiệm thu:** `[x]` Liệt kê đầy đủ nhóm người dùng và `ST01`–`ST05`; `[x]` Trình bày bảng phân tích trong `01_tong_quan_va_muc_tieu.md`; `[x]` Nhóm trưởng kiểm duyệt và hợp nhất trên nhánh nhóm.
 3. **Issue `#32` — `1.1.3 Lập kế hoạch tiến độ, WBS, RACI và kiểm soát phạm vi`** (`must do` | R: `@ngaciu136`, `@tienanhpham60-jpg` | A: `@ngaciu136`):
@@ -137,7 +137,7 @@ Tại mốc hoàn thiện TH2, nhóm đã điền đầy đủ nội dung chuẩ
 4. **Issue `#2` — `1.1.4 Nghiên cứu tổng quan và thiết lập quy trình áp dụng Agent-first IDE`** (`must do` | R: `@rainlyyy`, `@duteso` | A: `@ngaciu136` | Bàn giao `D01`):
    - **Mô tả:** Nghiên cứu kiến trúc và cơ chế vận hành Agent-first IDE (agentic workflow, quản lý context, rules/skills); xây dựng quy trình phối hợp người – Agent qua tối thiểu 03 giai đoạn (Phân tích, Thiết kế/Lập trình, Kiểm thử) và bộ quy tắc/mẫu prompt chuẩn.
    - **Checklist nghiệm thu:** `[x]` Tổng hợp cơ sở lý thuyết, kiến trúc và cơ chế hoạt động; `[ ]` Hoàn thiện quy trình áp dụng ≥ 03 giai đoạn; `[ ]` Ban hành bộ quy tắc và mẫu prompt chuẩn được GVHD thông qua.
-5. **Issue `#3` — `1.2.1 Khảo sát quy trình quản lý ký túc xá`** (`must do` | R: `@rainlyyy` | A: `@ngaciu136` | Bàn giao `D04`):
+5. **Issue `#3` — `1.2.1 Khảo sát quy trình quản lý ký túc xá`** (`must do` | R: `@ngaciu136`, `@rainlyyy` | A: `@ngaciu136` | Bàn giao `D04`):
    - **Mô tả:** Tìm hiểu quy trình quản lý thông tin sinh viên, tiếp nhận hồ sơ đăng ký nội trú, xét duyệt đối tượng ưu tiên, xếp ghép phòng theo ràng buộc cứng–mềm, chuyển phòng và thống kê tại KTX ĐH Thủy Lợi.
    - **Checklist nghiệm thu:** `[x]` Thu thập quy chế và quy trình nghiệp vụ tham chiếu; `[ ]` Hoàn thiện tài liệu quy trình hiện trạng & điểm nghẽn; `[ ]` Rà soát đồng bộ thuật ngữ nghiệp vụ cho gói `1.2.2`.
 
@@ -146,22 +146,26 @@ Tại mốc hoàn thiện TH2, nhóm đã điền đầy đủ nội dung chuẩ
 6. **Issue `#4` — `1.2.2 Thu thập và phân tích yêu cầu chức năng`** (`Todo` — kéo sang `In Progress` khi Demo | `must do` | R: `@duteso` | A: `@ngaciu136` | Bàn giao `D04`):
    - **Mô tả:** Thu thập, phân tích và đặc tả chi tiết SRS cho 02 vai trò (Ban quản lý KTX và Sinh viên), bao phủ 100% In-Scope kèm sơ đồ Use Case và luồng chính/ngoại lệ.
    - **Checklist nghiệm thu:** `[ ]` Danh sách yêu cầu chức năng bao phủ 100% In-Scope; `[ ]` Sơ đồ Use Case tổng quát và phân rã 02 tác nhân; `[ ]` Tài liệu SRS không mâu thuẫn với `02_tuyen_bo_pham_vi.md`.
-7. **Issue `#15` — `1.4.6 Xây dựng thuật toán xếp ghép sinh viên vào phòng`** (`Todo` | `must do` | R: `@duteso` | A: `@ngaciu136` | Bàn giao `D05`):
+7. **Issue `#15` — `1.4.6 Xây dựng thuật toán xếp ghép sinh viên vào phòng`** (`Todo` | `must do` | R: `@duteso`, `@rainlyyy` | A: `@ngaciu136` | Bàn giao `D05`):
    - **Mô tả:** Thiết kế và cài đặt mô-đun thuật toán phân bổ sinh viên vào phòng bảo đảm **100% ràng buộc cứng** (giới tính, sức chứa tối đa, trạng thái phòng sẵn sàng) và tối ưu **ràng buộc mềm** (đối tượng ưu tiên, tương đồng thói quen sinh hoạt, khóa/ngành học).
    - **Checklist nghiệm thu:** `[ ]` 100% trường hợp xếp phòng không vi phạm ràng buộc cứng; `[ ]` Điểm tương đồng ràng buộc mềm tính toán minh bạch; `[ ]` Thời gian chạy cho **200+ hồ sơ sinh viên** đạt **dưới 5 giây**.
-8. **Issue `#1` — `1.4.12 – Xây dựng chức năng AI gợi ý phòng phù hợp`** (`Backlog` | `could do` | R: `@duteso` | A: `@ngaciu136` | Bàn giao `D05` mở rộng):
+8. **Issue `#1` — `1.4.12 – Xây dựng chức năng AI gợi ý phòng phù hợp`** (`Backlog` | `could do` | R: `@ngaciu136`, `@duteso` | A: `@ngaciu136` | Bàn giao `D05` mở rộng):
    - **Mô tả & Kiểm soát phạm vi:** Tính năng gợi ý phòng dựa trên thói quen sinh hoạt và phòng trống. Đánh giá tác động cho thấy nhóm gồm 04 thành viên làm bán thời gian cần bảo vệ lõi MVP (`#15 / 1.4.6`), do đó giữ tại `Backlog` (`could do`) để tránh phình phạm vi.
    - **Checklist dự kiến (khi kích hoạt):** `[ ]` Thiết kế luồng gợi ý phòng phù hợp; `[ ]` Cài đặt thử nghiệm không ảnh hưởng độ ổn định thuật toán chính.
 
 ---
 
-## 5. Lộ trình đồng bộ với Task 03 (Ước lượng PERT và Cân bằng nguồn lực)
+## 5. Trạng thái đồng bộ với Task 03 trên GitHub Projects (`projects/10`)
 
-Sau khi hoàn thiện bảng ước lượng 3 điểm PERT (`E_tổng = 343.17 giờ công` cho 31 gói) và phương án cân bằng tải 14 tuần tại [02_bang_uoc_luong_pert_wbs.md](../03-uoc-luong-nguon-luc/02_bang_uoc_luong_pert_wbs.md) và [03_danh_gia_va_can_bang_nguon_luc.md](../03-uoc-luong-nguon-luc/03_danh_gia_va_can_bang_nguon_luc.md), bảng ánh xạ trên GitHub Projects sẽ được cập nhật đồng bộ ở chặng tiếp theo theo 04 đầu việc:
+Nhóm đã hoàn tất việc đồng bộ trực tiếp bảng `https://github.com/users/ngaciu136/projects/10/views/3` và kho Issues với kết quả PERT (`E_tổng = 343.17h`) cùng lịch trình 14 tuần sau cân bằng tải (`[2.0, 1.5, 1.5, 5.0, 2.5, 1.5]` tuần):
 
-1. **Bổ sung trường `Estimate` (đơn vị giờ):** Gán đúng giá trị kỳ vọng `E` từ bảng PERT vào cả 31 Issues (ví dụ: `#15` = `21.00h`, `#24` = `17.00h`, `#28` = `18.33h`, `#1` = `13.00h`).
-2. **Thiết lập 06 Milestones (`M1`–`M6`) theo lịch trình sau cân bằng `[2.0, 1.5, 1.5, 5.0, 2.5, 1.5]` tuần:**
-   - Chú trọng **Fast-Tracking** kéo sớm Issue [`#21`](https://github.com/ngaciu136/project-qldacnttt/issues/21) (`1.5.1` — `11.33h`) từ `M5` về thực hiện song song ở nửa sau `M4` để giảm tải cho QA (`@tienanhpham60-jpg`).
-3. **Cập nhật `Assignees` theo phương án `Pair Work` và `Resource Smoothing`:**
-   - Bổ sung đồng thực hiện cho các gói xóa điểm nghẽn SPOF: `#7` (`1.3.1`: `@rainlyyy` + `@ngaciu136`), `#15` (`1.4.6`: `@duteso` + `@rainlyyy`), `#22` (`1.5.2`: `@tienanhpham60-jpg` + `@ngaciu136`), `#23` (`1.5.3`: `@tienanhpham60-jpg` + `@duteso`) và chia đều 4 thành viên ở `#28` (`1.6.2`).
-4. **Điền đầy đủ mô tả 03 phần cho 23 Issues còn lại (`#5`–`#14`, `#16`–`#25`, `#27`–`#29`)** trước khi kéo từng thẻ từ `Todo` sang `In Progress`.
+1. **Đã tạo đủ 06 Milestones (`#7`–`#12`) và gán 31/31 Issues:**
+   - `M1 (1.1) - Khởi động, lập kế hoạch & quy trình Agent-first IDE` (Due `2026-12-18`, 4 Issues: `#2`, `#30`–`#32`).
+   - `M2 (1.2) - Khảo sát & phân tích yêu cầu` (Due `2026-12-29`, 4 Issues: `#3`–`#6`).
+   - `M3 (1.3) - Thiết kế hệ thống & ERD 3NF` (Due `2027-01-08`, 3 Issues: `#7`–`#9`).
+   - `M4 (1.4 + #21) - Phát triển ứng dụng & dữ liệu mẫu` (Due `2027-02-12`, 13 Issues gồm Fast-Tracking `#21 / 1.5.1`: `#1`, `#10`–`#21`).
+   - `M5 (1.5) - Kiểm thử tích hợp, hiệu năng, sửa lỗi & đánh giá IDE` (Due `2027-03-02`, 4 Issues: `#22`–`#25`).
+   - `M6 (1.6) - Triển khai demo, báo cáo NCKH & nghiệm thu` (Due `2027-03-12`, 3 Issues: `#27`–`#29`).
+2. **Đã tạo trường `Estimate` (Number) và điền đủ `31/31` dòng (`Estimate`, `Start date`, `Target date`):** Khớp 100% giá trị kỳ vọng `E` từ [02_bang_uoc_luong_pert_wbs.md](../03-uoc-luong-nguon-luc/02_bang_uoc_luong_pert_wbs.md).
+3. **Đã cập nhật `Assignees` cho `31/31` Issues:** Bổ sung `@ngaciu136` vào `#1` và `#27`, áp dụng đầy đủ `Pair Work` (`#7`, `#15`, `#22`, `#23`, `#28`, `#29`) và điều chỉnh `R` theo Mục 5.2 của [03_danh_gia_va_can_bang_nguon_luc.md](../03-uoc-luong-nguon-luc/03_danh_gia_va_can_bang_nguon_luc.md).
+4. **Đầu việc trước khi thực thi từng thẻ:** Điền đầy đủ mô tả 03 phần cho `23` Issues còn lại (`#5`–`#14`, `#16`–`#25`, `#27`–`#29`) trước khi kéo từ `Todo` sang `In Progress`.
