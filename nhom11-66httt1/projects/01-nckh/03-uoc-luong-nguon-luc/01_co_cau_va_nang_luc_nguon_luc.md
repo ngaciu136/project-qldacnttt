@@ -29,14 +29,15 @@ RBS 1.0. NGUỒN LỰC DỰ ÁN NHÓM 11 (nhom11-66httt1)
 │   └── 1.1.4. Phân tích nghiệp vụ & Lập trình viên (BA / Dev) — Dương Thế Sơn
 │
 ├── 1.2. Hạ tầng tính toán & Thiết bị (Hardware / Compute)
-│   ├── 1.2.1. Máy tính cá nhân của 04 thành viên (Windows 11, localhost demo)
-│   └── 1.2.2. Tài nguyên Cloud / GPU mở rộng (Không sử dụng do thuộc Out-of-Scope OS4, OS6)
+│   ├── 1.2.1. Máy tính cá nhân của 04 thành viên (CPU, RAM, GPU/VRAM tích hợp, SSD — Windows 11, localhost demo)
+│   ├── 1.2.2. Cloud thử nghiệm (Colab, Kaggle, VPS / GPU mở rộng — không sử dụng do thuộc Out-of-Scope OS4, OS6)
+│   └── 1.2.3. Hệ quản trị cơ sở dữ liệu & lưu trữ cục bộ (MySQL 8.0 / PostgreSQL 15, dự phòng SQLite; SSD cục bộ)
 │
 ├── 1.3. Phần mềm, Công cụ & Dữ liệu (Software, APIs & Data)
-│   ├── 1.3.1. Agent-first IDE (gói miễn phí / hỗ trợ sinh viên)
+│   ├── 1.3.1. Agent-first IDE & API hỗ trợ (gói miễn phí / hỗ trợ sinh viên, ghi rõ hạn mức & tốc độ gọi)
 │   ├── 1.3.2. Công cụ quản trị mã nguồn & dự án (Git, GitHub, GitHub Projects, Excel, Markdown)
-│   ├── 1.3.3. Ngăn xếp công nghệ Web mã nguồn mở (Frontend, Backend, Database cục bộ)
-│   └── 1.3.4. Bộ dữ liệu mẫu giả lập KTX ĐH Thủy Lợi (≥ 200 hồ sơ SV, 30+ phòng, ≥ 2 khu nhà)
+│   ├── 1.3.3. Ngăn xếp công nghệ Web mã nguồn mở (Frontend, Backend, thư viện & framework)
+│   └── 1.3.4. Bộ dữ liệu mẫu giả lập KTX ĐH Thủy Lợi (dung lượng, giấy phép hợp pháp — ≥ 200 hồ sơ SV, 30+ phòng, ≥ 2 khu nhà)
 │
 └── 1.4. Ngân sách & Dự phòng (Budget & Contingency)
     ├── 1.4.1. Chi phí trực tiếp thực chi (0 VNĐ theo ràng buộc dự án)
@@ -54,17 +55,29 @@ RBS 1.0. NGUỒN LỰC DỰ ÁN NHÓM 11 (nhom11-66httt1)
 | 1.1.3   | Nguyễn Thạc Gia Huy — `BA / Dev`      | Tổng quan & mục tiêu, khảo sát, MoSCoW, kiến trúc & ERD (3NF), code Backend/Frontend              | 12 giờ rảnh/tuần × 14 tuần (`Focus Factor = 0.75`) |     `person-hours`     | Đơn giá quy đổi giả định: `100.000 VNĐ/giờ`                  |
 | 1.1.4   | Dương Thế Sơn — `BA / Dev`            | Tuyên bố phạm vi, SRS, UI mockup, thuật toán xếp ghép phòng, lịch sử & chuyển phòng               | 12 giờ rảnh/tuần × 14 tuần (`Focus Factor = 0.75`) |     `person-hours`     | Đơn giá quy đổi giả định: `100.000 VNĐ/giờ`                  |
 | **1.2** | **Hạ tầng tính toán & Thiết bị**      |                                                                                                   |                                                    |                        |                                                              |
-| 1.2.1   | Máy tính cá nhân (04 Laptop)          | Windows 11, CPU Core i5 / Ryzen 5 trở lên, RAM 8–16 GB, SSD 256–512 GB                            |             4 máy (`8–16 GB RAM/máy`)              |      Máy / GB RAM      | Đủ chạy Web server, CSDL cục bộ & test 200+ SV < 5 giây      |
-| 1.2.2   | Hạ tầng Cloud / GPU thuê ngoài        | Không thuê VPS, Cloud hosting hay GPU rời                                                         |                 0 giờ GPU / 0 VNĐ                  |    Giờ GPU / Tháng     | Tuân thủ `OS4` (chạy demo cục bộ) và `OS6` (không train LLM) |
-| **1.3** | **Phần mềm, Công cụ & Dữ liệu**       |                                                                                                   |                                                    |                        |                                                              |
-| 1.3.1   | Agent-first IDE                       | Công cụ phát triển tích hợp AI Agent hỗ trợ phân tích, sinh mã & kiểm thử                         |           4 tài khoản gói miễn phí / SV            | Tài khoản / Quota ngày | Bị giới hạn quota yêu cầu; bắt buộc người duyệt 100% đầu ra  |
+| 1.2.1   | Máy tính cá nhân (04 Laptop)          | Windows 11, CPU Core i5 / Ryzen 5 trở lên, RAM 8–16 GB, GPU tích hợp (onboard, `0 GB VRAM rời`), SSD 256–512 GB |             4 máy (`8–16 GB RAM/máy`)              |  Máy / GB RAM / VRAM   | Đủ chạy Web server, CSDL cục bộ & test 200+ SV < 5 giây      |
+| 1.2.2   | Cloud thử nghiệm (Colab, Kaggle, VPS) | Không sử dụng Google Colab, Kaggle GPU, VPS hay Cloud hosting thuê ngoài                          |                 0 giờ GPU / 0 VNĐ                  |    Giờ GPU / Tháng     | Tuân thủ `OS4` (chạy demo cục bộ) và `OS6` (không train LLM) |
+| 1.2.3   | Hệ quản trị CSDL & lưu trữ cục bộ     | `MySQL 8.0` / `PostgreSQL 15` (dự phòng `SQLite` nhẹ); lưu trữ mã nguồn & dữ liệu trực tiếp trên SSD laptop |      1 bộ cài/máy (`~0.5–2 GB` DB & dữ liệu)       |   Bộ cài đặt / GB      | Miễn phí bản quyền, chạy `localhost`, không thuê Cloud DB    |
+| **1.3** | **Phần mềm, API & Dữ liệu**           |                                                                                                   |                                                    |                        |                                                              |
+| 1.3.1   | Agent-first IDE & API AI (Free Tier)  | Công cụ IDE tích hợp AI Agent hỗ trợ phân tích, sinh mã & kiểm thử (gói miễn phí / hỗ trợ sinh viên) |           4 tài khoản gói miễn phí / SV            | Request / Token / Ngày | Ghi rõ hạn mức & phương án dự phòng tại **Bảng 1.2**; duyệt 100% đầu ra |
 | 1.3.2   | Quản trị dự án & Tài liệu             | Git, GitHub (Fork/Branch `nhom11-66httt1`, GitHub Projects), Markdown, Excel, Draw.io/Mermaid     |             4 tài khoản GitHub cá nhân             |       Tài khoản        | Lưu vết lịch sử commit & bảng công việc minh bạch            |
-| 1.3.3   | Ngăn xếp công nghệ Web & CSDL         | Mã nguồn mở: Node.js ≥ 18.x hoặc Python ≥ 3.10, Framework Web phổ biến, MySQL 8.0 / PostgreSQL 15 |           1 bộ môi trường chuẩn hóa/máy            |       Bộ cài đặt       | Miễn phí bản quyền, dễ cài đặt cục bộ khi demo               |
-| 1.3.4   | Bộ dữ liệu mẫu giả lập KTX            | Tự sinh dữ liệu giả lập độc lập: ≥ 200 hồ sơ SV, 30+ phòng, ≥ 2 khu nhà, 0% dữ liệu thật          |          ~5 – 20 MB (`≥ 200` bản ghi SV)           |      MB / Bản ghi      | Không dùng CCCD/SĐT thật; đáp ứng tiêu chí nghiệm thu `D06`  |
+| 1.3.3   | Thư viện, Framework & Runtime Web     | Mã nguồn mở: `Node.js ≥ 18.x` hoặc `Python ≥ 3.10`, Framework Web/thư viện phổ biến (CSDL xem `1.2.3`) |           1 bộ môi trường chuẩn hóa/máy            |       Bộ cài đặt       | Miễn phí bản quyền (MIT/Apache/BSD), dễ cài đặt cục bộ       |
+| 1.3.4   | Bộ dữ liệu mẫu giả lập KTX            | Tự sinh dữ liệu giả lập độc lập: ≥ 200 hồ sơ SV, 30+ phòng, ≥ 2 khu nhà, 0% dữ liệu cá nhân thật  |          ~5 – 20 MB (`≥ 200` bản ghi SV)           |      MB / Bản ghi      | **Giấy phép:** Tự sinh nội bộ (không vướng bản quyền bên thứ ba, 0% PII thật) |
 | **1.4** | **Ngân sách & Dự phòng**              |                                                                                                   |                                                    |                        |                                                              |
 | 1.4.1   | Chi phí tiền mặt thực chi             | Không phát sinh chi phí thuê server, mua API hay mua dữ liệu thương mại                           |                        `0`                         |         `VNĐ`          | Bắt buộc theo mục Ràng buộc trong `02_tuyen_bo_pham_vi.md`   |
 | 1.4.2   | Chi phí nhân công quy đổi giả định    | Tính theo công thức `Tổng giờ công kỳ vọng (E) × Đơn giá vai trò giả định`                        |          Tổng hợp chi tiết tại File `02`           |         `VNĐ`          | Phục vụ thực hành lập dự toán dự án CNTT chuẩn               |
 | 1.4.3   | Quỹ dự phòng rủi ro (`Contingency`)   | Dự phòng cho phát sinh sửa lỗi, cân bằng tải và làm quen công cụ                                  |               `15%` tổng nỗ lực `E`                |      `%` / `VNĐ`       | Nằm trong ngưỡng chuẩn `10% – 20%`, tách thành dòng riêng    |
+
+### Bảng 1.2. Giới hạn hạn mức & phương án dự phòng cho tài nguyên `0 VNĐ`
+
+> Theo quy định quản trị nguồn lực, mọi tài nguyên miễn phí (`0 VNĐ`) đều phải ghi rõ giới hạn hạn mức và phương án dự phòng khi chạm ngưỡng.
+
+| Tài nguyên `0 VNĐ` | Chi phí | Giới hạn hạn mức & tốc độ gọi (Free Tier) | Phương án dự phòng khi chạm hạn mức |
+| :--- | :---: | :--- | :--- |
+| **Agent-first IDE & API AI (gói Free / SV)** | `0 VNĐ` | Giới hạn theo chính sách từng tài khoản/nhà cung cấp: số lượt yêu cầu (`request`/ngày hoặc credit/tháng), giới hạn ngữ cảnh (`token`/lần gọi) và tốc độ gọi (`rate limit` — bị tạm khóa/giảm tốc khi gọi liên tục). Không dùng khóa API trả phí. | Luân phiên 04 tài khoản sinh viên, chia nhỏ prompt/context theo từng module thay vì gửi cả repo, tái sử dụng mẫu `rules/prompt` đã tối ưu và chuyển sang tự viết/review thủ công với các tác vụ CRUD nhỏ. |
+| **GitHub & GitHub Projects (Free)** | `0 VNĐ` | Dung lượng tối đa `100 MB/tệp` (không đẩy tệp nén/thư viện nặng); giới hạn phút chạy CI/Actions nếu sử dụng cho tài khoản cá nhân. | Không commit `node_modules/`, tệp rác, video/dataset lớn; kiểm thử và build hoàn toàn trên máy cá nhân trước khi tạo PR. |
+| **Cloud thử nghiệm (Colab / Kaggle / VPS)** | `0 VNĐ` | `0 giờ GPU / 0 VNĐ` — dự án **không sử dụng** (`OS4`, `OS6`) do bài toán xếp ghép `200–500` SV chạy trên CPU cục bộ mất `< 1 giây`. | Nếu phát sinh nhu cầu benchmark lớn ngoài dự kiến, ưu tiên tối ưu thuật toán/truy vấn cục bộ và chạy trên máy có RAM cao nhất trong nhóm (`16 GB`). |
+| **Hệ quản trị CSDL & lưu trữ cục bộ (`MySQL`/`PostgreSQL`)** | `0 VNĐ` | Giới hạn theo phần cứng laptop cá nhân (`RAM 8–16 GB`, dung lượng SSD trống từng máy). | Chuyển sang `SQLite` hoặc `Docker Compose` cấu hình gọn nhẹ nếu máy thành viên yếu; xuất sẵn file seed `JSON`/`SQL` tĩnh để khôi phục nhanh khi demo. |
 
 ---
 
