@@ -10,7 +10,7 @@
   - [Ma trận trách nhiệm RACI và kiểm soát phạm vi (04_raci_va_kiem_soat_pham_vi.md)](../01-pham-vi-du-an/04_raci_va_kiem_soat_pham_vi.md)
   - [Bảng ánh xạ WBS sang GitHub Issues (02_bang_anh_xa_wbs_issues.md)](../02-anh-xa-github-project/02_bang_anh_xa_wbs_issues.md)
   - [Cơ cấu và năng lực nguồn lực (01_co_cau_va_nang_luc_nguon_luc.md)](./01_co_cau_va_nang_luc_nguon_luc.md)
-- **Phiên bản:** `1.1`
+- **Phiên bản:** `1.2`
 
 ---
 
@@ -188,14 +188,19 @@ Bảng dưới đây tổng hợp trực tiếp từ cột `E` của 31 gói PER
 
 > **Lưu ý đọc bảng:** Tỷ trọng `7.16%` của **Vũ Thị Nga** và `17.51%` của **Phạm Tiến Anh** chỉ phản ánh giờ trực tiếp giữ vai trò `R` trong RACI gốc; phần công sức quản lý dự án (`28/31` gói `A` của PM) và kiểm duyệt chéo/góp ý (`24/31` gói `C` của QA) nằm trong khối `A`/`C` Overhead ở Mục 3.3 và được cân bằng lại ở [03_danh_gia_va_can_bang_nguon_luc.md](./03_danh_gia_va_can_bang_nguon_luc.md) để bảo đảm đóng góp cân xứng `25%` mỗi thành viên theo [danhsachnhom.md](../../../danhsachnhom.md).
 
-### 4.2. Nhu cầu công cụ, phần mềm và hạ tầng kỹ thuật
+### 4.2. Nhu cầu hạ tầng, phần mềm, API, dữ liệu và phương án dự phòng tài nguyên miễn phí (`0 VNĐ`)
 
-| Nhóm nguồn lực | Thành phần cụ thể | Giai đoạn sử dụng chính | Hình thức cấp phép / Chi phí | Ghi chú sử dụng |
-| :--- | :--- | :---: | :---: | :--- |
-| **Môi trường AI & Soạn thảo** | Agent-first IDE (gói miễn phí / hỗ trợ sinh viên) | `1.1` – `1.6` | `0 VNĐ` | Tuân thủ bộ rules/prompts ở `1.1.4`; 100% đầu ra phải được kiểm duyệt trước khi commit. |
-| **Quản lý phiên bản & Tài liệu** | Git, GitHub (nhánh `nhom11-66httt1`), Markdown, Excel, Draw.io/Mermaid, Figma (free) | `1.1` – `1.6` | `0 VNĐ` | Chỉ commit trong thư mục `nhom11-66httt1/`; lưu trữ báo cáo, sơ đồ ERD/Use Case/UI. |
-| **Nền tảng phần mềm & CSDL** | Ngăn xếp Web mã nguồn mở (`Node.js ≥ 18.x` hoặc `Python ≥ 3.10`), `MySQL 8.0` / `PostgreSQL 15` | `1.3` – `1.6` | `0 VNĐ` | Cài đặt cục bộ trên Windows 11 phục vụ phát triển, kiểm thử hiệu năng và demo. |
-| **Phần cứng & Kết nối** | 04 máy tính cá nhân của thành viên nhóm `66HTTT1`, mạng Internet ổn định | `1.1` – `1.6` | `0 VNĐ` (Sẵn có) | Đáp ứng chạy đồng thời IDE, CSDL cục bộ và trình duyệt kiểm thử responsive. |
+Bảng dưới đây bổ sung chi tiết **phạm vi phi nhân sự**, **giới hạn hạn mức (quota)** và **phương án thay thế** đối với toàn bộ tài nguyên `0 VNĐ` được dùng trong các gói công việc PERT (đồng bộ với RBS 4 nhóm tại [File 01](./01_co_cau_va_nang_luc_nguon_luc.md) và đánh giá khả thi tại [File 03](./03_danh_gia_va_can_bang_nguon_luc.md)):
+
+| Nhóm RBS | Thành phần cụ thể | Giai đoạn | Chi phí | Hạn mức / Giới hạn tài nguyên miễn phí | Phương án thay thế khi hết quota / quá tải |
+| :--- | :--- | :---: | :---: | :--- | :--- |
+| **1.2.1 Phần cứng cá nhân** | 04 laptop thành viên (`Windows 11`): CPU Core i5 / Ryzen 5+, RAM `8–16 GB`, SSD `256–512 GB`, **GPU/VRAM: card tích hợp (onboard), không yêu cầu GPU rời (`0 GB VRAM` chuyên dụng)** | `1.1` – `1.6` | `0 VNĐ` *(Sẵn có)* | Đủ chạy cục bộ Web server, CSDL và thuật toán `200–500` SV (`< 5 giây` trên CPU). | Tắt ứng dụng nền nặng; chuyển sang `SQLite` hoặc `Docker Compose` tối giản nếu máy `8 GB RAM` bị chậm. |
+| **1.2.2 Cloud thử nghiệm** | Không thuê VPS, Cloud hosting hay GPU rời (tuân thủ `OS4`, `OS6`) | — | `0 VNĐ` | `0 giờ GPU` / `0 VNĐ` thuê ngoài. | Nếu cần chạy benchmark nặng ngoài máy cá nhân: dùng `Google Colab` / `Kaggle` gói Free (tuân thủ giới hạn phiên chạy miễn phí, không đưa dữ liệu thật). |
+| **1.2.3 CSDL & Lưu trữ** | Hệ quản trị CSDL quan hệ mã nguồn mở `MySQL 8.0` / `PostgreSQL 15` cài đặt cục bộ; lưu trữ tài liệu & mã nguồn trên GitHub | `1.3` – `1.6` | `0 VNĐ` | Lưu trữ CSDL & file seed dự kiến `~5–20 MB` (trên SSD cá nhân `256–512 GB`); GitHub giới hạn tệp lẻ `< 100 MB` và khuyến nghị dung lượng repo nhỏ. | Xuất file seed JSON/SQL tĩnh gọn nhẹ; dùng `SQLite` cho bản demo máy yếu; tuyệt đối không đẩy `node_modules/`, file nén hoặc dump DB lớn lên repo. |
+| **1.3.1 Agent-first IDE & API AI** | `Agent-first IDE` (gói miễn phí / hỗ trợ sinh viên) và API/scoring nội bộ của `1.4.12` (*Heuristic / Scoring*, không bắt buộc gọi LLM trả phí) | `1.1` – `1.6` | `0 VNĐ` | **Giới hạn request/token & tốc độ gọi (RPM/RPD):** phụ thuộc gói miễn phí của IDE nhóm chốt tại `1.1.4` (`#2`) — **cần điền con số quota thực tế** theo từng tài khoản khi bắt đầu `M1`. `1.4.12` ưu tiên thuật toán heuristic nội bộ (`0` chi phí token API). | Luân phiên 04 tài khoản sinh viên, chia nhỏ prompt và giữ context gọn theo từng module, viết mã thủ công cho các chức năng CRUD đơn giản; với `1.4.12` có thể kích hoạt Change Request tạm hoãn (*Could Have*). |
+| **1.3.2 Quản trị dự án & Thiết kế** | Git, GitHub / GitHub Projects (`nhom11-66httt1`), Markdown, Excel, Draw.io/Mermaid, `Figma` (gói Free) | `1.1` – `1.6` | `0 VNĐ` | Repo công khai không giới hạn phút GitHub Actions tiêu chuẩn; `Figma Free` giới hạn số lượng file/project chỉnh sửa cộng tác trong Starter team. | Dùng `Draw.io` / `Mermaid` (mã nguồn mở, không giới hạn file) và wireframe Markdown/HTML trực tiếp khi chạm giới hạn `Figma Free`. |
+| **1.3.3 Ngăn xếp Web & Thư viện** | Mã nguồn mở: `Node.js ≥ 18.x` hoặc `Python ≥ 3.10`, các thư viện/framework Web phổ biến *(chốt tên phiên bản cụ thể tại `1.3.1` / `#7`)* | `1.3` – `1.6` | `0 VNĐ` | Không giới hạn bản quyền thương mại (giấy phép mã nguồn mở như MIT/Apache/BSD). | Ưu tiên thư viện gọn, phổ biến và có tài liệu chính thức rõ ràng để dễ bảo trì khi hết quota AI. |
+| **1.3.4 Bộ dữ liệu mẫu (Dataset)** | Dữ liệu giả lập KTX ĐH Thủy Lợi: `≥ 200` hồ sơ SV, `≥ 30` phòng, `≥ 02` khu nhà (`D06`, gói `1.5.1` / `#21`) | `1.5` – `1.6` | `0 VNĐ` | **Dung lượng:** `~5–20 MB`. **Giấy phép hợp pháp:** *Synthetic data* tự sinh độc lập bằng script Python phục vụ nội bộ đồ án NCKH, `0%` dữ liệu cá nhân thật (`CCCD`/`SĐT`/mật khẩu), không ràng buộc bản quyền bên thứ ba. | Lưu sẵn bản seed tĩnh (`JSON`/`SQL`) đã làm sạch để tái tạo nhanh dữ liệu chuẩn khi demo hoặc chạy benchmark lặp lại. |
 
 ### 4.3. Dự toán chi phí nhân công quy đổi giả định (`VNĐ`) và Quỹ dự phòng `15%`
 
@@ -209,11 +214,12 @@ Thực hiện quy đổi giả định từ giờ công (`E` + `A`/`C` Overhead)
 | **4. Nhân công — Dương Thế Sơn** | `Thành viên (BA / Dev)` | `100.000` | `128.08h + 5.00h = 133.08h` | `13.308.000` | `0 VNĐ` |
 | **Tổng chi phí nhân công quy đổi (trước dự phòng)** | **04 thành viên** | — | **`377.49h`** *(tổng dòng làm tròn `377.48h`)* | **`37.825.200 VNĐ`** | **`0 VNĐ`** |
 | **5. Hạ tầng, Phần mềm, IDE & Dữ liệu giả lập** | Máy cá nhân, gói SV, mã nguồn mở | `0` | Theo Bảng `4.2` | `0` | `0 VNĐ` |
-| **6. Quỹ dự phòng rủi ro (`Contingency Reserve`)** | **`15%`** tách dòng riêng | — | **`+51.48 giờ công`** *(15% tổng `E`)* | **`5.673.780 VNĐ`** | **`0 VNĐ`** |
-| **TỔNG DỰ TOÁN QUY ĐỔI GIẢ ĐỊNH (Gồm dự phòng `15%`)** | **Full Scope (`31` gói WBS)** | — | **`428.97 giờ công`** | **`43.498.980 VNĐ`** | **`0 VNĐ`** |
+| **6. Quỹ dự phòng rủi ro (`Contingency Reserve`)** | **`15%`** tách dòng riêng | — | **`+51.48 giờ công`** *(15% × `E`)* / *(`+56.62h` nếu tính 15% × `(E + A/C)`)* | **`5.673.780 VNĐ`** *(15% × `37.825.200`)* | **`0 VNĐ`** |
+| **TỔNG DỰ TOÁN QUY ĐỔI GIẢ ĐỊNH (Gồm dự phòng `15%`)** | **Full Scope (`31` gói WBS)** | — | **`428.97 giờ công`** *(tính theo `15% × E`)* | **`43.498.980 VNĐ`** | **`0 VNĐ`** |
 
 > **Ghi chú:**
-> - Theo phân công **sau cân bằng tải** ở Mục 5.3 của [03_danh_gia_va_can_bang_nguon_luc.md](./03_danh_gia_va_can_bang_nguon_luc.md) (`Nga 90.57h`, `Tiến Anh 84.08h`, `Huy 94.50h`, `Sơn 108.33h`), chi phí nhân công quy đổi giả định tương ứng là **`38.718.600 VNĐ`** trước dự phòng và **`44.526.390 VNĐ`** nếu cộng đủ **`15%`** dự phòng.
+> - **Giải trình cơ sở tính dòng dự phòng `15%`:** Về mặt **giờ công**, nhóm đồng bộ với File `01` và File `03` theo công thức `15% × tổng E (343.17h) = +51.48 giờ công` (tổng `428.97h`). Về mặt **tiền quy đổi giả định (`VNĐ`)**, con số `5.673.780 VNĐ` được tính theo `15% × tổng chi phí nhân công quy đổi trước dự phòng (37.825.200 VNĐ)` (tương ứng `+56.62 giờ công` nếu áp dụng `15%` lên cả `E + A/C Overhead = 377.49h`, tổng giờ `434.11h` — vẫn nằm trong quỹ khả dụng `462.00h`). Nếu quy đổi riêng `15% × chi phí nhân công trực tiếp E (34.206.800 VNĐ)` thì dự phòng là `5.131.020 VNĐ` và tổng dự toán giả định là `42.956.220 VNĐ`.
+> - Theo phân công **sau cân bằng tải** ở Mục 5.3 của [03_danh_gia_va_can_bang_nguon_luc.md](./03_danh_gia_va_can_bang_nguon_luc.md) (`Nga 90.57h`, `Tiến Anh 84.08h`, `Huy 94.50h`, `Sơn 108.33h`), chi phí nhân công quy đổi giả định tương ứng là **`38.718.600 VNĐ`** trước dự phòng và **`44.526.390 VNĐ`** nếu cộng đủ **`15%`** dự phòng (`15% × 38.718.600`).
 > - Toàn bộ con số `VNĐ` trên là **chi phí quy đổi giả định phục vụ học thuật**; **tổng chi phí tiền mặt thực chi của nhóm sinh viên vẫn giữ đúng `0 VNĐ`** theo ràng buộc của đề tài.
 
 ---
