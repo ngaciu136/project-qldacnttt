@@ -3,13 +3,15 @@
 **Nhóm 11 · 66HTTT1 · Dương Thế Sơn**
 Đề tài nghiên cứu ứng dụng Agent-first IDE trong xây dựng hệ thống quản lý và xếp ghép phòng ký túc xá Trường Đại học Thủy lợi.
 
-> **Phương án đề xuất** khi [file 01](01_quan_he_phu_thuoc_va_thoi_luong.md) còn trống. Với 31 gói, kể cả AI gợi ý phòng, lịch sớm nhất theo quan hệ công việc dài **109,6 ngày lịch**. So với 14 tuần (98 ngày), dự án vượt **11,6 ngày** ngay cả trước khi xử lý trùng nhân lực. Đây là mô hình lập kế hoạch từ đầu dự án, chưa cập nhật tiến độ thực tế.
+> **Lịch cơ sở gồm 31 gói công việc, trong đó 17 gói nằm trên đường găng.** Thời gian hoàn thành theo CPM là **116 ngày lịch**, vượt mục tiêu 14 tuần (98 ngày) **18 ngày**. Lịch này chưa xét xung đột nhân lực.
 
 ## 1. Cơ sở tính thời lượng
 
-- Lấy mã WBS, số Issue và công sức kỳ vọng E từ [bảng PERT](../03-uoc-luong-nguon-luc/02_bang_uoc_luong_pert_wbs.md). Tổng 31 giá trị đã làm tròn là 343,12 giờ công. Không cộng thêm dự phòng 15% vào từng gói.
-- Dùng người thực hiện R trong [ma trận RACI](../01-pham-vi-du-an/04_raci_va_kiem_soat_pham_vi.md) và [quỹ giờ TH3](../03-uoc-luong-nguon-luc/01_co_cau_va_nang_luc_nguon_luc.md). Với 75% thời gian hữu ích, Nga và Tiến Anh có 7,5 giờ/người/tuần, Huy và Sơn có 9 giờ/người/tuần.
-- Giả định công việc chia đều cho n người, thực hiện song song, giờ hữu ích phân bổ đều trên 7 ngày. Gói kết thúc khi người có ít giờ nhất hoàn tất phần mình. Lấy **D = 7 × E / (n × số giờ hữu ích mỗi tuần của người ít giờ nhất)**, làm tròn lên đến 0,1 ngày. Ví dụ 1.4.6 cần 21 giờ, Huy và Sơn mỗi người làm 10,5 giờ nên D = 7 × 10,5 / 9 ≈ 8,2 ngày sau làm tròn lên.
+Bảng CPM sử dụng cột **D (ngày lịch)** tại mục 1.3 và các công việc tiền nhiệm tại mục 2.2 của [File 01 – Quan hệ phụ thuộc và thời lượng](01_quan_he_phu_thuoc_va_thoi_luong.md). Mạng gồm 31 gói WBS và 49 quan hệ kết thúc – bắt đầu, độ trễ bằng 0.
+
+Công sức E lấy từ [bảng PERT](../03-uoc-luong-nguon-luc/02_bang_uoc_luong_pert_wbs.md). Theo [quỹ giờ khả dụng](../03-uoc-luong-nguon-luc/01_co_cau_va_nang_luc_nguon_luc.md), Nga và Tiến Anh mỗi người có 7,5 giờ/tuần, Huy và Sơn mỗi người có 9 giờ/tuần. Gọi H là tổng số giờ khả dụng mỗi tuần của những người trực tiếp thực hiện gói.
+
+**D = ⌈7 × E / H⌉**. Chỉ làm tròn lên ở bước cuối để thu được số nguyên ngày lịch. Ví dụ, gói 1.4.6 cần 21 giờ công. Huy và Sơn có tổng cộng 18 giờ/tuần nên D = ⌈7 × 21 / 18⌉ = **9 ngày**.
 
 ## 2. Mạng công việc PDM
 
@@ -139,10 +141,14 @@ W31 --> W32
 Mốc 0 là đầu ngày đầu tiên. Mọi thời điểm tính bằng ngày kể từ mốc này, không cộng thêm 1 ngày khi chuyển việc.
 
 1. Tính tiến từ đầu mạng. ES là thời điểm bắt đầu sớm nhất, bằng EF lớn nhất của các việc trước, hoặc 0 nếu không có việc trước. EF = ES + D là thời điểm kết thúc sớm nhất.
-2. Tính lùi từ cuối mạng. Đặt LF của gói cuối bằng 109,6. Với các gói khác, LF là thời điểm kết thúc muộn nhất, bằng LS nhỏ nhất của các việc sau. LS = LF − D là thời điểm bắt đầu muộn nhất.
+2. Tính lùi từ cuối mạng. Đặt LF của gói cuối bằng 116. Với các gói khác, LF là thời điểm kết thúc muộn nhất, bằng LS nhỏ nhất của các việc sau. LS = LF − D là thời điểm bắt đầu muộn nhất.
 3. Độ dự trữ toàn phần TF = LS − ES = LF − EF. TF tính theo mốc hoàn thành của mạng, không theo hạn 98 ngày.
 
-Ví dụ, 1.4.6 phải đợi cả quản lý phòng và duyệt hồ sơ. ES = max(46,3; 57,7) = 57,7 và EF = 57,7 + 8,2 = 65,9. Khi tính lùi, ba việc kế tiếp là 1.4.8, 1.4.9 và 1.5.3 có LS lần lượt 71,2, 65,9 và 84,1. Vì vậy LF = 65,9, LS = 57,7 và TF = 0.
+Ví dụ tính cho gói **1.4.6 – Xếp phòng** với D = 9 ngày.
+
+- Tính tiến. Quản lý phòng (1.4.3) kết thúc ở mốc 49, duyệt hồ sơ (1.4.5) kết thúc ở mốc 62. Gói xếp phòng phải chờ cả hai nên ES = max(49, 62) = 62 và EF = 62 + 9 = 71.
+- Tính lùi. Ba gói kế tiếp 1.4.8, 1.4.9 và 1.5.3 có LS lần lượt là 77, 71 và 90. Do đó LF = min(77, 71, 90) = 71 và LS = 71 − 9 = 62.
+- TF = 62 − 62 = 0. Gói này nằm trên đường găng.
 
 ## 4. Bảng kết quả CPM
 
@@ -150,55 +156,56 @@ Tên công việc được rút gọn. Cột trước chỉ ghi các gói phụ 
 
 | WBS | Issue | Công việc | Người thực hiện | Trước | E (giờ) | D | ES | EF | LS | LF | TF |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
-| **1.1.1** | **#30** | **Phạm vi** | **Huy, Sơn** | **–** | **8,17** | **3,2** | **0,0** | **3,2** | **0,0** | **3,2** | **0,0** |
-| 1.1.2 | #31 | Bên liên quan | Nga, Tiến Anh | – | 5,17 | 2,5 | 0,0 | 2,5 | 0,7 | 3,2 | 0,7 |
-| 1.1.3 | #32 | Kế hoạch | Nga, Tiến Anh | 1.1.1, 1.1.2 | 12,33 | 5,8 | 3,2 | 9,0 | 11,6 | 17,4 | 8,4 |
-| 1.1.4 | #2 | Agent-first IDE | Huy, Sơn | 1.1.3 | 14,67 | 5,8 | 9,0 | 14,8 | 17,4 | 23,2 | 8,4 |
-| **1.2.1** | **#3** | **Khảo sát** | **Nga, Huy** | **1.1.1, 1.1.2** | **9,33** | **4,4** | **3,2** | **7,6** | **3,2** | **7,6** | **0,0** |
-| **1.2.2** | **#4** | **Chức năng** | **Sơn** | **1.2.1** | **12,33** | **9,6** | **7,6** | **17,2** | **7,6** | **17,2** | **0,0** |
-| 1.2.3 | #5 | Phi chức năng | Tiến Anh | 1.2.1 | 6,33 | 6,0 | 7,6 | 13,6 | 11,2 | 17,2 | 3,6 |
-| **1.2.4** | **#6** | **Ưu tiên** | **Nga** | **1.2.2, 1.2.3** | **4,33** | **4,1** | **17,2** | **21,3** | **17,2** | **21,3** | **0,0** |
-| 1.3.1 | #7 | Kiến trúc và ERD | Nga, Huy | 1.1.4, 1.2.4 | 14,67 | 6,9 | 21,3 | 28,2 | 23,2 | 30,1 | 1,9 |
-| 1.3.2 | #8 | Giao diện | Sơn | 1.2.4 | 12,33 | 9,6 | 21,3 | 30,9 | 27,8 | 37,4 | 6,5 |
-| **1.3.3** | **#9** | **Phân quyền** | **Tiến Anh** | **1.2.4** | **9,33** | **8,8** | **21,3** | **30,1** | **21,3** | **30,1** | **0,0** |
-| **1.4.1** | **#10** | **Tài khoản** | **Huy** | **1.3.1, 1.3.3** | **9,33** | **7,3** | **30,1** | **37,4** | **30,1** | **37,4** | **0,0** |
-| **1.4.2** | **#11** | **Hồ sơ SV** | **Nga** | **1.3.2, 1.4.1** | **8,33** | **7,8** | **37,4** | **45,2** | **37,4** | **45,2** | **0,0** |
-| 1.4.3 | #12 | Phòng | Sơn | 1.3.1, 1.4.1 | 11,33 | 8,9 | 37,4 | 46,3 | 47,4 | 56,3 | 10,0 |
-| **1.4.4** | **#13** | **Đăng ký** | **Huy** | **1.4.2** | **10,33** | **8,1** | **45,2** | **53,3** | **45,2** | **53,3** | **0,0** |
-| **1.4.5** | **#14** | **Duyệt hồ sơ** | **Nga, Tiến Anh** | **1.4.4** | **9,33** | **4,4** | **53,3** | **57,7** | **53,3** | **57,7** | **0,0** |
-| **1.4.6** | **#15** | **Xếp phòng** | **Huy, Sơn** | **1.4.3, 1.4.5** | **21,0** | **8,2** | **57,7** | **65,9** | **57,7** | **65,9** | **0,0** |
-| 1.4.7 | #16 | Sức chứa | Sơn | 1.4.3 | 12,33 | 9,6 | 46,3 | 55,9 | 56,3 | 65,9 | 10,0 |
-| 1.4.8 | #17 | Tra cứu | Tiến Anh | 1.4.6, 1.4.7 | 6,33 | 6,0 | 65,9 | 71,9 | 71,2 | 77,2 | 5,3 |
-| **1.4.9** | **#18** | **Chuyển phòng** | **Huy** | **1.4.6, 1.4.7** | **9,33** | **7,3** | **65,9** | **73,2** | **65,9** | **73,2** | **0,0** |
-| 1.4.10 | #19 | Thông báo | Tiến Anh | 1.4.8 | 6,17 | 5,8 | 71,9 | 77,7 | 77,2 | 83,0 | 5,3 |
-| **1.4.11** | **#20** | **Thống kê** | **Nga** | **1.4.9** | **10,5** | **9,8** | **73,2** | **83,0** | **73,2** | **83,0** | **0,0** |
-| 1.4.12 | #1 | AI gợi ý | Nga, Sơn | 1.4.3, 1.4.4 | 13,0 | 6,1 | 53,3 | 59,4 | 76,9 | 83,0 | 23,6 |
-| 1.5.1 | #21 | Dữ liệu mẫu | Tiến Anh | 1.3.1, 1.3.3 | 11,33 | 10,6 | 30,1 | 40,7 | 72,4 | 83,0 | 42,3 |
-| **1.5.2** | **#22** | **Tích hợp** | **Nga, Tiến Anh** | **1.4.10, 1.4.11, 1.4.12, 1.5.1** | **14,67** | **6,9** | **83,0** | **89,9** | **83,0** | **89,9** | **0,0** |
-| 1.5.3 | #23 | Hiệu năng | Tiến Anh, Sơn | 1.4.6, 1.4.7, 1.5.1, 1.4.1 | 12,33 | 5,8 | 65,9 | 71,7 | 84,1 | 89,9 | 18,2 |
-| **1.5.4** | **#24** | **Sửa lỗi** | **Huy, Sơn** | **1.5.2, 1.5.3** | **17,0** | **6,7** | **89,9** | **96,6** | **89,9** | **96,6** | **0,0** |
-| **1.5.5** | **#25** | **Đánh giá IDE** | **Nga, Huy** | **1.5.4** | **12,33** | **5,8** | **96,6** | **102,4** | **96,6** | **102,4** | **0,0** |
-| 1.6.1 | #27 | Triển khai | Huy, Sơn | 1.5.4 | 8,5 | 3,4 | 96,6 | 100,0 | 103,3 | 106,7 | 6,7 |
-| **1.6.2** | **#28** | **Báo cáo** | **Nga, Tiến Anh, Huy, Sơn** | **1.5.5** | **18,33** | **4,3** | **102,4** | **106,7** | **102,4** | **106,7** | **0,0** |
-| **1.6.3** | **#29** | **Nghiệm thu** | **Nga, Tiến Anh, Huy, Sơn** | **1.6.1, 1.6.2** | **12,33** | **2,9** | **106,7** | **109,6** | **106,7** | **109,6** | **0,0** |
+| **1.1.1** | **#30** | **Phạm vi** | **Huy, Sơn** | **–** | **8,17** | **4** | **0** | **4** | **0** | **4** | **0** |
+| 1.1.2 | #31 | Bên liên quan | Nga, Tiến Anh | – | 5,17 | 3 | 0 | 3 | 1 | 4 | 1 |
+| 1.1.3 | #32 | Kế hoạch | Nga, Tiến Anh | 1.1.1, 1.1.2 | 12,33 | 6 | 4 | 10 | 13 | 19 | 9 |
+| 1.1.4 | #2 | Agent-first IDE | Huy, Sơn | 1.1.3 | 14,67 | 6 | 10 | 16 | 19 | 25 | 9 |
+| **1.2.1** | **#3** | **Khảo sát** | **Nga, Huy** | **1.1.1, 1.1.2** | **9,33** | **4** | **4** | **8** | **4** | **8** | **0** |
+| **1.2.2** | **#4** | **Chức năng** | **Sơn** | **1.2.1** | **12,33** | **10** | **8** | **18** | **8** | **18** | **0** |
+| 1.2.3 | #5 | Phi chức năng | Tiến Anh | 1.2.1 | 6,33 | 6 | 8 | 14 | 12 | 18 | 4 |
+| **1.2.4** | **#6** | **Ưu tiên** | **Nga** | **1.2.2, 1.2.3** | **4,33** | **5** | **18** | **23** | **18** | **23** | **0** |
+| 1.3.1 | #7 | Kiến trúc và ERD | Nga, Huy | 1.1.4, 1.2.4 | 14,67 | 7 | 23 | 30 | 25 | 32 | 2 |
+| 1.3.2 | #8 | Giao diện | Sơn | 1.2.4 | 12,33 | 10 | 23 | 33 | 30 | 40 | 7 |
+| **1.3.3** | **#9** | **Phân quyền** | **Tiến Anh** | **1.2.4** | **9,33** | **9** | **23** | **32** | **23** | **32** | **0** |
+| **1.4.1** | **#10** | **Tài khoản** | **Huy** | **1.3.1, 1.3.3** | **9,33** | **8** | **32** | **40** | **32** | **40** | **0** |
+| **1.4.2** | **#11** | **Hồ sơ SV** | **Nga** | **1.3.2, 1.4.1** | **8,33** | **8** | **40** | **48** | **40** | **48** | **0** |
+| 1.4.3 | #12 | Phòng | Sơn | 1.3.1, 1.4.1 | 11,33 | 9 | 40 | 49 | 52 | 61 | 12 |
+| **1.4.4** | **#13** | **Đăng ký** | **Huy** | **1.4.2** | **10,33** | **9** | **48** | **57** | **48** | **57** | **0** |
+| **1.4.5** | **#14** | **Duyệt hồ sơ** | **Nga, Tiến Anh** | **1.4.4** | **9,33** | **5** | **57** | **62** | **57** | **62** | **0** |
+| **1.4.6** | **#15** | **Xếp phòng** | **Huy, Sơn** | **1.4.3, 1.4.5** | **21,0** | **9** | **62** | **71** | **62** | **71** | **0** |
+| 1.4.7 | #16 | Sức chứa | Sơn | 1.4.3 | 12,33 | 10 | 49 | 59 | 61 | 71 | 12 |
+| 1.4.8 | #17 | Tra cứu | Tiến Anh | 1.4.6, 1.4.7 | 6,33 | 6 | 71 | 77 | 77 | 83 | 6 |
+| **1.4.9** | **#18** | **Chuyển phòng** | **Huy** | **1.4.6, 1.4.7** | **9,33** | **8** | **71** | **79** | **71** | **79** | **0** |
+| 1.4.10 | #19 | Thông báo | Tiến Anh | 1.4.8 | 6,17 | 6 | 77 | 83 | 83 | 89 | 6 |
+| **1.4.11** | **#20** | **Thống kê** | **Nga** | **1.4.9** | **10,5** | **10** | **79** | **89** | **79** | **89** | **0** |
+| 1.4.12 | #1 | AI gợi ý | Nga, Sơn | 1.4.3, 1.4.4 | 13,0 | 6 | 57 | 63 | 83 | 89 | 26 |
+| 1.5.1 | #21 | Dữ liệu mẫu | Tiến Anh | 1.3.1, 1.3.3 | 11,33 | 11 | 32 | 43 | 78 | 89 | 46 |
+| **1.5.2** | **#22** | **Tích hợp** | **Nga, Tiến Anh** | **1.4.10, 1.4.11, 1.4.12, 1.5.1** | **14,67** | **7** | **89** | **96** | **89** | **96** | **0** |
+| 1.5.3 | #23 | Hiệu năng | Tiến Anh, Sơn | 1.4.6, 1.4.7, 1.5.1, 1.4.1 | 12,33 | 6 | 71 | 77 | 90 | 96 | 19 |
+| **1.5.4** | **#24** | **Sửa lỗi** | **Huy, Sơn** | **1.5.2, 1.5.3** | **17,0** | **7** | **96** | **103** | **96** | **103** | **0** |
+| **1.5.5** | **#25** | **Đánh giá IDE** | **Nga, Huy** | **1.5.4** | **12,33** | **6** | **103** | **109** | **103** | **109** | **0** |
+| 1.6.1 | #27 | Triển khai | Huy, Sơn | 1.5.4 | 8,5 | 4 | 103 | 107 | 109 | 113 | 6 |
+| **1.6.2** | **#28** | **Báo cáo** | **Nga, Tiến Anh, Huy, Sơn** | **1.5.5** | **18,33** | **4** | **109** | **113** | **109** | **113** | **0** |
+| **1.6.3** | **#29** | **Nghiệm thu** | **Nga, Tiến Anh, Huy, Sơn** | **1.6.1, 1.6.2** | **12,33** | **3** | **113** | **116** | **113** | **116** | **0** |
 
 ## 5. Đường găng và tiến độ bàn giao
 
 1.1.1 → 1.2.1 → 1.2.2 → 1.2.4 → 1.3.3 → 1.4.1 → 1.4.2 → 1.4.4 → 1.4.5 → 1.4.6 → 1.4.9 → 1.4.11 → 1.5.2 → 1.5.4 → 1.5.5 → 1.6.2 → 1.6.3
 
-Tổng thời lượng 17 gói trên đường găng là **109,6 ngày**. Nếu bắt đầu lúc 00 giờ ngày 05/12/2026 theo [kế hoạch GitHub](../02-anh-xa-github-project/02_bang_anh_xa_wbs_issues.md), dự án kết thúc trong ngày **24/03/2027**, sau hạn cuối ngày 12/03/2027. Nếu buộc tính lùi từ ngày thứ 98, độ dự trữ của các gói găng sẽ là −11,6 ngày.
+Tổng thời lượng 17 gói găng là **116 ngày lịch**. Tính ngày 05/12/2026 là ngày làm việc đầu tiên, mốc 116 tương ứng với cuối ngày **30/03/2027**. So với hạn cuối ngày 12/03/2027, lịch cơ sở chậm **18 ngày**. Nếu tính lùi từ hạn 98 ngày, các gói găng có độ dự trữ −18 ngày.
 
-## 6. Điều chỉnh trước khi lập Gantt
+## 6. Phân tích ảnh hưởng đến tiến độ
 
 | Tình huống | Tác động và cách xử lý |
 |---|---|
-| Thuật toán 1.4.6 chậm 2 ngày | Mốc bàn giao tăng lên 111,6 ngày nếu các yếu tố khác giữ nguyên. Huy và Sơn cần thống nhất bộ ca kiểm thử sức chứa trước khi bắt đầu. |
-| Thông báo 1.4.10 chậm 2 ngày | EF tăng từ 77,7 lên 79,7, vẫn trước mốc tích hợp 83,0. Nhánh tra cứu – thông báo còn 3,3 ngày dự trữ chung. |
-| Tạm hoãn AI 1.4.12 | Giải phóng 13 giờ công nhưng không rút ngắn đường găng hiện tại. Kiểm thử tích hợp vẫn phải chờ thống kê 1.4.11. |
-| Xung đột nguồn lực | Nga cùng lúc làm 1.1.3 và 1.2.1 từ ngày 3,2. Có thể dời 1.1.3 sang ngày 7,6 trong giới hạn TF 8,4 ngày. Cần kiểm tra tiếp lịch Huy và Sơn ở 1.1.4 vì gói này cũng dịch theo. Tiến Anh bị trùng 1.4.8 và 1.5.3, có thể dời 1.5.3 sang ngày 77,7 sau khi xong thông báo, trước LS 84,1. |
+| Thuật toán 1.4.6 chậm 2 ngày | Nếu các điều kiện khác giữ nguyên, thời gian hoàn thành tăng từ 116 lên 118 ngày. Huy và Sơn cần thống nhất các ca kiểm thử sức chứa trước khi bắt đầu. |
+| Thông báo 1.4.10 chậm 2 ngày | EF tăng từ 83 lên 85. Kiểm thử tích hợp vẫn bắt đầu ở mốc 89 vì phải đợi thống kê. Nhánh tra cứu – thông báo còn 4 ngày dự trữ chung. |
+| Tạm hoãn AI 1.4.12 | Giải phóng 13 giờ công nhưng thời gian theo CPM vẫn là 116 ngày vì gói này có 26 ngày dự trữ. |
+| Tiến Anh trùng lịch tra cứu và kiểm thử hiệu năng | Có thể chuyển 1.5.3 từ mốc 71 sang mốc 83 sau khi hoàn tất thông báo. Gói này sẽ kết thúc ở mốc 89, trước khi sửa lỗi bắt đầu ở mốc 96. |
+| Nga trùng lịch lập kế hoạch và khảo sát | Hai gói 1.1.3 và 1.2.1 cùng bắt đầu ở mốc 4. Có thể dời 1.1.3 sang mốc 8 trong 9 ngày dự trữ. Cần rà soát tiếp lịch của Tiến Anh ở 1.2.3 và của Sơn ở 1.1.4 khi điều chỉnh. |
 
-Ưu tiên rà soát điều kiện bắt đầu thống kê. Nếu nhóm có thể xây dựng thống kê từ dữ liệu xếp phòng và kiểm tra sức chứa mà không cần lịch sử chuyển phòng, hãy thử thay quan hệ 1.4.9 → 1.4.11 bằng hai đầu vào 1.4.6 và 1.4.7. Khi đó vẫn phải đưa 1.4.9 vào kiểm thử tích hợp. Nhánh thông báo sẽ quyết định mốc tích hợp ở ngày 77,7, giúp giảm 5,3 ngày xuống 104,3 ngày. Phương án này vẫn vượt 6,3 ngày và cần kiểm chứng nghiệp vụ.
+## 7. Kết luận và đề xuất cho biểu đồ Gantt
 
-## 7. Kết luận
+Để đạt mục tiêu 98 ngày, nhóm cần rút ngắn ít nhất **18 ngày** trên lịch cơ sở. Một phương án cần kiểm chứng là xây dựng thống kê từ kết quả xếp phòng và sức chứa trước khi hoàn tất lịch sử chuyển phòng. Khi đó 1.4.11 phụ thuộc vào 1.4.6 và 1.4.7, còn 1.4.9 trở thành đầu vào trực tiếp của 1.5.2 để vẫn được kiểm thử.
 
-Nhóm cần chốt quan hệ phụ thuộc và thời lượng với người phụ trách file 01, sau đó tính lại CPM và cân bằng lịch từng người trong [biểu đồ Gantt](03_bieu_do_gantt_va_toi_uu_tien_do.md). Nếu vẫn giữ hạn 14 tuần, cần thống nhất thêm các gói có thể làm song song hoặc bổ sung nguồn lực trước khi cam kết ngày bàn giao.
+Theo giả định này, thống kê hoàn tất ở mốc 81 và thông báo hoàn tất ở mốc 83. Kiểm thử tích hợp có thể bắt đầu ở mốc 83 thay vì 89. Dự án còn **110 ngày**, vẫn vượt mục tiêu **12 ngày**. Nhóm cần xác nhận cách cập nhật số liệu chuyển phòng và cân bằng nguồn lực trong [File 03 – Biểu đồ Gantt và tối ưu tiến độ](03_bieu_do_gantt_va_toi_uu_tien_do.md). Bảng CPM ở mục 4 giữ nguyên lịch cơ sở 116 ngày để đối chiếu.
