@@ -15,27 +15,27 @@ Công sức E lấy từ [bảng PERT](../03-uoc-luong-nguon-luc/02_bang_uoc_luo
 
 ## 2. Mạng công việc PDM
 
-Mỗi nút là một gói WBS. Mũi tên biểu diễn quan hệ kết thúc – bắt đầu (FS), không có độ trễ. Nút đỏ thuộc đường găng. Ba hình nối nhau qua các mã WBS lặp lại ở biên, mỗi gói chỉ tính một lần.
+Mỗi nút là một gói WBS. Mũi tên biểu diễn quan hệ kết thúc – bắt đầu (FS), không có độ trễ. Nút đỏ thuộc đường găng. Dòng dưới mỗi nút ghi thời điểm bắt đầu sớm (ES), kết thúc sớm (EF) và dự trữ toàn phần (TF), tính theo ngày. Ba hình nối nhau qua các mã WBS lặp lại ở biên, mỗi gói chỉ tính một lần.
 
 Khảo sát có thể bắt đầu sau khi chốt phạm vi và các bên liên quan, trong lúc nhóm lập kế hoạch. Kiến trúc cần cả yêu cầu ưu tiên và quy tắc dùng IDE. Nhóm có thể chuẩn bị dữ liệu mẫu ngay sau thiết kế kiến trúc và phân quyền. Kiểm thử hiệu năng dùng bản xếp phòng độc lập, còn kiểm thử tích hợp phải chờ cả thông báo, thống kê, AI và dữ liệu mẫu.
 
 ### Khởi tạo, phân tích và thiết kế
 
 ```mermaid
-flowchart TD
+flowchart LR
 classDef gang fill:#ffe4e4,stroke:#b91c1c,color:#701515,stroke-width:2px
-W0["Bắt đầu"]
-W1["1.1.1 · Phạm vi"]:::gang
-W2["1.1.2 · Bên liên quan"]
-W3["1.1.3 · Kế hoạch"]
-W4["1.1.4 · Agent-first IDE"]
-W5["1.2.1 · Khảo sát"]:::gang
-W6["1.2.2 · Chức năng"]:::gang
-W7["1.2.3 · Phi chức năng"]
-W8["1.2.4 · Ưu tiên"]:::gang
-W9["1.3.1 · Kiến trúc và ERD"]
-W10["1.3.2 · Giao diện"]
-W11["1.3.3 · Phân quyền"]:::gang
+W0["Bắt đầu<br/>ES 0 / EF 0 | TF 0"]
+W1["1.1.1 · Phạm vi<br/>ES 0 / EF 4 | TF 0"]:::gang
+W2["1.1.2 · Bên liên quan<br/>ES 0 / EF 3 | TF 1"]
+W3["1.1.3 · Kế hoạch<br/>ES 4 / EF 10 | TF 9"]
+W4["1.1.4 · Agent-first IDE<br/>ES 10 / EF 16 | TF 9"]
+W5["1.2.1 · Khảo sát<br/>ES 4 / EF 8 | TF 0"]:::gang
+W6["1.2.2 · Chức năng<br/>ES 8 / EF 18 | TF 0"]:::gang
+W7["1.2.3 · Phi chức năng<br/>ES 8 / EF 14 | TF 4"]
+W8["1.2.4 · Ưu tiên<br/>ES 18 / EF 23 | TF 0"]:::gang
+W9["1.3.1 · Kiến trúc và ERD<br/>ES 23 / EF 30 | TF 2"]
+W10["1.3.2 · Giao diện<br/>ES 23 / EF 33 | TF 7"]
+W11["1.3.3 · Phân quyền<br/>ES 23 / EF 32 | TF 0"]:::gang
 W0 --> W1
 W0 --> W2
 W1 --> W3
@@ -56,23 +56,23 @@ W8 --> W11
 ### Phát triển chức năng
 
 ```mermaid
-flowchart TD
+flowchart LR
 classDef gang fill:#ffe4e4,stroke:#b91c1c,color:#701515,stroke-width:2px
-W9["1.3.1 · Kiến trúc và ERD"]
-W10["1.3.2 · Giao diện"]
-W11["1.3.3 · Phân quyền"]:::gang
-W12["1.4.1 · Tài khoản"]:::gang
-W13["1.4.2 · Hồ sơ SV"]:::gang
-W14["1.4.3 · Phòng"]
-W15["1.4.4 · Đăng ký"]:::gang
-W16["1.4.5 · Duyệt hồ sơ"]:::gang
-W17["1.4.6 · Xếp phòng"]:::gang
-W18["1.4.7 · Sức chứa"]
-W19["1.4.8 · Tra cứu"]
-W20["1.4.9 · Chuyển phòng"]:::gang
-W21["1.4.10 · Thông báo"]
-W22["1.4.11 · Thống kê"]:::gang
-W23["1.4.12 · AI gợi ý"]
+W9["1.3.1 · Kiến trúc và ERD<br/>ES 23 / EF 30 | TF 2"]
+W10["1.3.2 · Giao diện<br/>ES 23 / EF 33 | TF 7"]
+W11["1.3.3 · Phân quyền<br/>ES 23 / EF 32 | TF 0"]:::gang
+W12["1.4.1 · Tài khoản<br/>ES 32 / EF 40 | TF 0"]:::gang
+W13["1.4.2 · Hồ sơ SV<br/>ES 40 / EF 48 | TF 0"]:::gang
+W14["1.4.3 · Phòng<br/>ES 40 / EF 49 | TF 12"]
+W15["1.4.4 · Đăng ký<br/>ES 48 / EF 57 | TF 0"]:::gang
+W16["1.4.5 · Duyệt hồ sơ<br/>ES 57 / EF 62 | TF 0"]:::gang
+W17["1.4.6 · Xếp phòng<br/>ES 62 / EF 71 | TF 0"]:::gang
+W18["1.4.7 · Sức chứa<br/>ES 49 / EF 59 | TF 12"]
+W19["1.4.8 · Tra cứu<br/>ES 71 / EF 77 | TF 6"]
+W20["1.4.9 · Chuyển phòng<br/>ES 71 / EF 79 | TF 0"]:::gang
+W21["1.4.10 · Thông báo<br/>ES 77 / EF 83 | TF 6"]
+W22["1.4.11 · Thống kê<br/>ES 79 / EF 89 | TF 0"]:::gang
+W23["1.4.12 · AI gợi ý<br/>ES 57 / EF 63 | TF 26"]
 W9 --> W12
 W11 --> W12
 W10 --> W13
@@ -97,25 +97,25 @@ W15 --> W23
 ### Kiểm thử, đánh giá và bàn giao
 
 ```mermaid
-flowchart TD
+flowchart LR
 classDef gang fill:#ffe4e4,stroke:#b91c1c,color:#701515,stroke-width:2px
-W9["1.3.1 · Kiến trúc và ERD"]
-W11["1.3.3 · Phân quyền"]:::gang
-W12["1.4.1 · Tài khoản"]:::gang
-W17["1.4.6 · Xếp phòng"]:::gang
-W18["1.4.7 · Sức chứa"]
-W21["1.4.10 · Thông báo"]
-W22["1.4.11 · Thống kê"]:::gang
-W23["1.4.12 · AI gợi ý"]
-W24["1.5.1 · Dữ liệu mẫu"]
-W25["1.5.2 · Tích hợp"]:::gang
-W26["1.5.3 · Hiệu năng"]
-W27["1.5.4 · Sửa lỗi"]:::gang
-W28["1.5.5 · Đánh giá IDE"]:::gang
-W29["1.6.1 · Triển khai"]
-W30["1.6.2 · Báo cáo"]:::gang
-W31["1.6.3 · Nghiệm thu"]:::gang
-W32["Kết thúc"]
+W9["1.3.1 · Kiến trúc và ERD<br/>ES 23 / EF 30 | TF 2"]
+W11["1.3.3 · Phân quyền<br/>ES 23 / EF 32 | TF 0"]:::gang
+W12["1.4.1 · Tài khoản<br/>ES 32 / EF 40 | TF 0"]:::gang
+W17["1.4.6 · Xếp phòng<br/>ES 62 / EF 71 | TF 0"]:::gang
+W18["1.4.7 · Sức chứa<br/>ES 49 / EF 59 | TF 12"]
+W21["1.4.10 · Thông báo<br/>ES 77 / EF 83 | TF 6"]
+W22["1.4.11 · Thống kê<br/>ES 79 / EF 89 | TF 0"]:::gang
+W23["1.4.12 · AI gợi ý<br/>ES 57 / EF 63 | TF 26"]
+W24["1.5.1 · Dữ liệu mẫu<br/>ES 32 / EF 43 | TF 46"]
+W25["1.5.2 · Tích hợp<br/>ES 89 / EF 96 | TF 0"]:::gang
+W26["1.5.3 · Hiệu năng<br/>ES 71 / EF 77 | TF 19"]
+W27["1.5.4 · Sửa lỗi<br/>ES 96 / EF 103 | TF 0"]:::gang
+W28["1.5.5 · Đánh giá IDE<br/>ES 103 / EF 109 | TF 0"]:::gang
+W29["1.6.1 · Triển khai<br/>ES 103 / EF 107 | TF 6"]
+W30["1.6.2 · Báo cáo<br/>ES 109 / EF 113 | TF 0"]:::gang
+W31["1.6.3 · Nghiệm thu<br/>ES 113 / EF 116 | TF 0"]:::gang
+W32["Kết thúc<br/>ES 116 / EF 116 | TF 0"]
 W9 --> W24
 W11 --> W24
 W21 --> W25
@@ -194,7 +194,76 @@ Tên công việc được rút gọn. Cột trước chỉ ghi các gói phụ 
 
 Tổng thời lượng 17 gói găng là **116 ngày lịch**. Tính ngày 05/12/2026 là ngày làm việc đầu tiên, mốc 116 tương ứng với cuối ngày **30/03/2027**. So với hạn cuối ngày 12/03/2027, lịch cơ sở chậm **18 ngày**. Nếu tính lùi từ hạn 98 ngày, các gói găng có độ dự trữ −18 ngày.
 
-## 6. Phân tích ảnh hưởng đến tiến độ
+### Tổng hợp đường găng và các nhánh cận găng
+
+| Loại | Đoạn đường đi | Điểm hội tụ | TF (ngày) | Khi nào ảnh hưởng đến lịch? |
+|---|---|---|---:|---|
+| Găng | 17 gói từ 1.1.1 đến 1.6.3 theo chuỗi trên | Kết thúc | 0 | Chậm 1 ngày ở bất kỳ gói nào sẽ lùi ngày bàn giao 1 ngày nếu các gói khác giữ nguyên. |
+| Cận găng | Bắt đầu → 1.1.2 (Bên liên quan) | 1.2.1 (Khảo sát) | 1 | 1.1.2 xong ngày 3, còn 1.1.1 xong ngày 4. Chậm 2 ngày ở 1.1.2 sẽ lùi khảo sát 1 ngày. |
+| Cận găng | 1.2.4 → 1.3.1 (Kiến trúc và ERD) | 1.4.1 (Tài khoản) | 2 | 1.3.1 xong ngày 30, còn 1.3.3 xong ngày 32. Chậm 3 ngày ở 1.3.1 sẽ lùi việc làm tài khoản 1 ngày. |
+
+Trong khoảng TF từ 1 đến 3 ngày, chỉ có hai gói trên. Khi dùng hết thời gian dự trữ, nhánh tương ứng cũng trở thành nhánh găng. Hai gói nằm ở hai điểm hội tụ khác nhau nên không cộng TF của chúng thành một khoản dự trữ chung.
+
+## 6. Bước 5 – Xác suất hoàn thành đúng hạn theo PERT–CPM
+
+### 6.1. Quy đổi độ lệch chuẩn từ giờ công sang ngày lịch
+
+Với mỗi gói găng, lấy ước lượng lạc quan $O_i$ và bi quan $P_i$ từ bảng PERT, lấy quỹ giờ mỗi tuần $H_i$ từ File 01. Độ lệch chuẩn của công sức và thời lượng lần lượt là
+
+$$
+\sigma_{E,i}=\frac{P_i-O_i}{6},\qquad
+\sigma_{D,i}=\frac{7}{H_i}\sigma_{E,i}.
+$$
+
+Ví dụ, gói **1.4.6 – Xếp phòng** có độ lệch chuẩn công sức bằng (32 − 14)/6 = 3 giờ. Với 18 giờ/tuần, độ lệch chuẩn thời lượng là 7 × 3/18 ≈ 1,1667 ngày. Phương sai tương ứng là 1,3611 ngày². Bảng hiển thị bốn chữ số thập phân, các phép tính dùng giá trị chưa làm tròn.
+
+| WBS | O (giờ) | P (giờ) | H (giờ/tuần) | σ_E (giờ) | σ_D (ngày) | σ_D² (ngày²) |
+|---|---:|---:|---:|---:|---:|---:|
+| 1.1.1 | 5 | 12 | 18,0 | 1,1667 | 0,4537 | 0,2058 |
+| 1.2.1 | 6 | 14 | 16,5 | 1,3333 | 0,5657 | 0,3200 |
+| 1.2.2 | 8 | 18 | 9,0 | 1,6667 | 1,2963 | 1,6804 |
+| 1.2.4 | 3 | 7 | 7,5 | 0,6667 | 0,6222 | 0,3872 |
+| 1.3.3 | 6 | 14 | 7,5 | 1,3333 | 1,2444 | 1,5486 |
+| 1.4.1 | 6 | 14 | 9,0 | 1,3333 | 1,0370 | 1,0754 |
+| 1.4.2 | 6 | 12 | 7,5 | 1,0000 | 0,9333 | 0,8711 |
+| 1.4.4 | 7 | 15 | 9,0 | 1,3333 | 1,0370 | 1,0754 |
+| 1.4.5 | 6 | 14 | 15,0 | 1,3333 | 0,6222 | 0,3872 |
+| 1.4.6 | 14 | 32 | 18,0 | 3,0000 | 1,1667 | 1,3611 |
+| 1.4.9 | 6 | 14 | 9,0 | 1,3333 | 1,0370 | 1,0754 |
+| 1.4.11 | 7 | 16 | 7,5 | 1,5000 | 1,4000 | 1,9600 |
+| 1.5.2 | 10 | 22 | 15,0 | 2,0000 | 0,9333 | 0,8711 |
+| 1.5.4 | 10 | 28 | 18,0 | 3,0000 | 1,1667 | 1,3611 |
+| 1.5.5 | 8 | 18 | 16,5 | 1,6667 | 0,7071 | 0,4999 |
+| 1.6.2 | 12 | 26 | 33,0 | 2,3333 | 0,4949 | 0,2450 |
+| 1.6.3 | 8 | 18 | 33,0 | 1,6667 | 0,3535 | 0,1250 |
+| **Tổng 17 gói** | | | | | | **15,0499** |
+
+### 6.2. Độ lệch chuẩn đường găng và điểm Z
+
+Giả sử thời lượng các gói độc lập và đường găng không đổi, ta cộng phương sai của 17 gói rồi lấy căn bậc hai.
+
+$$
+\sigma_{CP}=\sqrt{\sum_{i\in CP}\sigma_{D,i}^{2}}
+\approx\sqrt{15{,}0499}\approx 3{,}8794\ \text{ngày}.
+$$
+
+Gọi $X$ là thời gian hoàn thành dự án. Dùng lịch CPM đã làm tròn theo ngày làm mốc trung bình xấp xỉ $D_{CP}=116$ ngày và hạn bàn giao $T=98$ ngày, ta có
+
+$$
+Z=\frac{T-D_{CP}}{\sigma_{CP}}
+=\frac{98-116}{3{,}8794}\approx -4{,}6399.
+$$
+
+Theo xấp xỉ chuẩn, với $\Phi$ là hàm phân phối tích lũy chuẩn tắc,
+
+$$
+P(X\le T)=P(X\le 98)\approx\Phi(-4{,}6399)
+\approx 1{,}743\times10^{-6}=0{,}0001743\%.
+$$
+
+**Khả năng kịp hạn 12/03/2027 rất thấp theo lịch cơ sở.** Hạn này sớm hơn mốc CPM khoảng 4,64 độ lệch chuẩn. Nhóm cần rút ngắn đường găng và tính lại xác suất sau khi điều chỉnh lịch. Đây là ước tính theo mô hình vì các gói có thể dùng chung nhân lực, hai nhánh cận găng có thể trở thành găng và thời lượng CPM đã được làm tròn lên từng ngày.
+
+## 7. Phân tích ảnh hưởng đến tiến độ
 
 | Tình huống | Tác động và cách xử lý |
 |---|---|
@@ -204,7 +273,7 @@ Tổng thời lượng 17 gói găng là **116 ngày lịch**. Tính ngày 05/12
 | Tiến Anh trùng lịch tra cứu và kiểm thử hiệu năng | Có thể chuyển 1.5.3 từ mốc 71 sang mốc 83 sau khi hoàn tất thông báo. Gói này sẽ kết thúc ở mốc 89, trước khi sửa lỗi bắt đầu ở mốc 96. |
 | Nga trùng lịch lập kế hoạch và khảo sát | Hai gói 1.1.3 và 1.2.1 cùng bắt đầu ở mốc 4. Có thể dời 1.1.3 sang mốc 8 trong 9 ngày dự trữ. Cần rà soát tiếp lịch của Tiến Anh ở 1.2.3 và của Sơn ở 1.1.4 khi điều chỉnh. |
 
-## 7. Kết luận và đề xuất cho biểu đồ Gantt
+## 8. Kết luận và đề xuất cho biểu đồ Gantt
 
 Để đạt mục tiêu 98 ngày, nhóm cần rút ngắn ít nhất **18 ngày** trên lịch cơ sở. Một phương án cần kiểm chứng là xây dựng thống kê từ kết quả xếp phòng và sức chứa trước khi hoàn tất lịch sử chuyển phòng. Khi đó 1.4.11 phụ thuộc vào 1.4.6 và 1.4.7, còn 1.4.9 trở thành đầu vào trực tiếp của 1.5.2 để vẫn được kiểm thử.
 
