@@ -17,7 +17,7 @@
   - [Quan hệ phụ thuộc và quy đổi thời lượng (01_quan_he_phu_thuoc_va_thoi_luong.md)](./01_quan_he_phu_thuoc_va_thoi_luong.md)
   - [Mạng công việc và đường găng CPM (02_mang_cong_viec_va_duong_gang_cpm.md)](./02_mang_cong_viec_va_duong_gang_cpm.md)
   - [Biểu đồ Gantt, Schedule Baseline và đồng bộ GitHub Roadmap (03_bieu_do_gantt_va_toi_uu_tien_do.md)](./03_bieu_do_gantt_va_toi_uu_tien_do.md)
-- **Phiên bản:** `1.0`
+- **Phiên bản:** `1.1` *(Đã rà soát lại sau khi nhóm đồng bộ `File 02`, `File 03` và ảnh `roadmap_baseline.png`)*
 
 ---
 
@@ -46,27 +46,27 @@ Tài liệu này thực hiện kiểm tra chéo (QA Audit) toàn bộ hồ sơ *
 | Mã | Hạng mục kiểm tra | Tiêu chí đạt chuẩn | Tài liệu & Mục đối chiếu | Kết quả | Minh chứng & Nhận xét QA |
 | :---: | :--- | :--- | :--- | :---: | :--- |
 | **S05** | Phép tính tiến/lùi CPM (`ES`, `EF`, `LS`, `LF`, `TF`) | Tính chính xác `100%` tất cả chỉ số cho `31/31` gói dựa trên `D` nguyên ngày và mạng PDM chuẩn. | [File 02](./02_mang_cong_viec_va_duong_gang_cpm.md) (Mục `3`, `4`) | `[x]` **Đạt** | Kiểm toán độc lập `31/31` dòng trong Bảng `4` khớp tuyệt đối `0` sai số ở mọi cột `D`, `ES`, `EF`, `LS`, `LF`, `TF`. |
-| **S06** | Xác định đường găng cơ sở và độ lệch hạn | Liệt kê đúng toàn bộ gói có `TF = 0` và xác định mức vượt hạn so với mốc `98` ngày (`12/03/2027`). | [File 02](./02_mang_cong_viec_va_duong_gang_cpm.md) (Mục `5`, `6`) | `[x]` **Đạt** | Xác định chính xác `17` gói găng (`1.1.1 → 1.2.1 → 1.2.2 → 1.2.4 → 1.3.3 → 1.4.1 → 1.4.2 → 1.4.4 → 1.4.5 → 1.4.6 → 1.4.9 → 1.4.11 → 1.5.2 → 1.5.4 → 1.5.5 → 1.6.2 → 1.6.3`), tổng **`116` ngày** (xong `30/03/2027`, chậm **`18` ngày**). |
+| **S06** | Xác định đường găng cơ sở, nhánh cận găng và `PERT–CPM` | Liệt kê đúng toàn bộ gói `TF = 0`, nhánh cận găng (`TF` nhỏ), mức vượt hạn và xác suất kịp hạn theo $Z$-score. | [File 02](./02_mang_cong_viec_va_duong_gang_cpm.md) (Mục `5`, `6`, `7`) | `[x]` **Đạt** | Xác định chính xác `17` gói găng (`116` ngày, chậm `18` ngày so với `98` ngày), `02` nhánh cận găng (`1.1.2` `TF = 1`, `1.3.1` `TF = 2`) và tính chuẩn `PERT–CPM` ($\sigma_{CP} = 3,8794$ ngày, $Z = -4,6399$, $P \approx 0,0001743\%$). |
 
 ### 2.3. Nhóm C — Tối ưu tiến độ, biểu đồ Gantt và tính nhất quán (`S07`–`S10`)
 
 | Mã | Hạng mục kiểm tra | Tiêu chí đạt chuẩn | Tài liệu & Mục đối chiếu | Kết quả | Minh chứng & Nhận xét QA |
 | :---: | :--- | :--- | :--- | :---: | :--- |
-| **S07** | Biện pháp nén tiến độ và cân bằng lịch cá nhân | Có biện pháp `Fast-Tracking` rút đường găng và `Resource Smoothing` xử lý trùng lịch cá nhân trong vùng dự trữ `TF`. | [File 03](./03_bieu_do_gantt_va_toi_uu_tien_do.md) (Mục `2.1`, `2.2`) | `[x]` **Đạt** | Đề xuất `FT-01` (tách `1.4.11` khỏi `1.4.9`), `FT-02` (song song `1.4.4` với `1.4.2`) và dời lịch tránh trùng cho Sơn (`1.1.4`), Tiến Anh (`1.2.3`, `1.5.3`) và Huy (`1.6.1`). |
-| **S08** | Lịch cơ sở cuối cùng đạt `≤ 98` ngày trên `D` chuẩn | Sau khi áp dụng nén tiến độ trên đúng `D` nguyên ngày của File `01`–`02`, tổng thời lượng phải **`≤ 98` ngày** (`≤ 12/03/2027`). | [File 01](./01_quan_he_phu_thuoc_va_thoi_luong.md), [File 02](./02_mang_cong_viec_va_duong_gang_cpm.md), [File 03](./03_bieu_do_gantt_va_toi_uu_tien_do.md) | `[ ]` **Cần bổ sung** | Áp dụng `FT-01 + FT-02` lên `D` nguyên ngày chuẩn (`116` ngày) chỉ rút xuống còn **`102` ngày** (vẫn vượt hạn `98` ngày mất **`4` ngày**). Cần bổ sung thêm phương án nén `≥ 4` ngày (`ACT-01`). |
-| **S09** | Biểu đồ Gantt đủ 31 gói và giữ `Could Have` ngoài đường găng | Gantt chia đủ 06 Milestone `M1`–`M6`, gắn `crit` cho gói `TF = 0`, giữ `1.4.12` (`Backlog`) không chạm đường găng. | [File 03](./03_bieu_do_gantt_va_toi_uu_tien_do.md) (Mục `1.2`, `3`) | `[x]` **Đạt** | Đủ `31/31` gói theo 06 section `M1`–`M6`, có gắn `crit` cho đường găng và giữ `1.4.12` (`#1`) ngoài đường găng *(cần cập nhật lại mốc ngày theo `S10`)*. |
-| **S10** | Tính nhất quán đơn vị `D` và đường găng giữa `01`–`03` | Cả 03 tệp `01`, `02`, `03` thống nhất hoàn toàn về giá trị `D`, tổng ngày cơ sở và danh sách gói găng. | [File 01](./01_quan_he_phu_thuoc_va_thoi_luong.md), [File 02](./02_mang_cong_viec_va_duong_gang_cpm.md), [File 03](./03_bieu_do_gantt_va_toi_uu_tien_do.md) | `[ ]` **Cần đồng bộ** | File `01` và `02` đã dùng `D` nguyên ngày (`116` ngày), nhưng File `03` vẫn đang dùng số liệu bản cũ `0,1` ngày (`109,6` / `96,5` ngày; Bảng `4.1` ghi `3,2`, `2,5`, `5,8`...). Cần tính lại toàn bộ File `03` theo `D` nguyên ngày (`ACT-01`). |
+| **S07** | Giả lập trễ, so sánh `FT vs Crashing` và cân bằng lịch | Có kịch bản giả lập gói găng $\sigma$ lớn nhất trễ `7` ngày, bảng so sánh `Fast-Tracking vs Crashing` và xử lý trùng lịch cá nhân. | [File 03](./03_bieu_do_gantt_va_toi_uu_tien_do.md) (Mục `2.1`–`2.4`) | `[x]` **Đạt** | Đã phân tích `1.4.6` trễ 7 ngày (`105` ngày, $Z = -1,9705$, $P \approx 2,44\%$), chọn `Fast-Tracking` làm Baseline (`0 VNĐ`) kèm `Crashing` dự phòng và dời lịch trong vùng `TF` cho Nga, Sơn, Tiến Anh, Huy. |
+| **S08** | Lịch cơ sở cuối cùng đạt `≤ 98` ngày trên `D` chuẩn | Sau khi áp dụng nén tiến độ trên đúng `D` nguyên ngày của File `01`–`02`, tổng thời lượng đạt **`≤ 98` ngày** (`≤ 12/03/2027`). | [File 01](./01_quan_he_phu_thuoc_va_thoi_luong.md), [File 02](./02_mang_cong_viec_va_duong_gang_cpm.md), [File 03](./03_bieu_do_gantt_va_toi_uu_tien_do.md) (Mục `2.3`, `2.5`) | `[x]` **Đạt** | Áp dụng đồng thời `FT-01` (`-6d`), `FT-02` (`-8d`) và bổ sung **`FT-03`** (`1.5.5 → 1.6.2` gối đầu `SS + 2`, `-4d`) đưa tổng thời lượng từ `116` ngày về đúng **`98` ngày** (`12/03/2027`, `16` gói găng, $Z = 0,0000$, kèm `Crashing` dự phòng). |
+| **S09** | Biểu đồ Gantt đủ 31 gói và giữ `Could Have` ngoài đường găng | Gantt chia đủ 06 Milestone `M1`–`M6`, gắn `crit` cho gói `TF = 0`, giữ `1.4.12` (`Backlog`) không chạm đường găng. | [File 03](./03_bieu_do_gantt_va_toi_uu_tien_do.md) (Mục `1.2`, `3`) | `[x]` **Đạt** | Đủ `31/31` gói theo 06 section `M1`–`M6` ở cả Gantt cơ sở (`116` ngày) và Schedule Baseline (`98` ngày), gắn `crit` cho đường găng và giữ `1.4.12` (`#1`) ngoài đường găng. |
+| **S10** | Tính nhất quán đơn vị `D` và đường găng giữa `01`–`03` | Cả 03 tệp `01`, `02`, `03` thống nhất hoàn toàn về giá trị `D` nguyên ngày, tổng ngày cơ sở và bảng ánh xạ Issue. | [File 01](./01_quan_he_phu_thuoc_va_thoi_luong.md), [File 02](./02_mang_cong_viec_va_duong_gang_cpm.md), [File 03](./03_bieu_do_gantt_va_toi_uu_tien_do.md) | `[x]` **Đạt** | Cả `03` tệp đã thống nhất 100% số nguyên ngày `D` (`116` ngày cơ sở); Bảng `4.1` của File `03` (`31/31` dòng) khớp tuyệt đối `Start → Target = D` ngày. *(Lưu ý: cần bổ sung quan hệ `SS + 2` của `FT-03` vào PDM ở File `01`/`02` nếu chốt dùng lâu dài.)* |
 
 ### 2.4. Nhóm D — Đồng bộ GitHub Projects Roadmap và kỷ luật Git (`S11`–`S14`)
 
 | Mã | Hạng mục kiểm tra | Tiêu chí đạt chuẩn | Tài liệu & Mục đối chiếu | Kết quả | Minh chứng & Nhận xét QA |
 | :---: | :--- | :--- | :--- | :---: | :--- |
-| **S11** | Đồng bộ `Start/Target Date`, `critical-path` lên GitHub Projects | Cập nhật `Start date`, `Target date`, nhãn `critical-path` (`#B60205`) cho `31/31` Issues và `Due Date` mới cho `06` Milestones trên `projects/10` và Task 02. | [File 03](./03_bieu_do_gantt_va_toi_uu_tien_do.md) (Mục `4.1`, `4.2`); [Task 02 File 02](../02-anh-xa-github-project/02_bang_anh_xa_wbs_issues.md) | `[ ]` **Chờ đồng bộ** | Bảng [02_bang_anh_xa_wbs_issues.md](../02-anh-xa-github-project/02_bang_anh_xa_wbs_issues.md) hiện vẫn giữ mốc ngày theo Milestone của Task 03, cần cập nhật đồng bộ ngay sau khi chốt Schedule Baseline chuẩn ở `ACT-01` (`ACT-02`). |
-| **S12** | Ảnh chụp minh chứng GitHub Projects Roadmap | Lưu đầy đủ ảnh chụp toàn cảnh Roadmap (hiển thị thanh tiến độ, Milestones và nhãn `critical-path`) theo đúng đường dẫn quy định. | [File 03](./03_bieu_do_gantt_va_toi_uu_tien_do.md) (Mục `4.3`) | `[ ]` **Cần bổ sung** | Tệp ảnh `nhom11-66httt1/projects/01-nckh/04-lich-bieu-va-duong-gang/images/roadmap_baseline.png` hiện chưa tồn tại trong kho lưu trữ (`ACT-03`). |
-| **S13** | Đóng góp commit `[task04]` từ `4/4` thành viên | `100%` thành viên trong `danhsachnhom.md` tham gia thực hiện và có commit `[task04]` từ tài khoản GitHub cá nhân trên nhánh `nhom11-66httt1`. | Lịch sử `git log` nhánh `nhom11-66httt1` | `[x]` **Đạt** | Ghi nhận đủ `4/4` thành viên: Vũ Thị Nga (`db9d0b0`, `425cd04`), Dương Thế Sơn (`af89cc0`, `8afb832`), Nguyễn Thạc Gia Huy (`e05ab29`) và Phạm Tiến Anh (commit hoàn thiện tệp `04` này). |
+| **S11** | Đồng bộ `Start/Target Date`, `critical-path` lên GitHub Projects & Task 02 | Cập nhật `Start date`, `Target date`, nhãn `critical-path` (`#B60205`) cho `31/31` Issues và `Due Date` mới cho `06` Milestones trên `projects/10` và tài liệu Task 02. | [File 03](./03_bieu_do_gantt_va_toi_uu_tien_do.md) (Mục `4.1`, `4.2`); [Task 02 File 02](../02-anh-xa-github-project/02_bang_anh_xa_wbs_issues.md) | `[ ]` **Chờ đồng bộ** | Bảng Roadmap trên web `projects/10` đã cập nhật (thể hiện qua ảnh `roadmap_baseline.png`), nhưng tệp [02_bang_anh_xa_wbs_issues.md](../02-anh-xa-github-project/02_bang_anh_xa_wbs_issues.md) trong repo vẫn đang giữ cột ngày theo Milestone Task 03, cần đồng bộ theo Bảng `4.1`–`4.2` của File `03` (`ACT-02`). |
+| **S12** | Ảnh chụp minh chứng GitHub Projects Roadmap | Lưu đầy đủ ảnh chụp toàn cảnh Roadmap (hiển thị thanh tiến độ, Milestones và nhãn `critical-path`) theo đúng đường dẫn quy định. | [File 03](./03_bieu_do_gantt_va_toi_uu_tien_do.md) (Mục `4.3`, `4.4`); [roadmap_baseline.png](./images/roadmap_baseline.png) | `[x]` **Đạt** | Đã lưu tệp ảnh tại `nhom11-66httt1/projects/01-nckh/04-lich-bieu-va-duong-gang/images/roadmap_baseline.png` (`162ac41`) và nhúng minh chứng vào Mục `4.4` của File `03` (`b9fbaa2`). |
+| **S13** | Đóng góp commit `[task04]` từ `4/4` thành viên | `100%` thành viên trong `danhsachnhom.md` tham gia thực hiện và có commit `[task04]` từ tài khoản GitHub cá nhân trên nhánh `nhom11-66httt1`. | Lịch sử `git log` nhánh `nhom11-66httt1` | `[x]` **Đạt** | Ghi nhận đủ `4/4` thành viên: Vũ Thị Nga (`db9d0b0`, `425cd04`, `968ac1a`, `162ac41`, `b9fbaa2`), Dương Thế Sơn (`af89cc0`, `8afb832`, `82e3a99`), Nguyễn Thạc Gia Huy (`e05ab29`) và Phạm Tiến Anh (`4099c22` và commit cập nhật `v1.1` này). |
 | **S14** | Tuân thủ quy chuẩn nhánh và bảo vệ tệp gốc | Không commit vào `main`, không sửa tệp ngoài `nhom11-66httt1/`, không đưa tệp rác lên kho lưu trữ. | `git status`, `git diff main...HEAD` | `[x]` **Đạt** | `100%` tệp thay đổi nằm trong `nhom11-66httt1/projects/01-nckh/04-lich-bieu-va-duong-gang/`, không phát sinh tệp tạm hoặc xung đột nhánh `main`. |
 
-> **Kết luận kiểm chứng tổng thể:** Hiện đạt **`10/14` tiêu chí** (`S01`–`S07`, `S09`, `S13`, `S14`) và còn **`4/14` tiêu chí** (`S08`, `S10`, `S11`, `S12`) cần cập nhật đồng bộ theo các hành động bên dưới.
+> **Kết luận kiểm chứng tổng thể:** Đã đạt **`13/14` tiêu chí** (`S01`–`S10`, `S12`–`S14`), chỉ còn **`1/14` tiêu chí** (`S11`) chờ đồng bộ lại bảng ngày trong tệp văn bản Task 02 (`ACT-02`).
 
 ---
 
@@ -76,26 +76,26 @@ Tài liệu này thực hiện kiểm tra chéo (QA Audit) toàn bộ hồ sơ *
 
 | Thông số kiểm chứng | [File 01](./01_quan_he_phu_thuoc_va_thoi_luong.md) | [File 02](./02_mang_cong_viec_va_duong_gang_cpm.md) | [File 03](./03_bieu_do_gantt_va_toi_uu_tien_do.md) | Trạng thái khớp |
 | :--- | :---: | :---: | :---: | :--- |
-| Số gói WBS và số cung phụ thuộc (`FS`) | `31` gói / `49` cung | `31` gói / `49` cung | `31` gói *(theo mạng cũ)* | **Cần đồng bộ File 03** (`ACT-01`) |
-| Quy ước đơn vị thời lượng (`D`) | Số nguyên ngày `⌈7E/H⌉` | Số nguyên ngày `⌈7E/H⌉` | Số thập phân cũ `0,1` ngày | **Lệch đơn vị ở File 03** (`ACT-01`) |
-| Tổng độ dài đường găng cơ sở (trước nén) | Đầu vào `D` nguyên ngày | **`116` ngày** (`17` gói găng) | **`109,6` ngày** *(bản cũ)* | **Lệch `6,4` ngày ở File 03** (`ACT-01`) |
-| Thời lượng sau nén `FT-01 + FT-02` | — | Đề xuất tách `1.4.11` | `96,5` ngày *(trên `D` cũ; trên `D` chuẩn = `102` ngày)* | **Cần nén thêm `≥ 4` ngày** (`ACT-01`) |
-| Ảnh minh chứng Roadmap và đồng bộ Issue | — | — | Thiếu `images/roadmap_baseline.png` | **Chờ hoàn thiện** (`ACT-02`, `ACT-03`) |
+| Số gói WBS và số cung phụ thuộc (`FS`) | `31` gói / `49` cung | `31` gói / `49` cung | `31` gói *(thêm `FT-01..03` khi nén)* | **Khớp 100%** |
+| Quy ước đơn vị thời lượng (`D`) | Số nguyên ngày `⌈7E/H⌉` | Số nguyên ngày `⌈7E/H⌉` | Số nguyên ngày `⌈7E/H⌉` | **Khớp 100%** |
+| Tổng độ dài đường găng cơ sở (trước nén) | Đầu vào `D` nguyên ngày | **`116` ngày** (`17` gói găng) | **`116` ngày** (`17` gói găng) | **Khớp 100%** |
+| Thời lượng sau nén (`FT-01 + FT-02 + FT-03`) | — | Phân tích `PERT–CPM` (`116d`) | **`98` ngày** (`16` gói găng, $Z = 0$) | **Đạt ≤ 98 ngày** |
+| Ảnh minh chứng Roadmap và đồng bộ Issue | — | — | Đã nhúng `images/roadmap_baseline.png` | **Còn cập nhật file Task 02** (`ACT-02`) |
 
 ### 3.2. Danh sách hành động khắc phục (`ACT-01`–`ACT-03`)
 
 | Mã hành động | Tiêu chí | Nội dung cần khắc phục / đồng bộ | Người phụ trách | Trạng thái |
 | :---: | :---: | :--- | :--- | :---: |
-| **ACT-01** | `S08`, `S10` | Cập nhật lại [File 03](./03_bieu_do_gantt_va_toi_uu_tien_do.md) theo đúng cột `D` số nguyên ngày (`116` ngày cơ sở) của File `01` và File `02`; bổ sung thêm biện pháp nén tiến độ (`FT-03` hoặc gối đầu `SS/Lead`) để kéo tổng thời lượng từ `102` ngày xuống **`≤ 98` ngày (`≤ 12/03/2027`)**, đồng thời kiểm tra lại trùng lịch cá nhân theo mốc mới. | Vũ Thị Nga, Dương Thế Sơn | Chờ thực hiện |
-| **ACT-02** | `S11` | Sau khi chốt Schedule Baseline mới (`≤ 98` ngày) ở `ACT-01`, cập nhật `Start date`, `Target date`, nhãn `critical-path` (`#B60205`) và `Due Date` mới của `06` Milestones lên GitHub Projects (`projects/10`) và đồng bộ bảng [02_bang_anh_xa_wbs_issues.md](../02-anh-xa-github-project/02_bang_anh_xa_wbs_issues.md). | Vũ Thị Nga, Nguyễn Thạc Gia Huy | Chờ thực hiện |
-| **ACT-03** | `S12` | Chụp ảnh toàn cảnh bảng **GitHub Projects Roadmap** sau khi hoàn tất `ACT-02` (hiển thị rõ thanh tiến độ, Milestones và nhãn `critical-path`) và lưu vào `nhom11-66httt1/projects/01-nckh/04-lich-bieu-va-duong-gang/images/roadmap_baseline.png`. | Vũ Thị Nga | Chờ thực hiện |
+| **ACT-01** | `S08`, `S10` | Cập nhật lại [File 03](./03_bieu_do_gantt_va_toi_uu_tien_do.md) theo đúng cột `D` số nguyên ngày (`116` ngày cơ sở) của File `01` và File `02`; bổ sung `FT-03` (`SS + 2`) đưa tổng thời lượng về **`98` ngày (`12/03/2027`)** kèm giả lập trễ 7 ngày và so sánh `FT vs Crashing`. | Vũ Thị Nga, Dương Thế Sơn | **Đã hoàn thành** |
+| **ACT-02** | `S11` | Cập nhật lại cột `Thời gian (Start → Target)` và `Due Date` mới của `06` Milestones trong tệp [02_bang_anh_xa_wbs_issues.md](../02-anh-xa-github-project/02_bang_anh_xa_wbs_issues.md) cho khớp 100% với Bảng `4.1`–`4.2` của File `03` (và cập nhật `SS + 2` vào PDM File `01`/`02` nếu chốt lâu dài). | Vũ Thị Nga, Nguyễn Thạc Gia Huy | Chờ đồng bộ văn bản |
+| **ACT-03** | `S12` | Chụp ảnh toàn cảnh bảng **GitHub Projects Roadmap** (`projects/10`), lưu tại `nhom11-66httt1/projects/01-nckh/04-lich-bieu-va-duong-gang/images/roadmap_baseline.png` và nhúng vào File `03`. | Vũ Thị Nga | **Đã hoàn thành** |
 
 ---
 
 ## 4. Kết luận rà soát QA và xác nhận bàn giao
 
-1. **Phần đã hoàn thiện đạt chuẩn:** Tài liệu quy đổi `Effort → Duration` (`31/31` gói), mạng công việc PDM (`49` cung `FS`, `DAG = True`) và bảng tính toán đường găng CPM cơ sở (`17` gói găng, **`116` ngày lịch**) tại [File 01](./01_quan_he_phu_thuoc_va_thoi_luong.md) và [File 02](./02_mang_cong_viec_va_duong_gang_cpm.md) đã khớp toán học **`100%`**.
-2. **Điều kiện đóng Nhiệm vụ 04:** Nhóm cần hoàn tất **03 hành động đồng bộ (`ACT-01`, `ACT-02`, `ACT-03`)** để đưa [File 03](./03_bieu_do_gantt_va_toi_uu_tien_do.md), GitHub Roadmap và ảnh minh chứng về cùng hệ quy chiếu số nguyên ngày `≤ 98` ngày, sau đó cập nhật dấu `[x]` cho `S08`, `S10`, `S11`, `S12`.
+1. **Phần đã hoàn thiện đạt chuẩn:** Bộ hồ sơ Task 04 (`01`–`03`) đã đồng bộ hoàn toàn về đơn vị **số nguyên ngày lịch** (`116` ngày cơ sở → **`98` ngày Schedule Baseline**), hoàn thiện phân tích `PERT–CPM` ($Z$-score), kịch bản giả lập trễ `7` ngày (`1.4.6`), so sánh `Fast-Tracking vs Crashing` và ảnh minh chứng [roadmap_baseline.png](./images/roadmap_baseline.png), đạt **`13/14` tiêu chí**.
+2. **Việc nhỏ còn lại:** Đồng bộ lại cột ngày trong [02_bang_anh_xa_wbs_issues.md](../02-anh-xa-github-project/02_bang_anh_xa_wbs_issues.md) theo Bảng `4.1`–`4.2` của File `03` (`ACT-02`) để đạt `14/14` tiêu chí đồng bộ văn bản.
 
 - **Người kiểm tra (QA):** Phạm Tiến Anh — MSSV: `2451160747`
 - **Xác nhận điều phối (PM):** Vũ Thị Nga — MSSV: `2451160814`
