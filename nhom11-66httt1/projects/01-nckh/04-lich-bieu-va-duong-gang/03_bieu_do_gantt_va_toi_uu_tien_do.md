@@ -84,11 +84,31 @@ gantt
 
 ---
 
-## 2. Tối ưu tiến độ (Schedule Compression) và cân bằng lịch cá nhân
+## 2. Giả lập trễ 7 ngày, Tối ưu tiến độ (Schedule Compression) và cân bằng lịch cá nhân
 
-Để rút ngắn tổng thời lượng từ **`116` ngày về `≤ 98` ngày (`2027-03-12`)** mà vẫn giữ nguyên giờ công PERT (`343,17` giờ) và không tăng chi phí (`0 VNĐ`), nhóm áp dụng đồng thời **03 biện pháp Fast-Tracking** kết hợp **Resource Smoothing**:
+### 2.1. Kịch bản giả lập bắt buộc: Gói găng có $\sigma$ lớn nhất bị trễ 7 ngày (Bước 6.1)
 
-### 2.1. Rút ngắn đường găng bằng thực hiện song song (Fast-Tracking)
+Từ bảng quy đổi độ lệch chuẩn tại Mục 6.1 của [File 02](./02_mang_cong_viec_va_duong_gang_cpm.md), hai gói kỹ thuật trên Đường găng có độ bất định lớn nhất là **`1.4.6` (*Xếp phòng*)** và **`1.5.4` (*Sửa lỗi*)** ($\sigma_E = 3,00$ giờ; $\sigma_D = 1,1667$ ngày). Nhóm chọn gói lõi **`1.4.6` (`#15`, Thuật toán xếp ghép sinh viên vào phòng)** cho kịch bản giả lập:
+
+| Thông tin kịch bản giả lập | Nội dung phân tích của Nhóm 11 |
+| :--- | :--- |
+| **Gói găng bị trễ 7 ngày** | **`1.4.6` (`#15`) — Xây dựng thuật toán xếp ghép sinh viên vào phòng** ($\sigma_E = 3,00$ giờ, $\sigma_D = 1,1667$ ngày) |
+| **Nguyên nhân trễ giả định** | Thuật toán gặp xung đột giữa ràng buộc cứng và trọng số ràng buộc mềm khi chạy trên `200+` hồ sơ giả lập, hoặc thời gian xử lý vượt ngưỡng `< 5 giây` phải tối ưu lại truy vấn/cấu trúc dữ liệu. |
+| **Tác động nếu không xử lý** | • **Trên lịch cơ sở CPM (`116` ngày):** $D_{CP}$ tăng từ `116` lên **`123` ngày**; $Z = (98 - 123) / 3,8794 = \mathbf{-6,4443}$; xác suất kịp hạn $P(X \le 98) \approx \mathbf{0,0000\%}$ ($5,81 \times 10^{-11}$).<br>• **Trên Schedule Baseline (`98` ngày):** $D_{CP}$ tăng từ `98` lên **`105` ngày** (trễ `7` ngày so với `12/03/2027`); $Z = (98 - 105) / 3,5524 = \mathbf{-1,9705}$; $P(X \le 98) \approx \mathbf{2,44\%}$. |
+
+---
+
+### 2.2. Thiết kế và so sánh Fast Tracking vs Crashing (Bước 6.2)
+
+Để rút ngắn tổng thời lượng từ **`116` ngày về `≤ 98` ngày (`2027-03-12`)** mà vẫn giữ nguyên giờ công PERT (`343,17` giờ) và ngân sách tiền mặt `0 VNĐ`, nhóm đánh giá 03 phương án nén tiến độ tác động trực tiếp vào các gói trên Đường găng (`TF = 0`):
+
+| Kỹ thuật nén | Gói găng tác động | Giải pháp kỹ thuật cụ thể | Rút ngắn | Tác động Utilization / Chi phí | Rủi ro (Rework / CP mới) | Chọn? |
+| :--- | :--- | :--- | :---: | :--- | :--- | :---: |
+| **Fast Tracking** *(Song song hóa)* | `1.4.11` (tách khỏi `1.4.9`), `1.4.4` (song song `1.4.2`), `1.6.2` (`SS+2` với `1.5.5`) | Triển khai `FT-01`, `FT-02`, `FT-03` (chi tiết ở Bảng 2.3): tận dụng thiết kế API/DB đã chốt để làm song song các mô-đun độc lập và viết báo cáo cuốn chiếu. | **`-18` ngày** (`116 → 98`) | Không tăng giờ công trực tiếp (`343,17h`); chi phí `0 VNĐ`. | Rủi ro rework nhẹ nếu luồng form `1.4.4` lệch model ở `1.4.2` hoặc cần cập nhật số liệu bảng ở `1.6.2`; kiểm soát bằng review API sớm. | `[x]` **Chọn làm Baseline** |
+| **Crashing** *(Thêm nguồn lực)* | `1.2.2` (`10d → 5d`), `1.4.8` (`6d → 3d`), `1.5.2` (`7d → 4d`) | Điều nhân sự đang dư tải (`Huy` hỗ trợ Sơn ở `1.2.2`; `Nga/Huy` hỗ trợ ở `1.4.8`, `1.5.2`, `1.5.4`) khi cần bù trễ thực tế hoặc nâng $Z$-score. | **`-5` đến `-9` ngày** | Chi phí `0 VNĐ`; tăng tải thành viên hỗ trợ trong tuần đó nhưng vẫn giữ tổng Utilization `≤ 95%` (không vượt `100%`). | Tăng chi phí giao tiếp/hợp nhất code giữa 2 người trên cùng gói; dễ phát sinh nhánh găng mới nếu không kiểm soát. | `[ ]` **Dự phòng** *(kích hoạt nếu `1.4.6` trễ)* |
+| **Kết hợp** *(FT + Crashing)* | `FT-01..03` + `Crashing 1.2.2` (`-5d`) hoặc bù trễ `7` ngày ở `1.4.8`/`1.5.2`/`1.5.4` | Áp dụng khi cần kéo xác suất hoàn thành từ `50%` ($Z=0$) lên `> 90%` ($Z > +1,4$) hoặc khi kịch bản `1.4.6` trễ 7 ngày xảy ra. | **`-23` ngày** (`116 → 93`) | Giữ Utilization toàn dự án mỗi người `< 90%` theo ngưỡng Task 03. | Đường găng có thể dịch sang nhánh `1.2.3` hoặc `1.3.1` nếu rút quá sâu ở `1.2.2`. | `[ ]` **Phương án ứng phó rủi ro** |
+
+### 2.3. Chi tiết các biện pháp Fast-Tracking áp dụng cho Baseline (`FT-01`, `FT-02`, `FT-03`)
 
 | Biện pháp Fast-Tracking | Thay đổi quan hệ phụ thuộc | Mức rút ngắn | Cơ sở kỹ thuật & Kiểm soát rủi ro |
 | :--- | :--- | :---: | :--- |
@@ -98,7 +118,7 @@ gantt
 
 **Kết quả sau Fast-Tracking (`FT-01 + FT-02 + FT-03`):** Tổng thời lượng mạng CPM giảm từ **`116` ngày xuống còn `98` ngày** (rút ngắn đúng **`18` ngày**, hoàn thành cuối ngày **`2027-03-12`**, khớp hạn cuối 14 tuần).
 
-### 2.2. Cân bằng lịch từng thành viên trong vùng dự trữ (`Resource Smoothing`)
+### 2.4. Cân bằng lịch từng thành viên trong vùng dự trữ (`Resource Smoothing`)
 
 Sau khi chạy lại CPM trên mạng đã tối ưu (`98` ngày), các gói không găng (`TF > 0`) bị trùng nhân lực được dời lịch **bên trong độ dự trữ toàn phần** để không làm trễ mốc `98`:
 
@@ -113,6 +133,14 @@ Sau khi chạy lại CPM trên mạng đã tối ưu (`98` ngày), các gói kh�
 
 > **Đường găng của Schedule Baseline (16 gói có `TF = 0`, tổng `98` ngày sau `FT-01 + FT-02 + FT-03`):**
 > `1.1.1 → 1.2.1 → 1.2.2 → 1.2.4 → 1.3.3 → 1.4.1 → 1.4.4 → 1.4.5 → 1.4.6 → 1.4.8 → 1.4.10 → 1.5.2 → 1.5.4 → 1.5.5 → (SS+2) 1.6.2 → 1.6.3`
+
+### 2.5. Kiểm tra ràng buộc và tính lại Z-score PERT–CPM sau nén tiến độ (Bước 6.3)
+
+- **Kiểm tra ràng buộc nén tiến độ:** Cả 3 biện pháp `FT-01`, `FT-02`, `FT-03` đều tác động trực tiếp vào các gói trên Đường găng (`TF = 0`), không tăng tổng giờ công PERT (`343,17h`), không làm thành viên nào vượt `100%` Utilization ở Task 03 và không phát sinh nhánh găng mới vượt mốc `98` ngày.
+- **Tính lại chỉ số PERT–CPM cho Schedule Baseline (`98` ngày, 16 gói găng):**
+  - Tổng phương sai 16 gói găng mới: $\Sigma \sigma_{D,i}^2 = 12,6193\text{ ngày}^2$ → $\sigma_{CP,\text{BL}} = \sqrt{12,6193} = \mathbf{3,5524\text{ ngày}}$.
+  - Chỉ số chuẩn hóa $Z = (98 - 98) / 3,5524 = \mathbf{0,0000}$ → Xác suất hoàn thành $P(X \le 98) = \mathbf{50,00\%}$.
+  - **Hành động quản trị theo ngưỡng Z-score:** Do $Z = 0,00$ (rủi ro trễ cao nếu không có đệm), nhóm giữ sẵn **phương án Crashing dự phòng** (ghép Huy hỗ trợ Sơn ở `1.2.2` rút `-5` ngày xuống `93` ngày → $Z \approx +1,41 \rightarrow P \approx 92\%$, hoặc kích hoạt hỗ trợ ở `1.4.8`/`1.5.2`/`1.5.4` nếu `1.4.6` chậm tiến độ) và giữ `1.4.12` (*AI gợi ý*) tại `Backlog`.
 
 ---
 
@@ -227,3 +255,7 @@ gantt
 2. Trên tab **Table / Roadmap** của bảng `https://github.com/users/ngaciu136/projects/10`, cập nhật `Start date` và `Target date` cho **31/31 Issues** theo Bảng 4.1 và cập nhật `Due Date` của **06 Milestones** theo Bảng 4.2.
 3. Mở chế độ xem **Roadmap** (bật hiển thị `Labels` + `Milestone` để thấy rõ các thanh có nhãn `critical-path` màu `#B60205`), chụp ảnh toàn cảnh tiến độ Schedule Baseline và lưu vào đường dẫn:
    - `nhom11-66httt1/projects/01-nckh/04-lich-bieu-va-duong-gang/images/roadmap_baseline.png`
+
+### 4.4. Ảnh minh chứng GitHub Projects Roadmap (Schedule Baseline)
+
+![GitHub Projects Roadmap Baseline](./images/roadmap_baseline.png)
