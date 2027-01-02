@@ -104,3 +104,7 @@ Mỗi gói có E = (O + 4M + P)/6. Tổng E = (224 + 4 × 330 + 515)/6 ≈ 343,1
 | **BAC** | **70.594.000 + 7.059.400** | **77.653.400** |
 
 Đề xuất dùng **77.653.400 đồng** làm giá gói thầu tại tệp 04. Không cộng dự phòng lần thứ hai.
+
+### 2.4. Độ nhạy của ngân sách
+
+Giữ nguyên hạ tầng và tỷ lệ dự phòng, mỗi 10.000 đồng/giờ thay đổi làm BAC biến động 3.774.870 đồng. Nếu dùng hai đầu khoảng đơn giá, BAC lần lượt là 58.779.050 và 96.527.750 đồng. Khi nhận báo giá, cần kiểm tra phạm vi giờ công trước khi so sánh tổng giá.
