@@ -155,3 +155,11 @@ Bảng này nhóm theo gói được giao cho từng mốc, khác với dòng ti
 | M5 | 4 | 11.266.000 |
 | M6 | 3 | 7.834.000 |
 | **Tổng** | **31** | **68.634.000** |
+
+## 4. Phân tích giá trị đạt được (EVM)
+
+### 4.1. Tình huống giả định cuối ngày 22/01/2027
+
+Ngày 49/98 tương ứng 50% thời gian nhưng mới có **46,62% ngân sách** theo lịch. Cả 16 gói đến hạn đều đã kết thúc trên kế hoạch. Giả sử 15 gói đạt nghiệm thu, riêng biểu mẫu đăng ký 1.4.4 chưa qua kiểm tra liên kết hồ sơ. Gói này nằm trên đường găng và có thể chặn bước duyệt 1.4.5 từ 23/01.
+
+Áp dụng quy tắc 0/100 cho từng gói, dịch vụ hạ tầng ghi nhận theo ngày sử dụng. Dữ liệu nghiệm thu và chi phí sau đây chỉ dùng để mô phỏng.
