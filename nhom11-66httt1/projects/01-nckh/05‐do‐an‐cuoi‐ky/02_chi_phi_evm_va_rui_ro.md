@@ -173,3 +173,14 @@ Ngày 49/98 tương ứng 50% thời gian nhưng mới có **46,62% ngân sách*
 | AC – chi phí giả định đã dùng | 175 giờ × 200.000 + 1.000.000 hạ tầng | 36.000.000 |
 
 AC gồm cả thời gian làm biểu mẫu chưa đạt. Khi có số liệu thật, thay giả định bằng nhật ký giờ công, biên bản nghiệm thu và chứng từ cùng ngày chốt.
+
+### 4.3. Sai lệch và hiệu suất
+
+| Chỉ số | Công thức | Kết quả | Diễn giải |
+|---|---|---:|---|
+| CV | EV − AC | -2.067.200 đồng | Chi phí cao hơn giá trị đã nghiệm thu |
+| SV | EV − PV | -2.272.600 đồng | Thiếu đúng giá trị kế hoạch của 1.4.4 |
+| CPI | EV / AC | 0,94 | Mỗi đồng chi tạo khoảng 0,94 đồng giá trị |
+| SPI | EV / PV | 0,94 | Đạt 93,72% khối lượng kế hoạch tính theo giá trị |
+
+SV đo bằng tiền. Muốn xác định số ngày trễ cần cập nhật ngày kết thúc 1.4.4 và tính lại mạng công việc.
