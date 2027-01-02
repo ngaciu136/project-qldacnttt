@@ -262,3 +262,13 @@ Sơn đề xuất Huy hỗ trợ rà truy vấn, Tiến Anh chuẩn bị trướ
 Nếu duyệt riêng kịch bản R01 trên, quỹ còn 7.059.400 − 2.540.000 = **4.519.400 đồng**. Đây là phương án độc lập với mô phỏng EVM tuần 7. Không cộng lại chi phí đã tính vào AC.
 
 Mỗi lần đề nghị sử dụng quỹ, người phụ trách ghi mã rủi ro, căn cứ phát sinh, số tiền, số dư và người duyệt. Nếu vượt số dư, nhóm lập yêu cầu thay đổi ngân sách trước khi cam kết chi.
+
+### 5.8. Chu kỳ rà soát
+
+Mỗi tuần Sơn cùng Tiến Anh cập nhật điểm và người xử lý. Với mức cao, báo Nga ngay trong ngày và theo dõi hằng ngày đến khi có bằng chứng.
+
+| Issue | Bằng chứng cần lưu trước khi đề nghị đóng |
+|---|---|
+| #39 | Nhật ký đo và đối soát sức chứa đạt mục 5.5 |
+| #40 | Kết quả tích hợp và hồi quy đạt trên cùng phiên bản |
+| #41 | Kết quả kiểm tra mã sinh ra và một lần hoàn thành công việc khi không dùng IDE hỗ trợ AI |
