@@ -15,3 +15,13 @@ Nguồn đối chiếu gồm [bảng PERT](../03-uoc-luong-nguon-luc/02_bang_uoc
 Chọn đơn giá giả định 200.000 đồng/giờ, trung điểm khoảng 150.000–250.000 đồng/giờ của đề bài. Dùng mức chung vì nhiều gói có hai người cùng thực hiện. Giờ của gói đã bao gồm phần việc của các thành viên trực tiếp. Đơn giá giả định đã bao gồm chi phí điều phối nên không cộng thêm 34,32 giờ A/C hoặc dự phòng 15% của Task 03.
 
 Mỗi gói có E = (O + 4M + P)/6. Tổng E = (224 + 4 × 330 + 515)/6 ≈ 343,17 giờ. Để tổng bảng khớp đến 0,01 giờ, lấy hiệu hai tổng E lũy kế liên tiếp đã làm tròn theo thứ tự WBS. Ví dụ 1.1.1 có E = 49/6 ≈ 8,17 giờ, tương ứng 1.634.000 đồng.
+
+#### 1.1. Khởi động
+
+| WBS | Gói | Mốc | Giờ phân bổ | Thành tiền (đồng) |
+|---|---|---|---:|---:|
+| 1.1.1 | Phạm vi | M1 | 8,17 | 1.634.000 |
+| 1.1.2 | Bên liên quan | M1 | 5,16 | 1.032.000 |
+| 1.1.3 | Kế hoạch | M1 | 12,34 | 2.468.000 |
+| 1.1.4 | Agent-first IDE | M1 | 14,66 | 2.932.000 |
+| **Cộng** | | | **40,33** | **8.066.000** |
