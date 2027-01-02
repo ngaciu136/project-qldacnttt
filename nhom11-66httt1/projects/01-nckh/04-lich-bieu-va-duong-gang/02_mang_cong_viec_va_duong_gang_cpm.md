@@ -1,9 +1,10 @@
 # 02. Mạng công việc và đường găng CPM
 
-**Nhóm 11 · 66HTTT1 · Dương Thế Sơn**
-Đề tài nghiên cứu ứng dụng Agent-first IDE trong xây dựng hệ thống quản lý và xếp ghép phòng ký túc xá Trường Đại học Thủy lợi.
+**Nhóm 11 · 66HTTT1 · Dương Thế Sơn · 2451160821**
 
-> **Lịch cơ sở gồm 31 gói công việc, trong đó 17 gói nằm trên đường găng.** Thời gian hoàn thành theo CPM là **116 ngày lịch**, vượt mục tiêu 14 tuần (98 ngày) **18 ngày**. Lịch này chưa xét xung đột nhân lực.
+Đề tài nghiên cứu ứng dụng Agent-first IDE trong xây dựng hệ thống quản lý và xếp ghép phòng ký túc xá Trường Đại học Thủy Lợi.
+
+> **Lịch cơ sở gồm 31 gói công việc, trong đó 17 gói nằm trên đường găng.** Thời gian hoàn thành theo CPM là **116 ngày lịch**, vượt mục tiêu 14 tuần (98 ngày) **18 ngày**. Đây là phương án trước tối ưu. Lịch dùng để lập ngân sách và theo dõi tiến độ là **98 ngày** tại mục 9.
 
 ## 1. Cơ sở tính thời lượng
 
@@ -275,11 +276,11 @@ $$
 
 ## 8. Kết luận và đề xuất cho biểu đồ Gantt
 
-Để đạt mục tiêu 98 ngày, nhóm cần rút ngắn ít nhất **18 ngày** trên lịch cơ sở. Một phương án cần kiểm chứng là xây dựng thống kê từ kết quả xếp phòng và sức chứa trước khi hoàn tất lịch sử chuyển phòng. Khi đó 1.4.11 phụ thuộc vào 1.4.6 và 1.4.7, còn 1.4.9 trở thành đầu vào trực tiếp của 1.5.2 để vẫn được kiểm thử.
+Để đạt mục tiêu 98 ngày, nhóm cần rút ngắn ít nhất **18 ngày** trên lịch cơ sở. Biện pháp FT-01 của nhóm là xây dựng thống kê từ kết quả xếp phòng và sức chứa trước khi hoàn tất lịch sử chuyển phòng. Khi đó 1.4.11 phụ thuộc vào 1.4.6 và 1.4.7, còn 1.4.9 trở thành đầu vào trực tiếp của 1.5.2 để vẫn được kiểm thử.
 
-Theo giả định này, thống kê hoàn tất ở mốc 81 và thông báo hoàn tất ở mốc 83. Kiểm thử tích hợp có thể bắt đầu ở mốc 83 thay vì 89. Dự án còn **110 ngày**, vẫn vượt mục tiêu **12 ngày**. Nhóm cần xác nhận cách cập nhật số liệu chuyển phòng và cân bằng nguồn lực trong [File 03 – Biểu đồ Gantt và tối ưu tiến độ](03_bieu_do_gantt_va_toi_uu_tien_do.md). Bảng CPM ở mục 4 giữ nguyên lịch cơ sở 116 ngày để đối chiếu.
+Theo giả định này, thống kê hoàn tất ở mốc 81 và thông báo hoàn tất ở mốc 83. Kiểm thử tích hợp có thể bắt đầu ở mốc 83 thay vì 89. Dự án còn **110 ngày**, vẫn vượt mục tiêu **12 ngày**. Các bước tối ưu tiếp theo được trình bày trong [File 03 – Biểu đồ Gantt và tối ưu tiến độ](03_bieu_do_gantt_va_toi_uu_tien_do.md). Bảng CPM ở mục 4 giữ nguyên lịch cơ sở 116 ngày để đối chiếu.
 
-## Đối chiếu lịch dùng cho đồ án cuối kỳ (GAP-02)
+## 9. Đối chiếu lịch dùng cho đồ án cuối kỳ
 
 Mạng 49 cung FS ở trên mô tả phương án ban đầu 116 ngày. Khi tính PV, dùng [bảng 4.1 của lịch đã tối ưu](03_bieu_do_gantt_va_toi_uu_tien_do.md) từ 05/12/2026 đến hết 12/03/2027.
 
@@ -290,3 +291,13 @@ Mạng 49 cung FS ở trên mô tả phương án ban đầu 116 ngày. Khi tín
 | FT-03 | 1.6.2 bắt đầu sau thời điểm bắt đầu 1.5.5 hai ngày (SS+2). | 98 |
 
 Ba thay đổi rút 18 ngày lịch. Công sức PERT vẫn là 343,17 giờ.
+
+### Kiểm tra đường găng sau tối ưu
+
+Theo bảng 4.1 của tệp 03, 16 gói mang nhãn `critical-path` đi theo trình tự sau.
+
+`1.1.1` → `1.2.1` → `1.2.2` → `1.2.4` → `1.3.3` → `1.4.1` → `1.4.4` → `1.4.5` → `1.4.6` → `1.4.8` → `1.4.10` → `1.5.2` → `1.5.4` → `1.5.5` → `1.6.2` → `1.6.3`
+
+Tổng thời lượng riêng của 16 gói là 102 ngày. Gói 1.5.5 chạy từ 04/03 đến 09/03, trong khi 1.6.2 chạy từ 06/03 đến 09/03. Bốn ngày từ 06/03 đến 09/03 được tính trong cả hai gói. Vì vậy thời gian thực của chuỗi là **102 − 4 = 98 ngày**. Ngày 10/03 bắt đầu nghiệm thu và ngày 12/03 kết thúc dự án.
+
+Riêng gói 1.4.6 có 21 giờ công chia đều cho Huy và Sơn. Với tổng năng lực 18 giờ/tuần, thời lượng làm tròn lên là 9 ngày lịch. Gói này dự kiến thực hiện từ 28/01 đến hết 05/02/2027. Nếu trễ, cần rà lại ngày bắt đầu tra cứu 1.4.8 trước khi điều chỉnh ngày bàn giao.
