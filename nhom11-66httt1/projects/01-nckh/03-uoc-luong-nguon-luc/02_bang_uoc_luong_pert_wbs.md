@@ -51,9 +51,11 @@ Các chỉ số thống kê của từng gói công việc và toàn dự án đ
 
 ## 2. Bảng ước lượng PERT chi tiết theo 31 gói công việc WBS
 
+> Cột nhân lực dưới đây ghi nhận phương án ban đầu để phân tích quá tải. Khi triển khai, dùng [phân công sau cân bằng](03_danh_gia_va_can_bang_nguon_luc.md) và [RACI hiện hành](../01-pham-vi-du-an/04_raci_va_kiem_soat_pham_vi.md). Ví dụ, gói 1.4.6 ban đầu do Sơn đảm nhận 21 giờ. Sau cân bằng, Sơn và Huy mỗi người đảm nhận 10,5 giờ, tổng vẫn là 21 giờ.
+
 ### 2.1. Giai đoạn 1.1 — Khởi động, lập kế hoạch và nghiên cứu Agent-first IDE (4 gói)
 
-| Mã WBS (`#Issue`) | Gói công việc | Bàn giao | Ưu tiên | Nhân lực chính (R / A) | Công cụ chính | O (giờ) | M (giờ) | P (giờ) | E (giờ) | σ (giờ) | σ² | Căn cứ ước lượng & rủi ro chính |
+| Mã WBS (`#Issue`) | Gói công việc | Bàn giao | Ưu tiên | R / A trước cân bằng | Công cụ chính | O (giờ) | M (giờ) | P (giờ) | E (giờ) | σ (giờ) | σ² | Căn cứ ước lượng & rủi ro chính |
 | :---: | :--- | :---: | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | **1.1.1** (`#30`) | Xác định mục tiêu và phạm vi dự án | `D03` | `Must` | **R:** Huy, Sơn<br>**A:** Nga | Markdown, Agent-first IDE, GitHub | 5 | 8 | 12 | 8.17 | 1.17 | 1.36 | Tổng hợp bối cảnh KTX ĐH Thủy Lợi, mục tiêu SMART, In/Out-of-Scope; rủi ro phải chỉnh lại ranh giới đề tài theo góp ý GVHD. |
 | **1.1.2** (`#31`) | Xác định đối tượng sử dụng và các bên liên quan | `D03` | `Must` | **R:** Huy<br>**A:** Nga | Markdown, Google Docs/Meet | 3 | 5 | 8 | 5.17 | 0.83 | 0.69 | Phân tích 05 nhóm bên liên quan (`ST01`–`ST05`) và 02 vai trò người dùng; rủi ro sót kỳ vọng nghiệp vụ KTX. |
@@ -63,7 +65,7 @@ Các chỉ số thống kê của từng gói công việc và toàn dự án đ
 
 ### 2.2. Giai đoạn 1.2 — Khảo sát và phân tích yêu cầu (4 gói)
 
-| Mã WBS (`#Issue`) | Gói công việc | Bàn giao | Ưu tiên | Nhân lực chính (R / A) | Công cụ chính | O (giờ) | M (giờ) | P (giờ) | E (giờ) | σ (giờ) | σ² | Căn cứ ước lượng & rủi ro chính |
+| Mã WBS (`#Issue`) | Gói công việc | Bàn giao | Ưu tiên | R / A trước cân bằng | Công cụ chính | O (giờ) | M (giờ) | P (giờ) | E (giờ) | σ (giờ) | σ² | Căn cứ ước lượng & rủi ro chính |
 | :---: | :--- | :---: | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | **1.2.1** (`#3`) | Khảo sát quy trình quản lý ký túc xá | `D04` | `Must` | **R:** Huy<br>**A:** Nga | Tài liệu quy chế KTX, Draw.io/Mermaid | 6 | 9 | 14 | 9.33 | 1.33 | 1.78 | Tham khảo quy trình đăng ký nội trú, xét duyệt và xếp phòng ĐH Thủy Lợi; rủi ro thiếu thông tin ngoại lệ chuyển/trả phòng. |
 | **1.2.2** (`#4`) | Thu thập và phân tích yêu cầu chức năng | `D04` | `Must` | **R:** Sơn<br>**A:** Nga | Agent-first IDE, Markdown, PlantUML/Mermaid | 8 | 12 | 18 | 12.33 | 1.67 | 2.78 | Đặc tả SRS bao phủ 100% chức năng In-Scope và sơ đồ Use Case cho 02 vai trò; rủi ro Agent sinh đặc tả thiếu ràng buộc kiểm tra dữ liệu. |
@@ -73,7 +75,7 @@ Các chỉ số thống kê của từng gói công việc và toàn dự án đ
 
 ### 2.3. Giai đoạn 1.3 — Thiết kế hệ thống (3 gói)
 
-| Mã WBS (`#Issue`) | Gói công việc | Bàn giao | Ưu tiên | Nhân lực chính (R / A) | Công cụ chính | O (giờ) | M (giờ) | P (giờ) | E (giờ) | σ (giờ) | σ² | Căn cứ ước lượng & rủi ro chính |
+| Mã WBS (`#Issue`) | Gói công việc | Bàn giao | Ưu tiên | R / A trước cân bằng | Công cụ chính | O (giờ) | M (giờ) | P (giờ) | E (giờ) | σ (giờ) | σ² | Căn cứ ước lượng & rủi ro chính |
 | :---: | :--- | :---: | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | **1.3.1** (`#7`) | Thiết kế kiến trúc hệ thống và cơ sở dữ liệu (ERD ≥ 3NF) | `D04` | `Must` | **R:** Huy<br>**A:** Nga | Agent-first IDE, MySQL/PostgreSQL, Draw.io | 10 | 14 | 22 | 14.67 | 2.00 | 4.00 | Thiết kế kiến trúc Frontend–Backend–DB, ERD ≥ 3NF (khu, tầng, phòng, giường, sinh viên, hồ sơ, phân phòng, lịch sử); rủi ro chuẩn hóa sai quan hệ giường–hồ sơ (`⚠️`). |
 | **1.3.2** (`#8`) | Thiết kế giao diện người dùng | `D04` | `Must` | **R:** Sơn<br>**A:** Nga | Figma (free), Agent-first IDE | 8 | 12 | 18 | 12.33 | 1.67 | 2.78 | Thiết kế wireframe/mockup responsive cho cả Admin KTX và Sinh viên (đặc biệt màn hình xếp phòng & cảnh báo xung đột); rủi ro sửa bố cục nhiều lần. |
@@ -82,7 +84,7 @@ Các chỉ số thống kê của từng gói công việc và toàn dự án đ
 
 ### 2.4. Giai đoạn 1.4 — Phát triển ứng dụng (12 gói)
 
-| Mã WBS (`#Issue`) | Gói công việc | Bàn giao | Ưu tiên | Nhân lực chính (R / A) | Công cụ chính | O (giờ) | M (giờ) | P (giờ) | E (giờ) | σ (giờ) | σ² | Căn cứ ước lượng & rủi ro chính |
+| Mã WBS (`#Issue`) | Gói công việc | Bàn giao | Ưu tiên | R / A trước cân bằng | Công cụ chính | O (giờ) | M (giờ) | P (giờ) | E (giờ) | σ (giờ) | σ² | Căn cứ ước lượng & rủi ro chính |
 | :---: | :--- | :---: | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | **1.4.1** (`#10`) | Xây dựng chức năng tài khoản và quản lý người dùng | `D05` | `Must` | **R:** Huy<br>**A:** Nga | Agent-first IDE, Node.js/Python, DB | 6 | 9 | 14 | 9.33 | 1.33 | 1.78 | Đăng nhập, đăng xuất, phân quyền 02 vai trò (Ban quản lý KTX, Sinh viên), bảo mật phiên & ghép nối middleware xác thực; rủi ro lỗi phân quyền. |
 | **1.4.2** (`#11`) | Xây dựng chức năng quản lý thông tin sinh viên | `D05` | `Must` | **R:** Huy<br>**A:** Nga | Agent-first IDE, Web Stack, DB | 6 | 8 | 12 | 8.33 | 1.00 | 1.00 | CRUD hồ sơ sinh viên (MSSV, giới tính, khóa/ngành, ưu tiên, thói quen sinh hoạt) + tích hợp API–UI; Agent hỗ trợ tốt CRUD nên biên độ thấp. |
@@ -100,7 +102,7 @@ Các chỉ số thống kê của từng gói công việc và toàn dự án đ
 
 ### 2.5. Giai đoạn 1.5 — Dữ liệu mẫu, kiểm thử và đánh giá thực nghiệm (5 gói)
 
-| Mã WBS (`#Issue`) | Gói công việc | Bàn giao | Ưu tiên | Nhân lực chính (R / A) | Công cụ chính | O (giờ) | M (giờ) | P (giờ) | E (giờ) | σ (giờ) | σ² | Căn cứ ước lượng & rủi ro chính |
+| Mã WBS (`#Issue`) | Gói công việc | Bàn giao | Ưu tiên | R / A trước cân bằng | Công cụ chính | O (giờ) | M (giờ) | P (giờ) | E (giờ) | σ (giờ) | σ² | Căn cứ ước lượng & rủi ro chính |
 | :---: | :--- | :---: | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | **1.5.1** (`#21`) | Xây dựng bộ dữ liệu mẫu giả lập KTX và kịch bản kiểm thử | `D06` | `Must` | **R:** Tiến Anh<br>**A:** Tiến Anh | Python/Script sinh dữ liệu, Excel, Markdown | 8 | 11 | 16 | 11.33 | 1.33 | 1.78 | Thu thập quy chế KTX tham chiếu, sinh dữ liệu giả lập (≥ 200 SV, ≥ 30 phòng, ≥ 02 khu nhà), **làm sạch dữ liệu** (validate schema, loại trùng MSSV, chuẩn hóa giới tính), **gán nhãn đối tượng ưu tiên & cụm thói quen sinh hoạt** (không gán nhãn train LLM theo `OS6`) và lập bộ test case biên. |
 | **1.5.2** (`#22`) | Kiểm thử từng chức năng và kiểm thử tích hợp toàn hệ thống | `D06` | `Must` | **R:** Tiến Anh<br>**A:** Tiến Anh | Test framework, Trình duyệt, Postman/API | 10 | 14 | 22 | 14.67 | 2.00 | 4.00 | **Tích hợp ghép nối đầy đủ các thành phần (`Frontend ↔ Backend ↔ CSDL ↔ Thuật toán 1.4.6`)**, kiểm thử đơn vị/chức năng và kiểm thử tích hợp End-to-End từ đăng ký đến xuất danh sách (`⚠️` rủi ro hồi quy nhiều vòng). |
@@ -111,7 +113,7 @@ Các chỉ số thống kê của từng gói công việc và toàn dự án đ
 
 ### 2.6. Giai đoạn 1.6 — Triển khai, báo cáo tổng kết và nghiệm thu (3 gói)
 
-| Mã WBS (`#Issue`) | Gói công việc | Bàn giao | Ưu tiên | Nhân lực chính (R / A) | Công cụ chính | O (giờ) | M (giờ) | P (giờ) | E (giờ) | σ (giờ) | σ² | Căn cứ ước lượng & rủi ro chính |
+| Mã WBS (`#Issue`) | Gói công việc | Bàn giao | Ưu tiên | R / A trước cân bằng | Công cụ chính | O (giờ) | M (giờ) | P (giờ) | E (giờ) | σ (giờ) | σ² | Căn cứ ước lượng & rủi ro chính |
 | :---: | :--- | :---: | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | **1.6.1** (`#27`) | Chuẩn bị môi trường và triển khai bản demo ứng dụng | `D05` | `Must` | **R:** Huy, Sơn<br>**A:** Nga | Windows 11, Git, Docker/Local env, Markdown | 5 | 8 | 14 | 8.50 | 1.50 | 2.25 | **Tích hợp đóng gói hoàn chỉnh môi trường demo cục bộ** trong `src/`, viết hướng dẫn `.env.example`, script seed dữ liệu sạch và kiểm tra chạy thử trên máy khác; rủi ro lệch phiên bản môi trường. |
 | **1.6.2** (`#28`) | Biên soạn tài liệu hướng dẫn sử dụng và báo cáo tổng kết NCKH ⚠️ | `D07` | `Must` | **R:** Nga, Sơn<br>**A:** Nga | Word/LaTeX, Markdown, Draw.io | 12 | 18 | 26 | 18.33 | 2.33 | 5.44 | **Rủi ro cao (`σ = 2.33`, `σ² = 5.44`):** Viết báo cáo tổng kết NCKH đúng quy định, tài liệu HDSD cho 02 vai trò và hoàn thiện hồ sơ QLDA; rủi ro phải chỉnh sửa hình thức và bổ sung số liệu theo phản hồi GVHD. |
@@ -172,11 +174,17 @@ Tổng hợp giờ công từ dưới lên (**Bottom-Up**) toàn dự án so v�
 
 ---
 
+### Đối chiếu số giờ giữa bảng Issue và dự toán
+
+Tổng ba cột O, M, P lần lượt là 224, 330 và 515 giờ. Tính trên số gốc cho kết quả (224 + 4 × 330 + 515)/6 = 2.059/6 ≈ **343,17 giờ**. Cộng 31 giá trị đã làm tròn riêng trên bảng Issue cho **343,12 giờ**. Chênh lệch 0,05 giờ (3 phút) chỉ do làm tròn.
+
+Khi lập dự toán cuối kỳ, làm tròn tổng lũy kế đến hai chữ số thập phân rồi lấy hiệu giữa hai dòng liên tiếp. Ví dụ, 1.1.1 dùng 8,17 giờ. Tổng đến hết 1.1.2 là 13,33 giờ nên dòng thứ hai phân bổ 5,16 giờ, dù ước lượng riêng là 5,17 giờ. Cách này giữ nguyên tổng 343,17 giờ mà không sửa dữ liệu O, M, P.
+
 ## 4. Tổng hợp nhu cầu nguồn lực sơ bộ và dự toán chi phí quy đổi
 
 ### 4.1. Phân bổ công sức thực thi trực tiếp (`R`) theo thành viên và giai đoạn
 
-Bảng dưới đây tổng hợp trực tiếp từ cột `E` của 31 gói PERT theo ma trận trách nhiệm gốc tại [04_raci_va_kiem_soat_pham_vi.md](../01-pham-vi-du-an/04_raci_va_kiem_soat_pham_vi.md). Với các gói có nhiều thành viên cùng giữ vai trò `R` (`1.1.1`, `1.1.3`, `1.1.4`, `1.5.4`, `1.5.5`, `1.6.1`, `1.6.2`, `1.6.3`), công sức `E` được **chia đều** làm cơ sở thô ban đầu trước khi cân bằng tải ở tệp [03_danh_gia_va_can_bang_nguon_luc.md](./03_danh_gia_va_can_bang_nguon_luc.md).
+Bảng dưới đây tổng hợp trực tiếp từ cột `E` của 31 gói PERT theo phân công ban đầu tại mục 2. Với các gói có nhiều thành viên cùng giữ vai trò `R` (`1.1.1`, `1.1.3`, `1.1.4`, `1.5.4`, `1.5.5`, `1.6.1`, `1.6.2`, `1.6.3`), công sức `E` được **chia đều** làm cơ sở thô ban đầu trước khi cân bằng tải ở tệp [03_danh_gia_va_can_bang_nguon_luc.md](./03_danh_gia_va_can_bang_nguon_luc.md).
 
 | Thành viên | Vai trò chính | Số gói giữ A / R / C | 1.1 (giờ) | 1.2 (giờ) | 1.3 (giờ) | 1.4 (giờ) | 1.5 (giờ) | 1.6 (giờ) | Tổng công sức R trực tiếp (giờ) | Tỷ trọng R (%) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
