@@ -2,7 +2,7 @@
 
 - **Đề tài NCKH:** Tìm hiểu và áp dụng Agent-first IDE cho nhiệm vụ phân tích và xây dựng ứng dụng quản lý xếp ghép phòng ký túc xá của Trường Đại học Thủy Lợi
 - **Nhóm thực hiện:** `nhom11-66httt1` (Lớp `66HTTT1`)
-- **Người phụ trách:** Dương Thế Sơn — MSSV: `2451160821` — Vai trò: `BA (Business Analyst)`
+- **Người phụ trách:** Dương Thế Sơn — MSSV: `2451160821` — Vai trò: `BA / Dev (@duteso)`
 - **Giảng viên hướng dẫn:** Đỗ Oanh Cường
 - **Phiên bản:** `1.0`
 
@@ -16,7 +16,7 @@
 | **D02** | Nghiên cứu & thực nghiệm Agent-first IDE | Báo cáo đánh giá hiệu quả áp dụng Agent-first IDE | Ghi nhận số liệu thực nghiệm và so sánh hiệu quả khi sử dụng Agent-first IDE trong quá trình xây dựng hệ thống KTX. | Có bảng nhật ký thực nghiệm và tối thiểu 03 chỉ số định lượng (thời gian hoàn thành tác vụ, số lỗi phát sinh/được sửa, tỷ lệ mã nguồn/tài liệu sinh tự động đạt chuẩn sau kiểm duyệt). |
 | **D03** | Tài liệu QLDA | Hồ sơ xác định phạm vi dự án (Task 01) | Bộ 04 tệp tài liệu phạm vi (`01_tong_quan_va_muc_tieu.md`, `02_tuyen_bo_pham_vi.md`, `03_wbs_phan_ra_cong_viec.md`, `04_raci_va_kiem_soat_pham_vi.md`) và `danhsachnhom.md`. | Đầy đủ 100% tệp theo đúng cấu trúc thư mục quy định; nội dung nhất quán giữa WBS, RACI và phạm vi; 100% thành viên có commit hợp lệ trên nhánh `nhom11-66httt1`. |
 | **D04** | Phân tích & Thiết kế hệ thống | Tài liệu đặc tả yêu cầu và thiết kế hệ thống (SRS & System Design) | Đặc tả yêu cầu chức năng/phi chức năng, sơ đồ Use Case, thiết kế CSDL (ERD) và kiến trúc hệ thống quản lý xếp ghép phòng KTX. | Bao phủ 100% chức năng trong mục In-Scope; sơ đồ ERD chuẩn hóa tối thiểu dạng 3NF; không mâu thuẫn giữa luồng nghiệp vụ và lược đồ dữ liệu. |
-| **D05** | Sản phẩm phần mềm | Ứng dụng Web quản lý và xếp ghép phòng KTX (Prototype/MVP) | Hệ thống Web gồm Backend, Frontend, Database và mô-đun thuật toán xếp/ghép phòng tự động theo ràng buộc cứng và ràng buộc mềm. | Chạy ổn định trên môi trường demo; 100% trường hợp xếp phòng tự động không vi phạm ràng buộc cứng (giới tính, sức chứa giường); thời gian xếp cho 200+ sinh viên dưới 5 giây. |
+| **D05** | Sản phẩm phần mềm | Ứng dụng Web quản lý và xếp ghép phòng KTX (Prototype/MVP) | Hệ thống Web gồm Backend, Frontend, Database và mô-đun thuật toán xếp/ghép phòng tự động theo ràng buộc cứng và ràng buộc mềm. | Chạy ổn định trên môi trường demo; 100% trường hợp xếp phòng tự động không vi phạm ràng buộc cứng (giới tính, sức chứa giường, trạng thái sẵn sàng của phòng); thời gian xếp cho 200+ sinh viên dưới 5 giây. |
 | **D06** | Dữ liệu & Kiểm thử | Bộ dữ liệu mẫu KTX ĐH Thủy Lợi và Báo cáo kiểm thử | Dữ liệu giả lập khu nhà, phòng, giường và hồ sơ sinh viên; bộ test case kiểm thử chức năng và thuật toán xếp ghép phòng. | Có tối thiểu 200 hồ sơ sinh viên giả lập và 30+ phòng thuộc tối thiểu 02 khu nhà; đạt tối thiểu 90% test case Pass ở mức độ nghiêm trọng cao/trung bình không còn lỗi chặn luồng chính. |
 | **D07** | Tổng kết NCKH | Báo cáo tổng kết đề tài NCKH | Tài liệu báo cáo hoàn chỉnh tổng hợp cơ sở lý thuyết Agent-first IDE, quá trình phân tích — xây dựng ứng dụng KTX và kết quả thực nghiệm. | Đúng định dạng báo cáo NCKH sinh viên; đầy đủ các chương mục theo hướng dẫn của GVHD; không còn lỗi trình bày hoặc nội dung giữ chỗ. |
 | **D08** | Báo cáo & Trình bày | Slide thuyết trình và kịch bản demo | Bộ slide bảo vệ/báo cáo kết quả đề tài kèm kịch bản trình diễn trực tiếp ứng dụng và quy trình làm việc với Agent-first IDE. | Trình bày súc tích trong thời lượng quy định (10–15 phút); kịch bản demo thực hiện trơn tru các luồng chính từ tiếp nhận hồ sơ đến xếp ghép phòng và xuất kết quả. |
@@ -47,6 +47,17 @@
 - Biên soạn báo cáo tổng kết NCKH và slide thuyết trình bảo vệ đề tài.
 
 ---
+
+### Phân biệt chức năng bắt buộc và mở rộng
+
+Theo [WBS của nhóm](03_wbs_phan_ra_cong_viec.md), thuật toán xếp ghép 1.4.6 là chức năng bắt buộc. Tính năng AI gợi ý phòng 1.4.12 thuộc nhóm *Could Have* và chỉ triển khai khi đủ nguồn lực. Việc chưa triển khai gợi ý AI không làm thay đổi yêu cầu nghiệm thu thuật toán chính. Nhóm vẫn đánh giá quy trình sử dụng Agent-first IDE trong D01 và D02.
+
+| Bằng chứng cần lưu | Gói phụ trách | Điều kiện nghiệm thu |
+|---|---|---|
+| Danh sách phòng, giường và hồ sơ giả lập | 1.5.1 · #21 | Ít nhất 200 hồ sơ, 30 phòng và 2 khu nhà |
+| Kết quả phân phòng và danh sách chờ | 1.4.6 · #15 | Không trùng sinh viên, không vi phạm ràng buộc cứng. Nếu hết chỗ, hồ sơ còn lại phải có lý do chờ. |
+| Nhật ký đo hiệu năng | 1.5.3 · #23 | Thời gian xếp phòng dưới 5 giây. Kết quả đúng 5 giây không đạt. |
+| Báo cáo tích hợp và kiểm thử lại | 1.5.2 và 1.5.4 · #22, #24 | Tối thiểu 90% ca mức cao và trung bình đạt, không còn lỗi chặn luồng chính |
 
 ## 3. Ngoài phạm vi (Out-of-Scope)
 
