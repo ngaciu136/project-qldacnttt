@@ -203,3 +203,19 @@ Nếu phần còn lại đạt CPI = 1, EAC = AC + BAC − EV = 79.720.600 đồ
 1. Huy và Nga đối chiếu trường bắt buộc giữa biểu mẫu và hồ sơ, kiểm thử lại trường hợp thiếu mã sinh viên và đăng ký trùng.
 2. Tiến Anh lưu kết quả kiểm thử. Chỉ cộng 2.272.600 đồng vào EV khi 1.4.4 đạt yêu cầu, giữ nguyên PV lịch sử.
 3. Sơn tính lại CPI, SPI sau một tuần. Nếu một trong hai vẫn dưới 0,95, trình Nga phương án điều chỉnh nguồn lực và đánh giá lùi tính năng 1.4.12 trước khi thay đổi phạm vi.
+
+## 5. Quản lý rủi ro
+
+### 5.1. Cách xếp hạng
+
+Đây là đánh giá ban đầu của nhóm theo kịch bản. Xác suất P từ 1 đến 5 lần lượt ứng với dưới 10%, từ 10 đến dưới 30%, từ 30 đến dưới 50%, từ 50 đến dưới 70% và từ 70% trở lên. Tác động I theo số ngày làm lại dự kiến lần lượt là dưới 1, 1–2, 3–4, 5–6 và từ 7 ngày. Lỗi làm mất dữ liệu hoặc ngăn nghiệm thu chức năng bắt buộc nhận I = 5.
+
+Điểm = P × I. Thấp từ 1–5, trung bình từ 6–14, cao từ 15–25.
+
+| P / I | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|
+| 1 | 1 | 2 | 3 | 4 | 5 |
+| 2 | 2 | 4 | 6 | 8 | 10 |
+| 3 | 3 | 6 | 9 | 12 | **15** |
+| 4 | 4 | 8 | 12 | **16** | **20** |
+| 5 | 5 | 10 | **15** | **20** | **25** |
