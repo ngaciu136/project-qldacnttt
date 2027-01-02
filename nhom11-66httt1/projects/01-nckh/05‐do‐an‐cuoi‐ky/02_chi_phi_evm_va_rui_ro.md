@@ -108,3 +108,11 @@ Mỗi gói có E = (O + 4M + P)/6. Tổng E = (224 + 4 × 330 + 515)/6 ≈ 343,1
 ### 2.4. Độ nhạy của ngân sách
 
 Giữ nguyên hạ tầng và tỷ lệ dự phòng, mỗi 10.000 đồng/giờ thay đổi làm BAC biến động 3.774.870 đồng. Nếu dùng hai đầu khoảng đơn giá, BAC lần lượt là 58.779.050 và 96.527.750 đồng. Khi nhận báo giá, cần kiểm tra phạm vi giờ công trước khi so sánh tổng giá.
+
+## 3. Giá trị kế hoạch (PV)
+
+Mỗi gói phân bổ đều chi phí theo ngày lịch, tính cả ngày đầu và cuối. Tại cuối ngày t, tỷ lệ kế hoạch của gói là số ngày đã đi qua trong khoảng thực hiện chia cho tổng số ngày của gói. Trước khi bắt đầu tỷ lệ bằng 0, sau khi kết thúc bằng 1.
+
+**PV(t) = 1,10 × [20.000 × t + Σ(chi phí nhân công từng gói × tỷ lệ kế hoạch)]**.
+
+Phân bổ dự phòng theo tỷ trọng chi phí cơ sở để PV cuối kỳ bằng BAC. Khoản này nằm trong đơn giá kế hoạch của công việc, không tự phát sinh chi thực tế. Gói 1.5.1 thuộc nhóm kiểm thử nhưng thực hiện tại M4.
