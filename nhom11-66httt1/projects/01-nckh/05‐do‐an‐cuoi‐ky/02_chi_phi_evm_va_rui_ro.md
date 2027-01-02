@@ -272,3 +272,13 @@ Mỗi tuần Sơn cùng Tiến Anh cập nhật điểm và người xử lý. V
 | #39 | Nhật ký đo và đối soát sức chứa đạt mục 5.5 |
 | #40 | Kết quả tích hợp và hồi quy đạt trên cùng phiên bản |
 | #41 | Kết quả kiểm tra mã sinh ra và một lần hoàn thành công việc khi không dùng IDE hỗ trợ AI |
+
+## 6. Bàn giao và đối soát
+
+| Nơi sử dụng | Dữ liệu cần chuyển |
+|---|---|
+| Tệp 03 – Chất lượng | Ca kiểm thử R01 và bằng chứng kiểm soát R02–R03 |
+| Tệp 04 – Gói thầu | BAC **77.653.400 đồng**, 31 gói, thời hạn 98 ngày |
+| Tệp 05 – Đóng dự án | PV ngày 49 là 36.205.400 đồng. Thay EV và AC mô phỏng bằng dữ liệu nghiệm thu trước khi đánh giá thực tế. |
+
+Kiểm tra cuối kỳ bằng cách cộng sáu khoản PV tăng thêm. Tổng phải bằng PV ngày 98 và bằng BAC. Nếu thay đổi đơn giá hoặc phạm vi, cập nhật đồng thời bảng nhân công, đường PV, dự báo và giá gói thầu.
