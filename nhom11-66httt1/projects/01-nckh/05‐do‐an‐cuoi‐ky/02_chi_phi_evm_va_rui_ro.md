@@ -163,3 +163,13 @@ Bảng này nhóm theo gói được giao cho từng mốc, khác với dòng ti
 Ngày 49/98 tương ứng 50% thời gian nhưng mới có **46,62% ngân sách** theo lịch. Cả 16 gói đến hạn đều đã kết thúc trên kế hoạch. Giả sử 15 gói đạt nghiệm thu, riêng biểu mẫu đăng ký 1.4.4 chưa qua kiểm tra liên kết hồ sơ. Gói này nằm trên đường găng và có thể chặn bước duyệt 1.4.5 từ 23/01.
 
 Áp dụng quy tắc 0/100 cho từng gói, dịch vụ hạ tầng ghi nhận theo ngày sử dụng. Dữ liệu nghiệm thu và chi phí sau đây chỉ dùng để mô phỏng.
+
+### 4.2. Dữ liệu đầu vào
+
+| Đại lượng | Cách tính | Đồng |
+|---|---|---:|
+| PV – giá trị kế hoạch | (31.934.000 + 49 × 20.000) × 1,10 | 36.205.400 |
+| EV – giá trị đạt được | PV − 2.066.000 × 1,10 | 33.932.800 |
+| AC – chi phí giả định đã dùng | 175 giờ × 200.000 + 1.000.000 hạ tầng | 36.000.000 |
+
+AC gồm cả thời gian làm biểu mẫu chưa đạt. Khi có số liệu thật, thay giả định bằng nhật ký giờ công, biên bản nghiệm thu và chứng từ cùng ngày chốt.
