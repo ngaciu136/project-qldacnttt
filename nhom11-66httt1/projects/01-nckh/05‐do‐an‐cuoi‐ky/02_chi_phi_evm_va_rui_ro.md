@@ -256,3 +256,9 @@ Sơn chuẩn bị ba bộ dữ liệu tổng hợp gồm trường hợp còn ch
 Nếu không bù tiến độ, 1.4.6 kết thúc ngày 12/02 thay vì 05/02. Nhánh găng qua tra cứu và thông báo đẩy hạn dự án từ 12/03 đến 19/03/2027. Bảy ngày thuê thêm tốn 140.000 đồng. Nếu cần thêm 12 giờ sửa lỗi, tổng phát sinh là 140.000 + 12 × 200.000 = **2.540.000 đồng**.
 
 Sơn đề xuất Huy hỗ trợ rà truy vấn, Tiến Anh chuẩn bị trước dữ liệu kiểm thử. Nga kiểm tra khả năng rút thời gian ở 1.4.8, 1.5.2 và 1.5.4 trước khi cam kết lại ngày giao.
+
+### 5.7. Theo dõi dự phòng
+
+Nếu duyệt riêng kịch bản R01 trên, quỹ còn 7.059.400 − 2.540.000 = **4.519.400 đồng**. Đây là phương án độc lập với mô phỏng EVM tuần 7. Không cộng lại chi phí đã tính vào AC.
+
+Mỗi lần đề nghị sử dụng quỹ, người phụ trách ghi mã rủi ro, căn cứ phát sinh, số tiền, số dư và người duyệt. Nếu vượt số dư, nhóm lập yêu cầu thay đổi ngân sách trước khi cam kết chi.
