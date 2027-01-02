@@ -227,3 +227,11 @@ Nếu phần còn lại đạt CPI = 1, EAC = AC + BAC − EV = 79.720.600 đồ
 | [R01](https://github.com/ngaciu136/project-qldacnttt/issues/39) | Xếp phòng 1.4.6 vượt 5 giây hoặc trễ 05/02 | 4 × 5 = 20 | Sơn, Huy | Đo với dữ liệu mẫu trước khi tích hợp | Phân tích bước chậm, tối ưu và đo lại |
 | [R02](https://github.com/ngaciu136/project-qldacnttt/issues/40) | Tích hợp 1.5.2 hoặc hồi quy 1.5.4 làm hỏng luồng đăng ký | 3 × 5 = 15 | Nga, Tiến Anh | Chốt dữ liệu vào/ra và bộ kiểm thử | Trở về bản ổn định, cô lập thay đổi gây lỗi |
 | [R03](https://github.com/ngaciu136/project-qldacnttt/issues/41) | IDE còn dưới 20% hạn mức hoặc sinh mã sai lược đồ | 4 × 4 = 16 | Huy, Tiến Anh | Theo dõi hạn mức, duyệt từng thay đổi | Chuyển sang viết thủ công, chạy lại kiểm thử |
+
+### 5.3. Rủi ro về yêu cầu và dữ liệu
+
+| Mã | Rủi ro và dấu hiệu kích hoạt | P × I | Phụ trách | Phòng ngừa | Khi xảy ra |
+|---|---|---:|---|---|---|
+| R04 | Thêm quy tắc ưu tiên sau khi chốt SRS | 3 × 3 = 9 | Sơn | Xác nhận ví dụ với bên sử dụng | Lập yêu cầu thay đổi, tính lại giờ |
+| R05 | Dữ liệu mẫu thiếu ca hết chỗ hoặc trùng hồ sơ | 3 × 4 = 12 | Tiến Anh | Lập danh sách ca biên | Bổ sung dữ liệu, kiểm thử lại trước M5 |
+| R06 | Không phục hồi được bản sao CSDL | 2 × 5 = 10 | Huy | Diễn tập khôi phục hằng tuần | Dừng ghi, phục hồi bản tốt gần nhất, đối soát số phòng |
