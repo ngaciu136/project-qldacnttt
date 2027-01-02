@@ -93,3 +93,14 @@ Mỗi gói có E = (O + 4M + P)/6. Tổng E = (224 + 4 × 330 + 515)/6 ≈ 343,1
 | **Tổng** | **20.000** | **1.960.000** |
 
 Đây là phương án thuê tương đương phục vụ lập giá. Nhóm có thể dùng máy cá nhân và hạn mức miễn phí khi thực hành. Các mức trên là giả định học thuật, chưa phát sinh hóa đơn.
+
+### 2.3. Giá trị chuyển sang hồ sơ gói thầu
+
+| Khoản | Phép tính | Đồng |
+|---|---|---:|
+| Nhân công | 343,17 × 200.000 | 68.634.000 |
+| Chi phí trực tiếp | 68.634.000 + 1.960.000 | 70.594.000 |
+| Dự phòng rủi ro | 10% × 70.594.000 | 7.059.400 |
+| **BAC** | **70.594.000 + 7.059.400** | **77.653.400** |
+
+Đề xuất dùng **77.653.400 đồng** làm giá gói thầu tại tệp 04. Không cộng dự phòng lần thứ hai.
