@@ -130,6 +130,8 @@ M2 đến hạn sớm hơn M1. Cột tăng thêm gồm mọi công việc diễn
 | M5 | 09/03/2027 | 95 | 18.735.200 | 74.872.600 | 96,42% |
 | M6 | 12/03/2027 | 98 | 2.780.800 | 77.653.400 | 100,00% |
 
+**Cách kiểm tra hai mốc đầu.** Đến hết ngày 27/12, M2 đã hoàn tất theo lịch, còn 1.1.4 mới thực hiện 5/6 ngày. Ngày 28/12, phần tăng thêm gồm ngày cuối của 1.1.4, ngày đầu của 1.3.2 và 1.3.3 cùng một ngày hạ tầng. Dùng chi phí chưa làm tròn của từng phần rồi nhân 1,10 để thu được 1.059.080 đồng.
+
 ### 3.2. Đường tích lũy ngân sách
 
 ```mermaid
@@ -224,7 +226,7 @@ Nếu phần còn lại đạt CPI = 1, EAC = AC + BAC − EV = 79.720.600 đồ
 
 | Mã | Rủi ro và dấu hiệu kích hoạt | P × I | Phụ trách | Phòng ngừa | Khi xảy ra |
 |---|---|---:|---|---|---|
-| [R01](https://github.com/ngaciu136/project-qldacnttt/issues/39) | Xếp phòng 1.4.6 vượt 5 giây hoặc trễ 05/02 | 4 × 5 = 20 | Sơn, Huy | Đo với dữ liệu mẫu trước khi tích hợp | Phân tích bước chậm, tối ưu và đo lại |
+| [R01](https://github.com/ngaciu136/project-qldacnttt/issues/39) | Xếp phòng 1.4.6 mất từ 5 giây trở lên hoặc trễ 05/02 | 4 × 5 = 20 | Sơn, Huy | Đo với dữ liệu mẫu trước khi tích hợp | Phân tích bước chậm, tối ưu và đo lại |
 | [R02](https://github.com/ngaciu136/project-qldacnttt/issues/40) | Tích hợp 1.5.2 hoặc hồi quy 1.5.4 làm hỏng luồng đăng ký | 3 × 5 = 15 | Nga, Tiến Anh | Chốt dữ liệu vào/ra và bộ kiểm thử | Trở về bản ổn định, cô lập thay đổi gây lỗi |
 | [R03](https://github.com/ngaciu136/project-qldacnttt/issues/41) | IDE còn dưới 20% hạn mức hoặc sinh mã sai lược đồ | 4 × 4 = 16 | Huy, Tiến Anh | Theo dõi hạn mức, duyệt từng thay đổi | Chuyển sang viết thủ công, chạy lại kiểm thử |
 
@@ -247,9 +249,17 @@ Nếu phần còn lại đạt CPI = 1, EAC = AC + BAC − EV = 79.720.600 đồ
 
 ### 5.5. Kế hoạch kiểm chứng R01
 
-Sơn chuẩn bị ba bộ dữ liệu tổng hợp gồm trường hợp còn chỗ, vừa đủ chỗ và vượt sức chứa. Với mỗi bộ, lưu số sinh viên, số phòng, cấu hình máy và mã phiên bản. Huy đo thời gian từ lúc nhận yêu cầu đến khi lưu xong kết quả, loại một lượt làm nóng rồi chạy 10 lượt.
+Sơn và Tiến Anh dùng dữ liệu mẫu của gói 1.5.1 để dựng ba tình huống gồm trường hợp còn chỗ, vừa đủ chỗ và vượt sức chứa. Mỗi tình huống cần ít nhất 200 hồ sơ giả lập và 30 phòng thuộc ít nhất 2 khu nhà. Với mỗi bộ, lưu số sinh viên, số phòng, cấu hình máy và mã phiên bản. Huy đo thời gian từ lúc nhận yêu cầu đến khi lưu xong kết quả, loại một lượt làm nóng rồi chạy 10 lượt.
 
-Đề xuất điều kiện đạt là mọi lượt không quá 5 giây, không xếp trùng sinh viên, không vượt sức chứa và số đã xếp cộng số chờ bằng tổng số hồ sơ hợp lệ. Ghi thời gian lớn nhất và lỗi từng lượt vào [#39](https://github.com/ngaciu136/project-qldacnttt/issues/39). Chưa có kết quả chạy thực tế.
+Đối chiếu với [tiêu chí D05 và D06](../01-pham-vi-du-an/02_tuyen_bo_pham_vi.md) như sau.
+
+- Mọi lượt đo phải **dưới 5 giây**. So sánh thời gian gốc trước khi làm tròn.
+- Mỗi sinh viên chỉ có một kết quả. Phòng phải sẵn sàng, đúng quy định giới tính và còn giường trống.
+- Danh sách đã xếp và danh sách chờ không giao nhau, hợp của hai danh sách phải đúng bằng tập hồ sơ hợp lệ. Mỗi hồ sơ chờ có lý do cụ thể.
+
+Ghi thời gian lớn nhất và lỗi từng lượt vào [#39](https://github.com/ngaciu136/project-qldacnttt/issues/39). Chưa có kết quả chạy thực tế.
+
+Hạn 14/01/2027 của Issue #39 thuộc kế hoạch bảo vệ học phần. Tại mốc này, nhóm bàn giao kịch bản, dữ liệu đầu vào dự kiến và tiêu chí đánh giá. Theo lịch dự án, gói #15 kết thúc ngày 05/02 và gói #23 kiểm thử hiệu năng từ 18/02 đến 23/02. Chỉ kết luận về hiệu năng khi có nhật ký chạy thử.
 
 ### 5.6. Nếu thuật toán trễ 7 ngày
 
