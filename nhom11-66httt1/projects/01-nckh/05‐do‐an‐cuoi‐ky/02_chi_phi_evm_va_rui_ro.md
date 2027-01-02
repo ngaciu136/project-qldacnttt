@@ -184,3 +184,16 @@ AC gồm cả thời gian làm biểu mẫu chưa đạt. Khi có số liệu th
 | SPI | EV / PV | 0,94 | Đạt 93,72% khối lượng kế hoạch tính theo giá trị |
 
 SV đo bằng tiền. Muốn xác định số ngày trễ cần cập nhật ngày kết thúc 1.4.4 và tính lại mạng công việc.
+
+### 4.4. Dự báo hoàn thành
+
+Giả sử hiệu suất chi phí tiếp tục như tuần 7. Dùng tỷ số chưa làm tròn để dự báo.
+
+| Chỉ số | Công thức | Kết quả |
+|---|---|---:|
+| EAC – tổng chi phí dự kiến | BAC / CPI | 82.384.077 đồng |
+| ETC – số tiền còn cần | EAC − AC | 46.384.077 đồng |
+| VAC – chênh lệch cuối kỳ | BAC − EAC | -4.730.677 đồng |
+| TCPI – hiệu suất cần để giữ BAC | (BAC − EV) / (BAC − AC) | 1,05 |
+
+Nếu phần còn lại đạt CPI = 1, EAC = AC + BAC − EV = 79.720.600 đồng. Khi đó vẫn vượt 2.067.200 đồng do phần chi phí đã phát sinh.
