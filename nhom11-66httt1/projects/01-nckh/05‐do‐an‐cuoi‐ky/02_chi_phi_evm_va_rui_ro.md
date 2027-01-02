@@ -244,3 +244,9 @@ Nếu phần còn lại đạt CPI = 1, EAC = AC + BAC − EV = 79.720.600 đồ
 | R08 | Chi phí máy chủ vượt 20.000 đồng/ngày | 2 × 2 = 4 | Huy | Đặt cảnh báo chi phí | Tắt tài nguyên nhàn rỗi, chuyển thử nghiệm về máy cá nhân |
 | R09 | Báo cáo 1.6.2 thiếu nhật ký IDE ngày 06/03 | 3 × 3 = 9 | Sơn | Tổng hợp nhật ký theo tuần | Viết trước phần thiết kế, bổ sung số liệu đã xác minh |
 | R10 | Môi trường trình diễn không chạy trên máy dự phòng | 2 × 2 = 4 | Tiến Anh | Chạy thử từ bản cài sạch | Dùng bản cục bộ đã kiểm tra và dữ liệu mẫu |
+
+### 5.5. Kế hoạch kiểm chứng R01
+
+Sơn chuẩn bị ba bộ dữ liệu tổng hợp gồm trường hợp còn chỗ, vừa đủ chỗ và vượt sức chứa. Với mỗi bộ, lưu số sinh viên, số phòng, cấu hình máy và mã phiên bản. Huy đo thời gian từ lúc nhận yêu cầu đến khi lưu xong kết quả, loại một lượt làm nóng rồi chạy 10 lượt.
+
+Đề xuất điều kiện đạt là mọi lượt không quá 5 giây, không xếp trùng sinh viên, không vượt sức chứa và số đã xếp cộng số chờ bằng tổng số hồ sơ hợp lệ. Ghi thời gian lớn nhất và lỗi từng lượt vào [#39](https://github.com/ngaciu136/project-qldacnttt/issues/39). Chưa có kết quả chạy thực tế.
