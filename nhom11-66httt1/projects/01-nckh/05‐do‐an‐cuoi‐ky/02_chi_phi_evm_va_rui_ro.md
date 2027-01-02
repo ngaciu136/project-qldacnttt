@@ -116,3 +116,16 @@ Mỗi gói phân bổ đều chi phí theo ngày lịch, tính cả ngày đầu
 **PV(t) = 1,10 × [20.000 × t + Σ(chi phí nhân công từng gói × tỷ lệ kế hoạch)]**.
 
 Phân bổ dự phòng theo tỷ trọng chi phí cơ sở để PV cuối kỳ bằng BAC. Khoản này nằm trong đơn giá kế hoạch của công việc, không tự phát sinh chi thực tế. Gói 1.5.1 thuộc nhóm kiểm thử nhưng thực hiện tại M4.
+
+### 3.1. Phân bổ theo thời gian (đồng)
+
+M2 đến hạn sớm hơn M1. Cột tăng thêm gồm mọi công việc diễn ra từ sau mốc trước đến hết ngày chốt, kể cả công việc thuộc mốc khác.
+
+| Mốc | Hạn | Ngày thứ | PV tăng thêm | PV lũy kế | % BAC |
+|---|---|---:|---:|---:|---:|
+| M2 | 27/12/2026 | 23 | 15.955.867 | 15.955.867 | 20,55% |
+| M1 | 28/12/2026 | 24 | 1.059.080 | 17.014.947 | 21,91% |
+| M3 | 06/01/2027 | 33 | 8.174.428 | 25.189.375 | 32,44% |
+| M4 | 17/02/2027 | 75 | 30.948.025 | 56.137.400 | 72,29% |
+| M5 | 09/03/2027 | 95 | 18.735.200 | 74.872.600 | 96,42% |
+| M6 | 12/03/2027 | 98 | 2.780.800 | 77.653.400 | 100,00% |
