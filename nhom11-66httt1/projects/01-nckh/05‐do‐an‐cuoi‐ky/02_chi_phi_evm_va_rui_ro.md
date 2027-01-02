@@ -82,3 +82,14 @@ Mỗi gói có E = (O + 4M + P)/6. Tổng E = (224 + 4 × 330 + 515)/6 ≈ 343,1
 | 1.6.2 | Báo cáo | M6 | 18,33 | 3.666.000 |
 | 1.6.3 | Nghiệm thu | M6 | 12,34 | 2.468.000 |
 | **Cộng** | | | **39,17** | **7.834.000** |
+
+### 2.2. Hạ tầng
+
+| Hạng mục giả định | Đồng/ngày | 98 ngày (đồng) |
+|---|---:|---:|
+| Máy chủ thử nghiệm ứng dụng | 12.000 | 1.176.000 |
+| Cơ sở dữ liệu thử nghiệm | 6.000 | 588.000 |
+| Lưu bản sao dữ liệu | 2.000 | 196.000 |
+| **Tổng** | **20.000** | **1.960.000** |
+
+Đây là phương án thuê tương đương phục vụ lập giá. Nhóm có thể dùng máy cá nhân và hạn mức miễn phí khi thực hành. Các mức trên là giả định học thuật, chưa phát sinh hóa đơn.
