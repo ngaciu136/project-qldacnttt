@@ -7,3 +7,11 @@
 Dự toán cho ứng dụng xếp ghép phòng ký túc xá Trường Đại học Thủy Lợi bao gồm 31 gói, kể cả tính năng gợi ý AI 1.4.12 đang ở Backlog. Chỉ ghi nhận giá trị tính năng này khi được nghiệm thu. Nếu loại khỏi phạm vi, nhóm phải phê duyệt lại ngân sách.
 
 Nguồn đối chiếu gồm [bảng PERT](../03-uoc-luong-nguon-luc/02_bang_uoc_luong_pert_wbs.md), [lịch 98 ngày](../04-lich-bieu-va-duong-gang/03_bieu_do_gantt_va_toi_uu_tien_do.md) và [phạm vi cuối kỳ](01_tong_hop_du_an_va_baseline.md). Mốc bảo vệ học phần tháng 1 tách biệt với ngày kết thúc dự án mô phỏng tháng 3.
+
+## 2. Dự toán ngân sách (BAC)
+
+### 2.1. Nhân công
+
+Chọn đơn giá giả định 200.000 đồng/giờ, trung điểm khoảng 150.000–250.000 đồng/giờ của đề bài. Dùng mức chung vì nhiều gói có hai người cùng thực hiện. Giờ của gói đã bao gồm phần việc của các thành viên trực tiếp. Đơn giá giả định đã bao gồm chi phí điều phối nên không cộng thêm 34,32 giờ A/C hoặc dự phòng 15% của Task 03.
+
+Mỗi gói có E = (O + 4M + P)/6. Tổng E = (224 + 4 × 330 + 515)/6 ≈ 343,17 giờ. Để tổng bảng khớp đến 0,01 giờ, lấy hiệu hai tổng E lũy kế liên tiếp đã làm tròn theo thứ tự WBS. Ví dụ 1.1.1 có E = 49/6 ≈ 8,17 giờ, tương ứng 1.634.000 đồng.
