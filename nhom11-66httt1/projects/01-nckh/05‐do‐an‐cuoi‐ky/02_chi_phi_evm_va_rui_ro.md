@@ -250,3 +250,9 @@ Nếu phần còn lại đạt CPI = 1, EAC = AC + BAC − EV = 79.720.600 đồ
 Sơn chuẩn bị ba bộ dữ liệu tổng hợp gồm trường hợp còn chỗ, vừa đủ chỗ và vượt sức chứa. Với mỗi bộ, lưu số sinh viên, số phòng, cấu hình máy và mã phiên bản. Huy đo thời gian từ lúc nhận yêu cầu đến khi lưu xong kết quả, loại một lượt làm nóng rồi chạy 10 lượt.
 
 Đề xuất điều kiện đạt là mọi lượt không quá 5 giây, không xếp trùng sinh viên, không vượt sức chứa và số đã xếp cộng số chờ bằng tổng số hồ sơ hợp lệ. Ghi thời gian lớn nhất và lỗi từng lượt vào [#39](https://github.com/ngaciu136/project-qldacnttt/issues/39). Chưa có kết quả chạy thực tế.
+
+### 5.6. Nếu thuật toán trễ 7 ngày
+
+Nếu không bù tiến độ, 1.4.6 kết thúc ngày 12/02 thay vì 05/02. Nhánh găng qua tra cứu và thông báo đẩy hạn dự án từ 12/03 đến 19/03/2027. Bảy ngày thuê thêm tốn 140.000 đồng. Nếu cần thêm 12 giờ sửa lỗi, tổng phát sinh là 140.000 + 12 × 200.000 = **2.540.000 đồng**.
+
+Sơn đề xuất Huy hỗ trợ rà truy vấn, Tiến Anh chuẩn bị trước dữ liệu kiểm thử. Nga kiểm tra khả năng rút thời gian ở 1.4.8, 1.5.2 và 1.5.4 trước khi cam kết lại ngày giao.
