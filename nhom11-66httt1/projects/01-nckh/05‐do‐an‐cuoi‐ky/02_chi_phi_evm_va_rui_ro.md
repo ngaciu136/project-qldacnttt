@@ -141,3 +141,17 @@ xychart-beta
 ```
 
 Đường biểu diễn dùng triệu đồng làm tròn đến ba chữ số thập phân. Tuần 7 là điểm kiểm tra giữa kỳ.
+
+### 3.3. Ngân sách nhân công theo mốc
+
+Bảng này nhóm theo gói được giao cho từng mốc, khác với dòng tiền theo ngày ở mục 3.1. M4 bao gồm 1.5.1 với 2.268.000 đồng chuyển từ nhóm kiểm thử.
+
+| Mốc | Số gói | Nhân công (đồng) |
+|---|---:|---:|
+| M1 | 4 | 8.066.000 |
+| M2 | 4 | 6.468.000 |
+| M3 | 3 | 7.266.000 |
+| M4 | 13 | 27.734.000 |
+| M5 | 4 | 11.266.000 |
+| M6 | 3 | 7.834.000 |
+| **Tổng** | **31** | **68.634.000** |
