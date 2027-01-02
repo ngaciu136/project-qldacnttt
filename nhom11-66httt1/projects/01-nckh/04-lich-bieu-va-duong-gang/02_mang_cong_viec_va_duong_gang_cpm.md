@@ -278,3 +278,15 @@ $$
 Để đạt mục tiêu 98 ngày, nhóm cần rút ngắn ít nhất **18 ngày** trên lịch cơ sở. Một phương án cần kiểm chứng là xây dựng thống kê từ kết quả xếp phòng và sức chứa trước khi hoàn tất lịch sử chuyển phòng. Khi đó 1.4.11 phụ thuộc vào 1.4.6 và 1.4.7, còn 1.4.9 trở thành đầu vào trực tiếp của 1.5.2 để vẫn được kiểm thử.
 
 Theo giả định này, thống kê hoàn tất ở mốc 81 và thông báo hoàn tất ở mốc 83. Kiểm thử tích hợp có thể bắt đầu ở mốc 83 thay vì 89. Dự án còn **110 ngày**, vẫn vượt mục tiêu **12 ngày**. Nhóm cần xác nhận cách cập nhật số liệu chuyển phòng và cân bằng nguồn lực trong [File 03 – Biểu đồ Gantt và tối ưu tiến độ](03_bieu_do_gantt_va_toi_uu_tien_do.md). Bảng CPM ở mục 4 giữ nguyên lịch cơ sở 116 ngày để đối chiếu.
+
+## Đối chiếu lịch dùng cho đồ án cuối kỳ (GAP-02)
+
+Mạng 49 cung FS ở trên mô tả phương án ban đầu 116 ngày. Khi tính PV, dùng [bảng 4.1 của lịch đã tối ưu](03_bieu_do_gantt_va_toi_uu_tien_do.md) từ 05/12/2026 đến hết 12/03/2027.
+
+| Biện pháp | Quan hệ thay đổi | Số ngày còn lại |
+|---|---|---:|
+| FT-01 | 1.4.11 chờ 1.4.6 và 1.4.7. Chuyển điều kiện chờ 1.4.9 sang 1.5.2. | 110 |
+| FT-02 | 1.4.4 chờ 1.3.2 và 1.4.1, chạy song song với 1.4.2. Cả hai hội tụ tại 1.4.5. | 102 |
+| FT-03 | 1.6.2 bắt đầu sau thời điểm bắt đầu 1.5.5 hai ngày (SS+2). | 98 |
+
+Ba thay đổi rút 18 ngày lịch. Công sức PERT vẫn là 343,17 giờ.
