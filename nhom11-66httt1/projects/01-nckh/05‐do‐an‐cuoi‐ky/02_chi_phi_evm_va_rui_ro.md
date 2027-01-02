@@ -197,3 +197,9 @@ Giả sử hiệu suất chi phí tiếp tục như tuần 7. Dùng tỷ số ch
 | TCPI – hiệu suất cần để giữ BAC | (BAC − EV) / (BAC − AC) | 1,05 |
 
 Nếu phần còn lại đạt CPI = 1, EAC = AC + BAC − EV = 79.720.600 đồng. Khi đó vẫn vượt 2.067.200 đồng do phần chi phí đã phát sinh.
+
+### 4.5. Hành động tại điểm kiểm tra
+
+1. Huy và Nga đối chiếu trường bắt buộc giữa biểu mẫu và hồ sơ, kiểm thử lại trường hợp thiếu mã sinh viên và đăng ký trùng.
+2. Tiến Anh lưu kết quả kiểm thử. Chỉ cộng 2.272.600 đồng vào EV khi 1.4.4 đạt yêu cầu, giữ nguyên PV lịch sử.
+3. Sơn tính lại CPI, SPI sau một tuần. Nếu một trong hai vẫn dưới 0,95, trình Nga phương án điều chỉnh nguồn lực và đánh giá lùi tính năng 1.4.12 trước khi thay đổi phạm vi.
