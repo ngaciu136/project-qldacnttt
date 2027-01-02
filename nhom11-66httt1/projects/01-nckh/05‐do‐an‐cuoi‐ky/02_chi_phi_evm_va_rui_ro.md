@@ -235,3 +235,12 @@ Nếu phần còn lại đạt CPI = 1, EAC = AC + BAC − EV = 79.720.600 đồ
 | R04 | Thêm quy tắc ưu tiên sau khi chốt SRS | 3 × 3 = 9 | Sơn | Xác nhận ví dụ với bên sử dụng | Lập yêu cầu thay đổi, tính lại giờ |
 | R05 | Dữ liệu mẫu thiếu ca hết chỗ hoặc trùng hồ sơ | 3 × 4 = 12 | Tiến Anh | Lập danh sách ca biên | Bổ sung dữ liệu, kiểm thử lại trước M5 |
 | R06 | Không phục hồi được bản sao CSDL | 2 × 5 = 10 | Huy | Diễn tập khôi phục hằng tuần | Dừng ghi, phục hồi bản tốt gần nhất, đối soát số phòng |
+
+### 5.4. Rủi ro nguồn lực và bàn giao
+
+| Mã | Rủi ro và dấu hiệu kích hoạt | P × I | Phụ trách | Phòng ngừa | Khi xảy ra |
+|---|---|---:|---|---|---|
+| R07 | Lịch thi làm hụt trên 20% giờ tuần | 3 × 3 = 9 | Nga | Chốt lịch rảnh mỗi tuần | Chuyển việc còn độ dự trữ cho người đủ giờ |
+| R08 | Chi phí máy chủ vượt 20.000 đồng/ngày | 2 × 2 = 4 | Huy | Đặt cảnh báo chi phí | Tắt tài nguyên nhàn rỗi, chuyển thử nghiệm về máy cá nhân |
+| R09 | Báo cáo 1.6.2 thiếu nhật ký IDE ngày 06/03 | 3 × 3 = 9 | Sơn | Tổng hợp nhật ký theo tuần | Viết trước phần thiết kế, bổ sung số liệu đã xác minh |
+| R10 | Môi trường trình diễn không chạy trên máy dự phòng | 2 × 2 = 4 | Tiến Anh | Chạy thử từ bản cài sạch | Dùng bản cục bộ đã kiểm tra và dữ liệu mẫu |
